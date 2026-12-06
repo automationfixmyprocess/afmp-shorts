@@ -16,25 +16,40 @@ monetization, channel settings, or anything involving money. Never delete videos
 
 ---
 
-## Daily run (2 Shorts)
+## Daily run (3 Shorts/day, 9 kept scheduled ahead)
+
+The channel posts **3 Shorts every day**. To survive a bad day (render failure, upload limit),
+always keep **9 Shorts (3 days) uploaded and scheduled ahead**. Each run tops the buffer back
+up to 9 — usually that means making 3 new Shorts.
 
 ### 1. Set up
 - The repo `automationfixmyprocess/afmp-shorts` should be cloned (use add_repo with push access, then clone).
 - `pip install --break-system-packages pillow numpy` if missing; `ffmpeg` must exist.
 - Read `tracker.csv` (what's already scheduled / covered) and `insights.md` (what's working).
 
-### 2. Find the next 2 open slots
-Slots are in US Eastern time (America/New_York; mind DST):
-- **Morning:** Mon–Fri **11:00 AM ET**, Sat–Sun **10:00 AM ET**
-- **Evening:** every day **5:00 PM ET**
+### 2. Work out what's needed
+Slots are in US Eastern time (America/New_York; mind DST). If `insights.md` says slots changed, use those.
 
-Take the earliest two slots that are at least 4 hours in the future and not already used in
-`tracker.csv` (status scheduled or pending). If `insights.md` says slots changed, use those.
+| Day | Slot 1 | Slot 2 | Slot 3 |
+|---|---|---|---|
+| Mon–Fri | 11:00 AM ET | 3:00 PM ET | 7:00 PM ET |
+| Sat–Sun | 10:00 AM ET | 2:00 PM ET | 7:00 PM ET |
 
-### 3. Pick 2 topics
+Tracker statuses: `scheduled` (on YouTube, private with publish_at), `ready` (rendered, passed
+the quality gate, in `videos/`, not uploaded yet), `skipped`, `pulled`, `published`.
+
+1. **First upload any `ready` rows** (oldest first) — they already passed review. Give each the
+   earliest open slot at least 1 hour ahead (step 6 upload rules).
+2. Count future `scheduled` rows (publish_at in the future). **Needed = 9 − that count**
+   (0 if ≤ 0, max 9).
+3. The open slots to fill are the earliest `Needed` slots at least 2 hours in the future that
+   no tracker row uses.
+
+### 3. Pick topics (one per needed slot)
 - Research with WebSearch: what's new/trending in automation, AI tools, phone/PC productivity
   for US users. Prefer evergreen, practical how-tos.
-- Don't repeat a topic or a near-duplicate already in `tracker.csv`. Vary categories across the day.
+- Don't repeat a topic or a near-duplicate already in `tracker.csv`. Vary categories across each day
+  (e.g. one AI tool, one phone automation, one computer/Google/Microsoft tip).
 - **Verify every fact** (menu paths, feature names, prices, "free") on official docs or 2+ recent
   reputable sources. Products get renamed (e.g. NotebookLM is now "Gemini Notebook").
 - No logos, no real people, no copyrighted characters. Naming a product in text is fine.
@@ -87,7 +102,7 @@ reason in notes) and make a replacement topic if time allows.
 ### 6. Publish
 For each Short that passed:
 1. Copy `out/<slug>.mp4` → `videos/<slug>.mp4`, commit, push to `main`.
-2. If its slot is now less than 1 hour away, move it to the next open slot.
+2. If its slot is now less than 1 hour away, move it to the next open slot. Upload in slot order.
 3. Upload with Windsor `execute_action`: connector `youtube`, account `158826`, action `upload_video`:
    - `video_url`: `https://raw.githubusercontent.com/automationfixmyprocess/afmp-shorts/main/videos/<slug>.mp4`
    - `title`: ≤ 70 chars, ends with ` #shorts`, 1 emoji max
@@ -99,17 +114,21 @@ For each Short that passed:
 4. Update the tracker row: status `scheduled`, video_id, url. Commit, push.
 
 ### 7. Daily report (FYI, no reply needed)
-Send both MP4s with SendUserFile (`status: proactive`), then one short SendUserMessage: for each
-Short its title, YouTube link and go-live time in **ET and India time** (or why it was skipped).
-Add: *"No action needed. Reply 'pull 1' / 'pull 2' to stop one before it goes live."*
+Send today's new MP4s with SendUserFile (`status: proactive`), then one short SendUserMessage:
+a numbered list — title, YouTube link, go-live time in **ET and India time** (or why it was
+skipped / left `ready`) — and one line: *"Buffer: N Shorts scheduled ahead (target 9)."*
+Add: *"No action needed. Reply 'pull <number>' to stop one before it goes live."*
 If the owner asks to pull one, call `update_video_details` with `privacy_status: "private"` and
 mark it `pulled` in the tracker. If it still shows a go-live schedule afterwards, tell the owner
 to open it in the YouTube app → Edit → Visibility → Private.
 
 ### Upload problems
 - **Upload capacity error** ("daily YouTube upload capacity is used up"): it's Windsor's shared
-  daily limit, resetting at midnight Pacific (1:30 PM India). Schedule one retry in this
-  session with send_later for just after the reset (or 60 min later if already past it). If the
+  daily limit, resetting at midnight Pacific (1:30 PM India), and fills up through the day, so
+  upload as early in the run as possible. Mark every Short not yet uploaded as `ready` (keep its
+  video in `videos/`, commit, push) — the next run uploads `ready` rows first. Only if the buffer
+  of future `scheduled` Shorts has dropped below 3 (tomorrow at risk), schedule one retry in this
+  session with send_later 60 min later and tell the owner. If the
   retry also fails, tell the owner and give the manual fallback: save the video, upload it in the
   YouTube app as **Private**, and you'll then set the title/description/schedule with
   `update_video_details` once they send you the link.
