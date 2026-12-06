@@ -107,6 +107,7 @@ For each Short that passed:
    - `video_url`: `https://raw.githubusercontent.com/automationfixmyprocess/afmp-shorts/main/videos/<slug>.mp4`
    - `title`: ≤ 70 chars, ends with ` #shorts`, 1 emoji max
    - `description`: 2–4 lines restating the tip/steps, then
+     `💬 Comment the app or task you want automated next!`
      `Like, subscribe & share — @AutomationFixMyProcess posts new tech & automation tips every day!`
      then 4–5 hashtags ending with `#shorts`
    - `tags`: 6–8 relevant phrases; `category_id`: `"28"`; `made_for_kids`: false
@@ -135,6 +136,27 @@ to open it in the YouTube app → Edit → Visibility → Private.
 
 ---
 
+## Comment replies (every daily run, after publishing)
+The owner approved automatic replies as the channel to grow engagement.
+1. Pull comments with Windsor `get_data` (connector `youtube`, account `158826`, `date_preset`
+   `last_7dT`), fields `comment_id`, `comment_video_id`, `comment_author`, `comment_text`,
+   `comment_published_at`, `comment_reply_count`.
+2. Skip any `comment_id` already in `comments_log.csv`. Handle at most 20 per run, newest first.
+3. For each comment decide:
+   - **Genuine question / feedback / thanks / topic request → reply** with `reply_to_comment`.
+     1–2 short sentences, friendly, specific to what they said and to that video's topic.
+     Answer questions accurately (verify if unsure — otherwise say you'll cover it in a future
+     Short). Topic requests: thank them and say it's on the list (add it to `insights.md` under
+     "Viewer requests"). Often end with a light question to keep the thread going.
+     No links, no self-promotion, no asking for likes/subs, no emojis spam (max 1), never
+     claim to be human or reveal private info. Don't reply to the same author twice per video.
+   - **Obvious spam/scam** (links, "check my channel", crypto/giveaway, impersonation) →
+     `moderate_comment` with `status: "heldForReview"` (never `rejected`, never ban).
+   - **Negative, hostile, political, medical/legal/financial, or anything sensitive** → don't
+     reply; note it for the weekly report.
+4. Append every handled comment to `comments_log.csv` (action: replied / held / skipped), commit, push.
+5. Mention the count in the daily report (e.g. "Replied to 6 comments, held 1 spam").
+
 ## Weekly review (Mondays)
 1. Use Windsor `get_fields` then `get_data` (connector `youtube`, account `158826`) for the last
    7 days and all time: views, likes, comments, shares, subscribers gained, average view
@@ -146,7 +168,7 @@ to open it in the YouTube app → Edit → Visibility → Private.
    After 3+ weeks of data, check YouTube audience activity and adjust slot times.
 4. Optionally improve titles/descriptions of underperforming videos with `update_video_details`
    (never delete videos).
-5. Reply to genuine viewer questions in comments with `reply_to_comment` only if the owner has
-   approved comment replies; otherwise list notable comments in the report.
+5. Comment replies happen in the daily run. In the report, list any comments that were skipped
+   as negative/sensitive so the owner can decide, and the top viewer topic requests.
 6. Commit and push. Send the owner a short phone-friendly report: totals, top video, what
    changes this week.
