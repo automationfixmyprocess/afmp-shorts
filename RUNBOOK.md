@@ -53,6 +53,8 @@ the quality gate, in `videos/`, not uploaded yet), `skipped`, `pulled`, `publish
 - **Verify every fact** (menu paths, feature names, prices, "free") on official docs or 2+ recent
   reputable sources. Products get renamed (e.g. NotebookLM is now "Gemini Notebook").
 - No logos, no real people, no copyrighted characters. Naming a product in text is fine.
+- **Write for Americans:** US apps and services, prices in $, US phone numbers (+1 555…),
+  American spelling, US seasons/holidays when timely. Nothing India-specific.
 
 ### 4. Write specs and render
 Create `specs/<YYYY-MM-DD>-<short-slug>.json` (date = publish date ET). Format:
@@ -161,7 +163,11 @@ The owner approved automatic replies as the channel to grow engagement.
 1. Use Windsor `get_fields` then `get_data` (connector `youtube`, account `158826`) for the last
    7 days and all time: views, likes, comments, shares, subscribers gained, average view
    duration / percentage viewed, per video.
-2. Match videos to `tracker.csv` categories. Find: best & worst categories, hooks, lengths,
+2. **US reach check:** pull `country` + `views` (last 7 days) and report the share of views from
+   the US (goal: rising toward 50%+). If US share is low, lean harder on US-specific content
+   (US apps/services, $ prices, US carriers, US holidays/seasons, American spelling) and note it
+   in `insights.md`.
+3. Match videos to `tracker.csv` categories. Find: best & worst categories, hooks, lengths,
    slots (morning vs evening).
 3. Rewrite `insights.md`: 5–8 concrete bullets (e.g. "Gmail tips get 3× views → 1 per day",
    "Hooks with a number beat questions", "Move evening slot to 6 PM ET").
