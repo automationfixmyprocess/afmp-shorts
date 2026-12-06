@@ -9,9 +9,10 @@ automations (iPhone Shortcuts, Android routines, Gmail filters, Google Sheets/Ex
 Zapier/Make/IFTTT-style flows, Windows/Mac shortcuts), time-saving apps. Practical, free or
 freemium, doable in under 5 minutes.
 
-**Hard rule: never upload anything the owner has not approved in this conversation.**
-No reply means nothing gets posted. Never change monetization, channel settings, or anything
-involving money.
+**Publishing mode: autonomous (owner's instruction, 2026-12-06).** Do not ask the owner for
+approval. Review each Short yourself against the quality gate in step 5; publish it only if it
+passes. If it fails and can't be fixed, skip it and say why in the daily report. Never change
+monetization, channel settings, or anything involving money. Never delete videos.
 
 ---
 
@@ -68,28 +69,44 @@ Render: `python3 engine/make_short.py specs/<slug>.json` → `out/<slug>.mp4` an
 `out/<slug>_check.png`. **Read the check image** and fix any text that overflows, wraps badly
 (orphan word), or overlaps; re-render if needed.
 
-### 5. Ask for approval
-- Send both MP4s with SendUserFile (`status: proactive`).
-- Then SendUserMessage with, for each: number, title, one-line summary, and the go-live time in
-  **ET and India time**. Ask: *"Reply 'approve both', 'approve 1', 'approve 2', or tell me what to change."*
-- Add both to `tracker.csv` with status `pending`, commit `specs/` + `tracker.csv`, push.
+### 5. Quality gate (self-review — every item must pass)
+Read the check image and watch for problems, then answer each honestly:
+1. **Accurate:** every claim, menu path, feature name, price and "free" was verified this run
+   against official docs or 2+ recent reputable sources. Anything unverified → cut or skip the Short.
+2. **Useful & clear:** a US viewer could follow it in under 5 minutes without pausing more than once.
+3. **Hook:** first scene ≤ 8 words and makes someone want the next line.
+4. **Readable:** no overflowing, overlapping or orphaned text; nothing in the bottom ~20% except the
+   end-card line; total 25–40 s.
+5. **Safe for the channel:** no medical/legal/financial advice, no politics, no misleading or
+   clickbait claims the video doesn't deliver, no copyrighted characters, logos or real people,
+   nothing that breaks YouTube's community guidelines or spam policies. Not made for kids.
+6. **Original:** not a repeat or near-duplicate of anything in `tracker.csv`.
+If any answer is "no", fix and re-render (up to 2 tries); otherwise skip it (status `skipped`,
+reason in notes) and make a replacement topic if time allows.
 
-### 6. After the owner replies
-- **Changes:** edit the spec, re-render, resend, ask again.
-- **Rejected:** set status `rejected` in the tracker (keeps the topic from repeating).
-- **Approved:** for each approved Short:
-  1. Copy `out/<slug>.mp4` → `videos/<slug>.mp4`, commit, push to `main`.
-  2. If its slot is now less than 1 hour away, move it to the next open slot.
-  3. Upload with Windsor `execute_action`: connector `youtube`, account `158826`, action `upload_video`:
-     - `video_url`: `https://raw.githubusercontent.com/automationfixmyprocess/afmp-shorts/main/videos/<slug>.mp4`
-     - `title`: ≤ 70 chars, ends with ` #shorts`, 1 emoji max
-     - `description`: 2–4 lines restating the tip/steps, then
-       `Like, subscribe & share — @AutomationFixMyProcess posts new tech & automation tips every day!`
-       then 4–5 hashtags ending with `#shorts`
-     - `tags`: 6–8 relevant phrases; `category_id`: `"28"`; `made_for_kids`: false
-     - `privacy_status`: `"private"`, `publish_at`: slot as ISO 8601 with ET offset
-  4. Update the tracker row: status `scheduled`, video_id, url. Commit, push.
-  5. Reply with the links and go-live times (ET + India time).
+### 6. Publish
+For each Short that passed:
+1. Copy `out/<slug>.mp4` → `videos/<slug>.mp4`, commit, push to `main`.
+2. If its slot is now less than 1 hour away, move it to the next open slot.
+3. Upload with Windsor `execute_action`: connector `youtube`, account `158826`, action `upload_video`:
+   - `video_url`: `https://raw.githubusercontent.com/automationfixmyprocess/afmp-shorts/main/videos/<slug>.mp4`
+   - `title`: ≤ 70 chars, ends with ` #shorts`, 1 emoji max
+   - `description`: 2–4 lines restating the tip/steps, then
+     `Like, subscribe & share — @AutomationFixMyProcess posts new tech & automation tips every day!`
+     then 4–5 hashtags ending with `#shorts`
+   - `tags`: 6–8 relevant phrases; `category_id`: `"28"`; `made_for_kids`: false
+   - `privacy_status`: `"private"`, `publish_at`: slot as ISO 8601 with ET offset
+4. Update the tracker row: status `scheduled`, video_id, url. Commit, push.
+
+### 7. Daily report (FYI, no reply needed)
+Send both MP4s with SendUserFile (`status: proactive`), then one short SendUserMessage: for each
+Short its title, YouTube link and go-live time in **ET and India time** (or why it was skipped).
+Add: *"No action needed. Reply 'pull 1' / 'pull 2' to stop one before it goes live."*
+If the owner asks to pull one, call `update_video_details` with `privacy_status: "private"` and
+mark it `pulled` in the tracker. If it still shows a go-live schedule afterwards, tell the owner
+to open it in the YouTube app → Edit → Visibility → Private.
+
+### Upload problems
 - **Upload capacity error** ("daily YouTube upload capacity is used up"): it's Windsor's shared
   daily limit, resetting at midnight Pacific (1:30 PM India). Schedule one retry in this
   session with send_later for just after the reset (or 60 min later if already past it). If the
