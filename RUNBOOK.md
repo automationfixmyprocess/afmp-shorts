@@ -167,7 +167,16 @@ The owner approved automatic replies as the channel to grow engagement.
    the US (goal: rising toward 50%+). If US share is low, lean harder on US-specific content
    (US apps/services, $ prices, US carriers, US holidays/seasons, American spelling) and note it
    in `insights.md`.
-3. Match videos to `tracker.csv` categories. Find: best & worst categories, hooks, lengths,
+3. **Monetization progress:** pull `subscriber_count` (snapshot) and `engaged_views` for
+   `creator_content_type` = shorts over the last 90 days (closest proxy for YouTube's
+   "qualified Shorts views"). Report progress against both YouTube Partner Program tiers
+   (re-check the thresholds on support.google.com/youtube/answer/72851 if they look out of date):
+   - Tier 1 (fan funding/Shopping): 500 subscribers + 3 public uploads in 90 days + 3M qualified Shorts views in 90 days
+   - Tier 2 (ad revenue sharing): 1,000 subscribers + 10M qualified Shorts views in 90 days
+   Show it as e.g. "Subs 42/500 · Shorts views (90d) 18.2K/3M". Tell the owner the moment a
+   tier is reached so they can apply in YouTube Studio → Earn. Never apply or change
+   monetization settings yourself.
+4. Match videos to `tracker.csv` categories. Find: best & worst categories, hooks, lengths,
    slots (morning vs evening).
 3. Rewrite `insights.md`: 5–8 concrete bullets (e.g. "Gmail tips get 3× views → 1 per day",
    "Hooks with a number beat questions", "Move evening slot to 6 PM ET").
