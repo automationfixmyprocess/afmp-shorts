@@ -24,7 +24,7 @@ up to 9 — usually that means making 3 new Shorts.
 
 ### 1. Set up
 - The repo `automationfixmyprocess/afmp-shorts` should be cloned (use add_repo with push access, then clone).
-- `pip install --break-system-packages pillow numpy` if missing; `ffmpeg` must exist.
+- `pip install --break-system-packages pillow numpy scipy` if missing; `ffmpeg` must exist.
 - Read `tracker.csv` (what's already scheduled / covered) and `insights.md` (what's working).
 
 ### 2. Work out what's needed
@@ -60,9 +60,13 @@ the quality gate, in `videos/`, not uploaded yet), `skipped`, `pulled`, `publish
 Create `specs/<YYYY-MM-DD>-<short-slug>.json` (date = publish date ET). Format:
 
 ```json
-{"slug": "2026-12-08-gmail-auto-labels", "music_key": 0, "scenes": [ ... ]}
+{"slug": "2026-12-08-gmail-auto-labels", "music_style": "upbeat", "music_key": 0, "scenes": [ ... ]}
 ```
-`music_key`: pick any of -3..4 (varies the backing track). The end card
+`music_style`: one of `lofi` (calm explainers), `upbeat` (wow/hack tips), `synthwave` (tech/AI
+tools), `tech` (step-by-step how-tos), `bright` (feel-good productivity). Match the mood, and
+**never use the same style for two Shorts in a row on the schedule** — rotate.
+`music_key`: pick any of -3..4 (shifts the pitch so even the same style sounds fresh).
+Once the weekly review has 2+ weeks of data, prefer styles with better average view percentage. The end card
 (Like / Subscribe / Share + @AutomationFixMyProcess) is added automatically.
 
 Scene types (see `specs/EXAMPLE-all-blocks.json` for every one in use). Text supports

@@ -29,7 +29,8 @@ silent = os.path.join(out, slug + "_silent.mp4")
 total = render(scenes, silent, TAG)
 bounds = list(np.cumsum([d for d, _ in scenes])[:-1])
 wav = os.path.join(out, slug + ".wav")
-music.make(total, bounds, seed=sum(map(ord, slug)) % 1000, key=spec.get("music_key", 0), path=wav)
+style = spec.get("music_style") or music.STYLES[sum(map(ord, slug)) % len(music.STYLES)]
+music.make(total, bounds, seed=sum(map(ord, slug)) % 1000, key=spec.get("music_key", 0), path=wav, style=style)
 final = os.path.join(out, slug + ".mp4")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
@@ -46,5 +47,5 @@ for i in range(len(scenes)):
 sheet = Image.new("RGB", (370 * len(ims), 640), "white")
 for i, im in enumerate(ims): sheet.paste(im, (i * 370, 0))
 sheet.save(os.path.join(out, slug + "_check.png"))
-print(json.dumps({"video": final, "check": os.path.join(out, slug + "_check.png"), "seconds": round(total, 1),
+print(json.dumps({"video": final, "check": os.path.join(out, slug + "_check.png"), "seconds": round(total, 1), "music_style": style,
                   "mb": round(os.path.getsize(final) / 1e6, 2)}))
