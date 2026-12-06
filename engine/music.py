@@ -3,8 +3,7 @@
 Styles (pick per Short, rotate so back-to-back Shorts don't sound the same):
   lofi       84 bpm  mellow keys, swung hats, vinyl crackle      – calm explainers
   upbeat    122 bpm  four-on-the-floor, offbeat stabs, claps     – "hack"/wow tips
-  synthwave 100 bpm  retro saw pads, driving 8th bass            – tech/AI tools
-  tech      112 bpm  minimal 16th pulse, sub bass, rim clicks    – step-by-step how-tos
+  (synthwave and tech are retired: the owner said they sound off)
   bright    110 bpm  marimba-style melody, shaker, claps         – feel-good/productivity
 Usage: make(duration, scene_boundaries, seed, key, path, style="upbeat")
 """
@@ -12,7 +11,8 @@ import numpy as np, wave
 from scipy.signal import lfilter
 
 SR = 44100
-STYLES = ["lofi", "upbeat", "synthwave", "tech", "bright"]
+STYLES = ["lofi", "upbeat", "bright"]
+RETIRED = ["synthwave", "tech"]   # owner said these sound off (2026-12-07) - do not use
 
 
 def note(m):
@@ -73,7 +73,7 @@ PROGS = {
 }
 
 def make(duration, boundaries, seed=0, key=0, path="music.wav", style="upbeat"):
-    if style not in STYLES: style = "upbeat"
+    if style not in STYLES: style = "upbeat"   # retired/unknown styles fall back
     rng = np.random.default_rng(seed)
     n = int(duration * SR); out = np.zeros(n)
     cfg = {"lofi": (84, "minor"), "upbeat": (122, "pop"), "synthwave": (100, "minor"),

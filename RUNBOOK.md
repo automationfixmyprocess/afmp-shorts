@@ -62,9 +62,10 @@ Create `specs/<YYYY-MM-DD>-<short-slug>.json` (date = publish date ET). Format:
 ```json
 {"slug": "2026-12-08-gmail-auto-labels", "music_style": "upbeat", "music_key": 0, "scenes": [ ... ]}
 ```
-`music_style`: one of `lofi` (calm explainers), `upbeat` (wow/hack tips), `synthwave` (tech/AI
-tools), `tech` (step-by-step how-tos), `bright` (feel-good productivity). Match the mood, and
-**never use the same style for two Shorts in a row on the schedule** — rotate.
+`music_style`: one of `lofi` (calm explainers, step-by-step how-tos), `upbeat` (wow/hack tips,
+AI tools), `bright` (feel-good productivity). Match the mood, and **never use the same style for
+two Shorts in a row on the schedule** — rotate. (`synthwave` and `tech` are retired — the owner
+said they sound off; never use them.)
 `music_key`: pick any of -3..4 (shifts the pitch so even the same style sounds fresh).
 Once the weekly review has 2+ weeks of data, prefer styles with better average view percentage. The end card
 (Like / Subscribe / Share + @AutomationFixMyProcess) is added automatically.
