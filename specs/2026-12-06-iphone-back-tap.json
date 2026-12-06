@@ -1,0 +1,11 @@
+{
+  "slug": "2026-12-06-iphone-back-tap",
+  "music_key": 4,
+  "scenes": [
+    {"type": "hook", "line": "Your iPhone has a *hidden button*", "sub": "It's on the back.", "visual": "none", "dur": 3.4},
+    {"type": "statement", "text_": "Tap the back *twice* to take a screenshot", "sub": "Or open Control Center, or run any Shortcut", "dur": 3.8, "size": 96},
+    {"type": "steps", "title": "Set it up:", "items": ["Open Settings", "Tap Accessibility", "Tap Touch → Back Tap", "Pick Double Tap", "Choose “Screenshot”"]},
+    {"type": "chips", "headline": "Add a *Triple Tap* for a second action", "label": "Try:", "items": ["Control Center", "A Shortcut", "Magnifier"], "visual": "none", "dur": 4.8},
+    {"type": "statement", "text_": "Works on *iPhone 8* or newer", "sub": "with iOS 14 or later", "dur": 3.0}
+  ]
+}
