@@ -1,0 +1,41 @@
+{
+ "slug": "2026-12-08-ai-ask-me-questions",
+ "music_style": "upbeat",
+ "music_key": 1,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Make AI *interview you* first",
+   "sub": "Get answers that fit.",
+   "visual": "none",
+   "dur": 3.2
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people type:",
+   "quote": "“Plan my holiday party.”",
+   "result": "= generic checklist"
+  },
+  {
+   "type": "good_example",
+   "label": "Add this line:",
+   "body": "Before you answer, *ask me 3 questions* about my budget, guests and space.",
+   "result": "= a plan that fits you"
+  },
+  {
+   "type": "steps",
+   "title": "Then:",
+   "items": [
+    "Answer its questions",
+    "Let it write the plan",
+    "Ask for one tweak at a time"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Works in *any* AI chatbot",
+   "sub": "ChatGPT · Gemini · Claude",
+   "dur": 3.0
+  }
+ ]
+}

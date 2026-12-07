@@ -1,0 +1,50 @@
+{
+ "slug": "2026-12-09-excel-flash-fill",
+ "music_style": "upbeat",
+ "music_key": 2,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Excel can *finish your typing*",
+   "sub": "No formulas needed.",
+   "visual": "none",
+   "dur": 3.2
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Got a list like this?",
+   "rows": [
+    [
+     "NAME",
+     "Jordan Miller"
+    ],
+    [
+     "WANT",
+     "Jordan"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Use Flash Fill:",
+   "items": [
+    "Type the first result",
+    "Press Enter",
+    "Ctrl + E (or Data → Flash Fill)",
+    "Excel fills the column"
+   ]
+  },
+  {
+   "type": "chips",
+   "headline": "Works for *splitting & joining* text",
+   "label": "Try:",
+   "items": [
+    "First names",
+    "Initials",
+    "Emails"
+   ],
+   "visual": "none",
+   "dur": 4.6
+  }
+ ]
+}
