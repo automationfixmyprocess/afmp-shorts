@@ -1,0 +1,43 @@
+{
+ "slug": "2026-12-08-iphone-text-replacement",
+ "music_style": "bright",
+ "music_key": 3,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Stop typing your *email address*",
+   "sub": "Your iPhone can do it.",
+   "visual": "none",
+   "dur": 3.2
+  },
+  {
+   "type": "statement",
+   "text_": "Type *@@* and your iPhone fills in your *full email*",
+   "dur": 3.8,
+   "size": 92
+  },
+  {
+   "type": "steps",
+   "title": "Set it up:",
+   "items": [
+    "Open Settings → General",
+    "Tap Keyboard",
+    "Tap Text Replacement",
+    "Tap +, Phrase: your email",
+    "Shortcut: @@ → tap Save"
+   ]
+  },
+  {
+   "type": "chips",
+   "headline": "Great for *holiday checkout* forms",
+   "label": "Try:",
+   "items": [
+    "Address",
+    "Phone number",
+    "Email"
+   ],
+   "visual": "none",
+   "dur": 4.8
+  }
+ ]
+}
