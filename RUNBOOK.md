@@ -143,6 +143,18 @@ to open it in the YouTube app → Edit → Visibility → Private.
 
 ---
 
+## Long-form videos (test, started 2026-12-07)
+Horizontal 16:9 videos just over 3 minutes (so YouTube counts them as regular videos, not Shorts).
+Render with `python3 engine/make_long.py specs/long/<slug>.json` (render ONE at a time; ~4 min).
+Title/description/tags live in `specs/long/<slug>.meta.json`. Tracker category `long-form`.
+- They do NOT use Shorts slots and do NOT count toward the 9-Short buffer.
+- A `ready` long-form row is uploaded in step 2.1 too, but with its own meta.json (no `#shorts`
+  in the title) and its own `publish_at_et` from the tracker (default slot: 5 PM ET). If that time
+  is under 1 hour away, use the next day at 5 PM ET.
+- Windsor can't set thumbnails: tell the owner the thumbnail file is in `thumbnails/` so they can
+  set it in the YouTube app (video → Edit → thumbnail).
+- Max 1 long-form per week during the test; review subs/retention after 3–4 weeks.
+
 ## Comment replies (every daily run, after publishing)
 The owner approved automatic replies as the channel to grow engagement.
 1. Pull comments with Windsor `get_data` (connector `youtube`, account `158826`, `date_preset`
