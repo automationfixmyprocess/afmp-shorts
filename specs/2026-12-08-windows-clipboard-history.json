@@ -1,0 +1,39 @@
+{
+ "slug": "2026-12-08-windows-clipboard-history",
+ "music_style": "lofi",
+ "music_key": 0,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Your PC *remembers* what you copied",
+   "sub": "It's built into Windows.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "statement",
+   "text_": "Press *Win + V*",
+   "sub": "to see your last 25 copies",
+   "dur": 3.6,
+   "size": 110
+  },
+  {
+   "type": "steps",
+   "title": "Turn it on:",
+   "items": [
+    "Press Windows key + V",
+    "Click “Turn on”",
+    "Copy a few things",
+    "Press Windows + V again",
+    "Click any item to paste"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "*Pin* the ones you use daily",
+   "sub": "Pins survive restarts",
+   "dur": 4.0,
+   "size": 100
+  }
+ ]
+}

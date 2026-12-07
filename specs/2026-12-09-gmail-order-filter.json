@@ -1,0 +1,38 @@
+{
+ "slug": "2026-12-09-gmail-order-filter",
+ "music_style": "lofi",
+ "music_key": 4,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Holiday orders *burying* your inbox?",
+   "sub": "Let Gmail sort them.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "statement",
+   "text_": "One filter sends *shipping emails* to their own label",
+   "dur": 4.0,
+   "size": 90
+  },
+  {
+   "type": "steps",
+   "title": "On a computer:",
+   "items": [
+    "Click Show search options",
+    "Has the words: shipped",
+    "Click Create filter",
+    "Check Apply the label",
+    "New label: Orders"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Click *Create filter*",
+   "sub": "New “shipped” emails go to Orders",
+   "dur": 4.0,
+   "size": 100
+  }
+ ]
+}

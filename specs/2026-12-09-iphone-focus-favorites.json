@@ -1,0 +1,38 @@
+{
+ "slug": "2026-12-09-iphone-focus-favorites",
+ "music_style": "bright",
+ "music_key": -1,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Silence your iPhone, *except family*",
+   "sub": "Great for holiday dinners.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "statement",
+   "text_": "Only *Favorites* can ring through",
+   "dur": 3.8,
+   "size": 96
+  },
+  {
+   "type": "steps",
+   "title": "Set it up:",
+   "items": [
+    "Open Settings → Focus",
+    "Tap Do Not Disturb",
+    "Tap People",
+    "Tap Allow Calls From",
+    "Pick Favorites"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Turn on *Allow Repeated Calls*",
+   "sub": "A 2nd call within 3 minutes rings through",
+   "dur": 4.2,
+   "size": 96
+  }
+ ]
+}
