@@ -1,0 +1,44 @@
+{
+ "slug": "2026-12-07-gmail-undo-send",
+ "music_style": "lofi",
+ "music_key": -2,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Sent an email *too fast?*",
+   "sub": "Gmail can catch it.",
+   "visual": "none",
+   "dur": 3.2
+  },
+  {
+   "type": "statement",
+   "text_": "Gmail's *Undo* window can be as short as *5 seconds*",
+   "dur": 3.6,
+   "size": 96
+  },
+  {
+   "type": "steps",
+   "title": "Make it 30 seconds:",
+   "items": [
+    "Open Gmail on a computer",
+    "Click Settings (gear)",
+    "Click See all settings",
+    "Undo Send → 30 seconds",
+    "Click Save Changes"
+   ]
+  },
+  {
+   "type": "big_number",
+   "number": "30 sec",
+   "caption": "to *unsend* any email",
+   "sub": "Click Undo after you hit Send",
+   "dur": 3.6
+  },
+  {
+   "type": "statement",
+   "text_": "Saves you from that *reply-all* mistake",
+   "dur": 3.0,
+   "size": 96
+  }
+ ]
+}
