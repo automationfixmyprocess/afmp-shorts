@@ -1,9 +1,10 @@
-"""Tiny motion-graphics engine for vertical YouTube Shorts (1080x1920, 30fps)."""
+"""Tiny motion-graphics engine for vertical YouTube Shorts (1080x1920, 30fps).
+Set AFMP_WIDE=1 before import for 16:9 long-form videos (1920x1080)."""
 import math, os, subprocess, functools
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = (1920, 1080, 30) if os.environ.get("AFMP_WIDE") else (1080, 1920, 30)
 _REPO_FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
 FD = (_REPO_FONTS if os.path.exists(os.path.join(_REPO_FONTS, "InterDisplay-Black.otf")) else "/usr/share/fonts/opentype/inter") + "/"
 F_BLACK = FD + "InterDisplay-Black.otf"
@@ -51,7 +52,7 @@ def _make_bg():
     img = Image.fromarray(arr, "RGB").convert("RGBA")
     # subtle dot grid
     d = ImageDraw.Draw(img)
-    for y in range(40, H, 60):
+    for y in range(40, H, 60):  # works for both orientations
         for x in range(30, W, 60):
             d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=(255, 255, 255, 14))
     return img

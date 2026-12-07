@@ -1,0 +1,224 @@
+{
+ "slug": "long-2026-12-iphone-hidden-settings",
+ "music_style": "lofi",
+ "music_key": 1,
+ "end_chapter": null,
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "IPHONE SETTINGS",
+   "line": "7 Hidden iPhone Settings\n*Worth Turning On*",
+   "sub": "Each one takes under a minute",
+   "chapter": "Intro",
+   "dur": 7.5
+  },
+  {
+   "type": "statement",
+   "text_": "Grab your iPhone — let's go",
+   "sub": "All free, all built in — no apps needed",
+   "dur": 5.5
+  },
+  {
+   "type": "tip_intro",
+   "num": 1,
+   "of": 7,
+   "name": "Stolen Device Protection",
+   "why": "Away from home or work, key changes need *Face ID* — and some need a *1-hour wait*.",
+   "sub": "So a stolen passcode isn't enough.",
+   "chapter": "Stolen Device Protection"
+  },
+  {
+   "type": "tip_steps",
+   "num": 1,
+   "name": "Stolen Device Protection",
+   "items": [
+    "Open Settings",
+    "Tap Face ID & Passcode",
+    "Enter your passcode",
+    "Tap Stolen Device Protection",
+    "Turn it on"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Needs *iOS 17.3* or later",
+   "sub": "It may already be on — worth checking",
+   "dur": 5.5
+  },
+  {
+   "type": "tip_intro",
+   "num": 2,
+   "of": 7,
+   "name": "Auto-delete login codes",
+   "why": "Those one-time codes pile up in *Messages and Mail*.",
+   "sub": "iPhone can delete them after you use them.",
+   "chapter": "Auto-delete verification codes"
+  },
+  {
+   "type": "tip_steps",
+   "num": 2,
+   "name": "Auto-delete login codes",
+   "items": [
+    "Open Settings",
+    "Tap General",
+    "Tap Autofill & Passwords",
+    "Find Verification Codes",
+    "Turn on Delete After Use"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Codes disappear after *AutoFill*",
+   "sub": "No more digging through old texts",
+   "dur": 5.5
+  },
+  {
+   "type": "tip_intro",
+   "num": 3,
+   "of": 7,
+   "name": "Battery charge limit",
+   "why": "Choose a maximum charge level, like *80%*.",
+   "sub": "Handy if your phone is plugged in a lot.",
+   "chapter": "Battery charge limit"
+  },
+  {
+   "type": "tip_steps",
+   "num": 3,
+   "name": "Battery charge limit",
+   "items": [
+    "Open Settings",
+    "Tap Battery",
+    "Tap Charging",
+    "Pick a limit, like 80%"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Works on *iPhone 15* and later",
+   "sub": "Older models don't have this option",
+   "dur": 5.5
+  },
+  {
+   "type": "tip_intro",
+   "num": 4,
+   "of": 7,
+   "name": "Speak Screen",
+   "why": "Your iPhone can *read any screen* out loud.",
+   "sub": "Articles, emails, recipes — great while cooking.",
+   "chapter": "Speak Screen"
+  },
+  {
+   "type": "tip_steps",
+   "num": 4,
+   "name": "Speak Screen",
+   "items": [
+    "Open Settings",
+    "Tap Accessibility",
+    "Tap Read & Speak",
+    "Tap Speak Screen",
+    "Turn on Speak Screen"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Swipe down with *two fingers* from the top",
+   "sub": "Your iPhone reads the whole screen",
+   "dur": 5.5
+  },
+  {
+   "type": "tip_intro",
+   "num": 5,
+   "of": 7,
+   "name": "Background Sounds",
+   "why": "Built-in *rain and ocean* sounds.",
+   "sub": "No extra app needed.",
+   "chapter": "Background Sounds"
+  },
+  {
+   "type": "tip_steps",
+   "num": 5,
+   "name": "Background Sounds",
+   "items": [
+    "Open Settings",
+    "Tap Accessibility",
+    "Tap Audio & Visual",
+    "Tap Background Sounds",
+    "Turn it on, then pick a sound"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Great for *focus* or winding down",
+   "sub": "Play it while you work or read",
+   "dur": 5.5
+  },
+  {
+   "type": "tip_intro",
+   "num": 6,
+   "of": 7,
+   "name": "Keyboard haptics",
+   "why": "Feel a *tiny tap* on every keystroke.",
+   "sub": "Typing feels more like real keys.",
+   "chapter": "Keyboard haptics"
+  },
+  {
+   "type": "tip_steps",
+   "num": 6,
+   "name": "Keyboard haptics",
+   "items": [
+    "Open Settings",
+    "Tap Sounds & Haptics",
+    "Tap Keyboard Feedback",
+    "Turn on Haptic"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Want it quiet? Turn *Sound* off",
+   "sub": "Keep Haptic on for silent, clicky typing",
+   "dur": 5.5
+  },
+  {
+   "type": "tip_intro",
+   "num": 7,
+   "of": 7,
+   "name": "Text Replacement",
+   "why": "Type *@@* and get your *full email* address.",
+   "sub": "Perfect for checkout forms.",
+   "chapter": "Text Replacement"
+  },
+  {
+   "type": "tip_steps",
+   "num": 7,
+   "name": "Text Replacement",
+   "items": [
+    "Open Settings",
+    "Tap General",
+    "Tap Keyboard",
+    "Tap Text Replacement",
+    "Tap +, add Phrase and Shortcut"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Works for *addresses* and *phone numbers* too",
+   "sub": "Make one for anything you type often",
+   "dur": 5.5
+  },
+  {
+   "type": "checklist",
+   "head": "Quick recap",
+   "items": [
+    "Stolen Device Protection",
+    "Delete codes after use",
+    "Battery charge limit",
+    "Speak Screen",
+    "Background Sounds",
+    "Keyboard haptics",
+    "Text Replacement"
+   ],
+   "chapter": "Recap",
+   "dur": 12.0
+  }
+ ]
+}
