@@ -1,0 +1,7 @@
+{"slug": "2026-12-10-iphone-live-text", "music_style": "bright", "music_key": -2, "scenes": [
+ {"type": "hook", "line": "Your iPhone can *copy text* from photos", "sub": "No retyping.", "visual": "none", "dur": 3.4},
+ {"type": "statement", "text_": "Gift card codes, Wi-Fi passwords, *receipts*", "sub": "Grab the text in seconds", "dur": 3.8, "size": 90},
+ {"type": "steps", "title": "Here's how:", "items": ["Open a photo in Photos", "Touch and hold a word", "Drag to select the text", "Tap Copy", "Paste it anywhere"], "highlight_last": true},
+ {"type": "statement", "text_": "Or tap the *Live Text* button", "sub": "Lower-right corner", "dur": 3.6, "size": 95},
+ {"type": "statement", "text_": "Tap a *phone number* in a photo to call it", "sub": "iPhone XS+ · iOS 15+", "dur": 3.8, "size": 90}
+]}

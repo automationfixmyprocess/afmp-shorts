@@ -1,0 +1,7 @@
+{"slug": "2026-12-10-sheets-checkbox-count", "music_style": "lofi", "music_key": 3, "scenes": [
+ {"type": "hook", "line": "Your gift list needs *checkboxes*", "sub": "Google Sheets counts them for you.", "visual": "none", "dur": 3.4},
+ {"type": "statement", "text_": "Check off gifts as you buy them — and *see what's left*", "dur": 4.0, "size": 90},
+ {"type": "steps", "title": "On a computer:", "items": ["Select cells B2 to B20", "Click Insert, then Checkbox", "Check each gift you bought"], "highlight_last": true},
+ {"type": "labeled_rows", "title": "Count them *automatically*", "rows": [["BOUGHT", "=COUNTIF(B2:B20, TRUE)"], ["LEFT", "=COUNTIF(B2:B20, FALSE)"]]},
+ {"type": "statement", "text_": "Your list *updates itself*", "sub": "as you check boxes", "dur": 3.4, "size": 100}
+]}
