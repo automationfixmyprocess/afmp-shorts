@@ -1,0 +1,49 @@
+{
+ "slug": "2026-12-11-reopen-closed-tab",
+ "music_style": "lofi",
+ "music_key": 0,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Closed the wrong tab? *Get it back*",
+   "sub": "One shortcut. 2 seconds.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Press *this:*",
+   "rows": [
+    [
+     "WINDOWS",
+     "Ctrl + Shift + T"
+    ],
+    [
+     "MAC",
+     "Cmd + Shift + T"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Your tab comes *right back*",
+   "sub": "Just pick up where you left off",
+   "dur": 3.2,
+   "size": 100
+  },
+  {
+   "type": "statement",
+   "text_": "Press it *again* for the tab before that",
+   "sub": "Most recently closed first",
+   "dur": 3.8,
+   "size": 90
+  },
+  {
+   "type": "statement",
+   "text_": "Works in *Chrome, Firefox* and Safari",
+   "sub": "Safari on Mac",
+   "dur": 3.4,
+   "size": 90
+  }
+ ]
+}

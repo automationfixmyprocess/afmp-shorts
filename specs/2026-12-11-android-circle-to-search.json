@@ -1,0 +1,47 @@
+{
+ "slug": "2026-12-11-android-circle-to-search",
+ "music_style": "upbeat",
+ "music_key": 2,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Search *anything* on your Android screen",
+   "sub": "No screenshots needed.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "statement",
+   "text_": "It's called\n*Circle to Search*",
+   "sub": "A Google feature on Android",
+   "dur": 3.2,
+   "size": 95
+  },
+  {
+   "type": "steps",
+   "title": "Here's how:",
+   "items": [
+    "Hold the Home button",
+    "(or the bottom handle)",
+    "Wait for the glow",
+    "Circle or tap what you see",
+    "Results pop up below"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "statement",
+   "text_": "Tap *Translate* to translate your whole screen",
+   "sub": "Menus, messages, websites",
+   "dur": 3.8,
+   "size": 90
+  },
+  {
+   "type": "statement",
+   "text_": "Pixel 6 and later + *select Android phones*",
+   "sub": "Check yours: hold the Home button",
+   "dur": 3.6,
+   "size": 85
+  }
+ ]
+}

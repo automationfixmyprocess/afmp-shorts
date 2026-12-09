@@ -1,0 +1,47 @@
+{
+ "slug": "2026-12-11-iphone-notes-scanner",
+ "music_style": "bright",
+ "music_key": -1,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Your iPhone is a free *scanner*",
+   "sub": "No scanner app needed.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "statement",
+   "text_": "Holiday receipts, warranties, *return slips*",
+   "sub": "Scan them before you lose them",
+   "dur": 3.8,
+   "size": 90
+  },
+  {
+   "type": "steps",
+   "title": "In the Notes app:",
+   "items": [
+    "Open or start a note",
+    "Tap the paperclip button",
+    "Tap Scan Documents",
+    "Hold the page in view",
+    "Tap Done"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "statement",
+   "text_": "It *scans automatically* when it spots the page",
+   "sub": "Auto mode · or tap Shutter",
+   "dur": 3.8,
+   "size": 85
+  },
+  {
+   "type": "statement",
+   "text_": "Scan *more pages* into the same note",
+   "sub": "Steps for iOS 26",
+   "dur": 3.4,
+   "size": 95
+  }
+ ]
+}
