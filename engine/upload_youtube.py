@@ -119,11 +119,24 @@ def access_token():
 
 
 def my_channel(token):
-    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true",
                                  headers={"Authorization": f"Bearer {token}"})
     _, _, body = http(req)
     items = json.loads(body).get("items", [])
     return items[0] if items else None
+
+
+def recent_uploads(token, channel):
+    """{title: video_id} for the channel's last 50 uploads (private ones included), to avoid double uploads."""
+    pl = channel.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+    if not pl:
+        return {}
+    req = urllib.request.Request(
+        f"https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId={pl}",
+        headers={"Authorization": f"Bearer {token}"})
+    _, _, body = http(req)
+    return {i["snippet"]["title"].strip(): i["snippet"]["resourceId"]["videoId"]
+            for i in json.loads(body).get("items", [])}
 
 
 def upload(token, path, meta, publish_at):
@@ -202,11 +215,19 @@ def main():
 
     if mode == "--upload-one":
         todo = todo[:1]
+    existing = recent_uploads(token, ch)
     done, err = 0, None
     for r, slot in todo:
         path = os.path.join(ROOT, "videos", r["slug"] + ".mp4")
         try:
             meta = load_meta(r)
+            dup = existing.get(meta["title"].strip())
+            if dup:  # already on YouTube (e.g. uploaded via Windsor) -> record it, don't upload again
+                r.update(status="scheduled", video_id=dup, url=f"https://www.youtube.com/watch?v={dup}")
+                r["notes"] += " | found already on YouTube (same title); not re-uploaded - check its schedule"
+                write_rows(fields, rows)
+                summary(f"- {r['slug']}: already on YouTube as {dup}, skipped upload")
+                continue
             res = upload(token, path, meta, slot)
         except QuotaError as e:
             err = f"YouTube quota/limit reached after {done} upload(s): {e}"
