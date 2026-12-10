@@ -1,0 +1,52 @@
+{
+ "slug": "2026-12-12-ai-ask-for-3-versions",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Never take AI's *first* answer",
+   "sub": "Ask for this instead.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people type:",
+   "quote": "“Write a caption for my bake sale.”",
+   "result": "= one so-so option"
+  },
+  {
+   "type": "good_example",
+   "label": "Try this:",
+   "body": "Write a caption for my bake sale. *Give me 3 versions: funny, short, heartfelt.*",
+   "result": "= pick the best one"
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Ask for *3 versions*",
+   "rows": [
+    [
+     "TONE",
+     "funny · formal · warm"
+    ],
+    [
+     "LENGTH",
+     "one line · a paragraph"
+    ],
+    [
+     "READER",
+     "coworkers · family · boss"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Then say:\n*“Combine 1 and 3”*",
+   "sub": "Works in any AI chatbot",
+   "dur": 3.4,
+   "size": 90
+  }
+ ]
+}

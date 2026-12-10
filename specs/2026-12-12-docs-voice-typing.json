@@ -1,0 +1,63 @@
+{
+ "slug": "2026-12-12-docs-voice-typing",
+ "music_style": "lofi",
+ "music_key": 1,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Stop typing your *Google Docs*",
+   "sub": "Just talk instead.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "steps",
+   "title": "On your computer:",
+   "items": [
+    "Open a Google Doc",
+    "Click Tools",
+    "Click Voice typing",
+    "Click the microphone",
+    "Start talking"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Say these *out loud:*",
+   "rows": [
+    [
+     "“PERIOD”",
+     "adds a period"
+    ],
+    [
+     "“COMMA”",
+     "adds a comma"
+    ],
+    [
+     "“NEW LINE”",
+     "starts a new line"
+    ],
+    [
+     "“STOP LISTENING”",
+     "turns it off"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Draft holiday letters *hands-free*",
+   "sub": "Talk instead of typing",
+   "dur": 3.4,
+   "size": 95
+  },
+  {
+   "type": "statement",
+   "text_": "Works in *Chrome, Edge* and Safari",
+   "sub": "English voice commands",
+   "dur": 3.4,
+   "size": 90
+  }
+ ]
+}

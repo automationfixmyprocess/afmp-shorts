@@ -1,0 +1,81 @@
+{
+ "slug": "2026-12-12-iphone-airtag-airline",
+ "music_style": "bright",
+ "music_key": -2,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Lost bag? Your *iPhone* can help",
+   "sub": "If your bag has an AirTag.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "statement",
+   "text_": "Share your bag's location *with the airline*",
+   "sub": "Find My · iOS 18.2 or later",
+   "dur": 3.6,
+   "size": 90
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In the Find My app:",
+   "screens": [
+    {
+     "title": "Find My",
+     "rows": [
+      "",
+      "",
+      "Items",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Tap the *Items* tab"
+    },
+    {
+     "title": "Items",
+     "rows": [
+      "",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Tap your *bag's AirTag*"
+    },
+    {
+     "title": "",
+     "rows": [
+      "",
+      "",
+      "",
+      "Share Item Location"
+     ],
+     "tap": 3,
+     "caption": "Scroll down → *Share Item Location*"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Tap *Continue*, then send the link to your airline",
+   "sub": "Copy it or tap Share Link",
+   "dur": 3.8,
+   "size": 85
+  },
+  {
+   "type": "statement",
+   "text_": "Accepted by *Delta, United,*\nAmerican & more",
+   "sub": "Check with your airline",
+   "dur": 3.6,
+   "size": 85
+  },
+  {
+   "type": "statement",
+   "text_": "The link stops after *7 days*",
+   "sub": "or once your bag is found",
+   "dur": 3.2,
+   "size": 95
+  }
+ ]
+}
