@@ -107,8 +107,8 @@ If any answer is "no", fix and re-render (up to 2 tries); otherwise skip it (sta
 reason in notes) and make a replacement topic if time allows.
 
 ### 6. Publish
-**Uploader: `windsor`** (switch this word to `github-actions` once the owner's setup below passes
-its first real upload; until then use Windsor as described in 6.1–6.4).
+**Uploader: `github-actions`** (live since 2026-12-10; first test upload verified private + publishAt).
+Use the Windsor steps (6.1–6.4) only as a fallback when the workflow fails.
 
 **When the uploader is `github-actions`** (the channel's own YouTube API project, 100 uploads/day free):
 1. For each Short that passed, copy `out/<slug>.mp4` → `videos/<slug>.mp4` and write
@@ -227,7 +227,7 @@ The owner approved automatic replies as the channel to grow engagement.
 6. Commit and push. Send the owner a short phone-friendly report: totals, top video, what
    changes this week.
 
-## Own YouTube API uploader — setup status (started 2026-12-10)
+## Own YouTube API uploader — set up 2026-12-10 (DONE)
 Windsor's team limit is 1 upload/day, so the owner approved moving uploads to the channel's own
 Google Cloud project `afmp-uploader` (YouTube Data API v3) run from GitHub Actions.
 Owner steps: 1) create project + enable API · 2) OAuth consent screen (External, **In production**,
@@ -238,3 +238,7 @@ scopes `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.co
 Then: run the workflow in `check` mode, then one real upload; verify on YouTube (Windsor
 `get_data`/the video URL) that it's private with the right go-live time; then set Uploader to
 `github-actions` in step 6. Never ask the owner to paste secrets into chat.
+Status 2026-12-10: setup complete. App is **In production** (External); home + privacy pages are served by GitHub
+Pages from `docs/` (automationfixmyprocess.github.io/afmp-shorts/) — keep them, Google requires them for production.
+Workflow modes: upload (default), upload-one (test), check (sign-in only), dry-run. Trigger manually with
+`gh api -X POST repos/automationfixmyprocess/afmp-shorts/actions/workflows/upload.yml/dispatches -f ref=main -f 'inputs[mode]=check'`.
