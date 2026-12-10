@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "upload, check (test sign-in only) or dry-run"
+        description: "upload, upload-one (test), check (test sign-in only) or dry-run"
         default: upload
         type: choice
-        options: [upload, check, dry-run]
+        options: [upload, upload-one, check, dry-run]
   schedule:
     - cron: "23 9 * * *"   # daily backup run, ~1:23 AM PT
 

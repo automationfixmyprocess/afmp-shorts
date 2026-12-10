@@ -12,6 +12,7 @@ For each ready row (oldest publish time first):
 Stops at the first quota/limit error and leaves the remaining rows `ready`.
 
 Modes:  python3 engine/upload_youtube.py            upload
+        python3 engine/upload_youtube.py --upload-one  upload only the oldest ready row (test)
         python3 engine/upload_youtube.py --check    verify credentials + channel, no upload
         python3 engine/upload_youtube.py --dry-run  print the slot plan, no network
 """
@@ -199,6 +200,8 @@ def main():
         summary(f"Credentials OK. {len(todo)} ready row(s) would upload.")
         return
 
+    if mode == "--upload-one":
+        todo = todo[:1]
     done, err = 0, None
     for r, slot in todo:
         path = os.path.join(ROOT, "videos", r["slug"] + ".mp4")
