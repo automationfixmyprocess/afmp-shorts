@@ -1,0 +1,45 @@
+name: Upload ready videos to YouTube
+
+on:
+  push:
+    branches: [main]
+    paths: [tracker.csv]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "upload, check (test sign-in only) or dry-run"
+        default: upload
+        type: choice
+        options: [upload, check, dry-run]
+  schedule:
+    - cron: "23 9 * * *"   # daily backup run, ~1:23 AM PT
+
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 engine/upload_youtube.py --${{ github.event.inputs.mode || 'upload' }}
+      - name: Save tracker
+        if: always()
+        run: |
+          if git diff --quiet tracker.csv; then exit 0; fi
+          git config user.name "afmp-uploader"
+          git config user.email "afmp-uploader@users.noreply.github.com"
+          git add tracker.csv
+          git commit -m "Uploader: mark uploaded videos scheduled"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

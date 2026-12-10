@@ -1,0 +1,15 @@
+{
+ "title": "Google Sheets Can Count Your Checked Boxes ✅ #shorts",
+ "description": "Turn your holiday gift list into a checklist that counts itself.\nSelect B2:B20 → Insert → Checkbox. Then use =COUNTIF(B2:B20, TRUE) for bought and =COUNTIF(B2:B20, FALSE) for what's left.\n\n💬 Comment the app or task you want automated next!\nLike, subscribe & share — @AutomationFixMyProcess posts new tech & automation tips every day!\n#googlesheets #spreadsheet #giftlist #productivity #shorts",
+ "tags": [
+  "google sheets tips",
+  "google sheets checkbox",
+  "countif",
+  "gift list",
+  "spreadsheet tricks",
+  "productivity hacks",
+  "google sheets tutorial"
+ ],
+ "category_id": "28",
+ "made_for_kids": false
+}

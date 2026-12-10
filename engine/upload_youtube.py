@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Upload every `ready` row in tracker.csv to YouTube with the channel's own API project.
+
+Runs in GitHub Actions (.github/workflows/upload.yml). Needs three env vars, stored as
+GitHub repository secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+
+For each ready row (oldest publish time first):
+  - metadata comes from specs/<slug>.meta.json (Shorts) or specs/long/<slug>.meta.json (long-form)
+  - keeps its tracker slot if it is >= 1 h ahead and no other row uses it; otherwise takes the
+    earliest open slot >= 1 h ahead (Shorts: RUNBOOK slots; long-form: 5 PM ET next free day)
+  - uploads as private with publishAt = slot, then marks the row `scheduled` with video_id/url.
+Stops at the first quota/limit error and leaves the remaining rows `ready`.
+
+Modes:  python3 engine/upload_youtube.py            upload
+        python3 engine/upload_youtube.py --check    verify credentials + channel, no upload
+        python3 engine/upload_youtube.py --dry-run  print the slot plan, no network
+"""
+import csv, json, os, sys, urllib.request, urllib.parse, urllib.error
+from datetime import datetime, timedelta, time
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TRACKER = os.path.join(ROOT, "tracker.csv")
+ET = ZoneInfo("America/New_York")
+EXPECTED_CHANNEL = "AutomationFixMyProcess"
+WEEKDAY_SLOTS = [time(11), time(15), time(19)]
+WEEKEND_SLOTS = [time(10), time(14), time(19)]
+LONG_SLOT = time(17)
+FREE_STATUSES = {"skipped", "pulled"}  # rows with these statuses don't hold a slot
+
+
+def now_et():
+    return datetime.now(ET)
+
+
+def parse_et(s):
+    return datetime.fromisoformat(s).astimezone(ET) if s else None
+
+
+def fmt_et(dt):
+    return dt.astimezone(ET).isoformat()
+
+
+def short_slots_from(start):
+    day = start.date()
+    for _ in range(60):
+        for t in (WEEKEND_SLOTS if day.weekday() >= 5 else WEEKDAY_SLOTS):
+            yield datetime.combine(day, t, ET)
+        day += timedelta(days=1)
+
+
+def long_slots_from(start):
+    day = start.date()
+    for _ in range(60):
+        yield datetime.combine(day, LONG_SLOT, ET)
+        day += timedelta(days=1)
+
+
+def plan(rows, now):
+    """Return [(row, slot_dt)] for ready rows, in upload order, updating nothing."""
+    earliest = now + timedelta(hours=1)
+    ready = [r for r in rows if r["status"] == "ready"]
+    ready.sort(key=lambda r: parse_et(r["publish_at_et"]) or earliest)
+    used = {parse_et(r["publish_at_et"]) for r in rows
+            if r["status"] not in FREE_STATUSES and r["status"] != "ready" and r["publish_at_et"]}
+    out = []
+    for r in ready:
+        want = parse_et(r["publish_at_et"])
+        if want and want >= earliest and want not in used:
+            slot = want
+        else:
+            gen = long_slots_from(earliest) if r["category"] == "long-form" else short_slots_from(earliest)
+            slot = next(s for s in gen if s >= earliest and s not in used)
+        used.add(slot)
+        out.append((r, slot))
+    return out
+
+
+def load_meta(row):
+    slug = row["slug"]
+    p = os.path.join(ROOT, "specs", "long" if row["category"] == "long-form" else "", slug + ".meta.json")
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ---------- YouTube API ----------
+class QuotaError(Exception):
+    pass
+
+
+def http(req, data=None):
+    try:
+        with urllib.request.urlopen(req, data=data, timeout=600) as resp:
+            return resp.status, dict(resp.headers), resp.read()
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        if e.code in (403, 429) and any(k in body for k in
+                ("quotaExceeded", "uploadLimitExceeded", "rateLimitExceeded", "dailyLimitExceeded")):
+            raise QuotaError(body[:500])
+        raise RuntimeError(f"HTTP {e.code} {req.full_url.split('?')[0]}: {body[:800]}")
+
+
+def access_token():
+    data = urllib.parse.urlencode({
+        "client_id": os.environ["YT_CLIENT_ID"],
+        "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+        "grant_type": "refresh_token",
+    }).encode()
+    try:
+        _, _, body = http(urllib.request.Request("https://oauth2.googleapis.com/token", method="POST"), data)
+    except RuntimeError as e:
+        if "invalid_grant" in str(e):
+            raise SystemExit("::error::Google sign-in expired or revoked (invalid_grant). "
+                             "Owner must redo the sign-in step and update YT_REFRESH_TOKEN.")
+        raise
+    return json.loads(body)["access_token"]
+
+
+def my_channel(token):
+    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                 headers={"Authorization": f"Bearer {token}"})
+    _, _, body = http(req)
+    items = json.loads(body).get("items", [])
+    return items[0] if items else None
+
+
+def upload(token, path, meta, publish_at):
+    body = {
+        "snippet": {"title": meta["title"], "description": meta["description"],
+                    "tags": meta.get("tags", []), "categoryId": str(meta.get("category_id", "28"))},
+        "status": {"privacyStatus": "private",
+                   "publishAt": publish_at.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "selfDeclaredMadeForKids": bool(meta.get("made_for_kids", False))},
+    }
+    size = os.path.getsize(path)
+    init = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        method="POST",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"})
+    _, headers, _ = http(init, json.dumps(body).encode())
+    location = headers.get("Location") or headers.get("location")
+    with open(path, "rb") as f:
+        data = f.read()
+    put = urllib.request.Request(location, method="PUT",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4",
+                                          "Content-Length": str(size)})
+    _, _, resp = http(put, data)
+    return json.loads(resp)
+
+
+# ---------- main ----------
+def read_rows():
+    with open(TRACKER, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        return reader.fieldnames, list(reader)
+
+
+def write_rows(fields, rows):
+    with open(TRACKER, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def summary(line):
+    print(line)
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if p:
+        with open(p, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "--upload"
+    fields, rows = read_rows()
+    todo = plan(rows, now_et())
+
+    if mode == "--dry-run":
+        for r, slot in todo:
+            moved = "" if fmt_et(slot) == r["publish_at_et"] else f"  (moved from {r['publish_at_et']})"
+            print(f"{r['slug']}: {fmt_et(slot)}{moved}")
+        print(f"{len(todo)} ready row(s)")
+        return
+
+    if not all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        summary("Uploader not set up yet (YT_* secrets missing) - nothing done.")
+        return
+
+    token = access_token()
+    ch = my_channel(token)
+    title = ch["snippet"]["title"] if ch else None
+    handle = (ch or {}).get("snippet", {}).get("customUrl", "")
+    summary(f"Signed in to channel: {title} {handle}")
+    if not ch or EXPECTED_CHANNEL.lower() not in (title or "").lower() + handle.lower():
+        raise SystemExit(f"::error::Signed in to the wrong channel ({title} {handle}); expected {EXPECTED_CHANNEL}.")
+    if mode == "--check":
+        summary(f"Credentials OK. {len(todo)} ready row(s) would upload.")
+        return
+
+    done, err = 0, None
+    for r, slot in todo:
+        path = os.path.join(ROOT, "videos", r["slug"] + ".mp4")
+        try:
+            meta = load_meta(r)
+            res = upload(token, path, meta, slot)
+        except QuotaError as e:
+            err = f"YouTube quota/limit reached after {done} upload(s): {e}"
+            break
+        except Exception as e:  # leave row ready, stop so nothing goes out of order
+            err = f"{r['slug']}: {e}"
+            break
+        vid = res["id"]
+        moved = fmt_et(slot) != r["publish_at_et"]
+        r.update(status="scheduled", video_id=vid, url=f"https://www.youtube.com/watch?v={vid}",
+                 publish_at_et=fmt_et(slot))
+        r["notes"] = (r["notes"] + f" | uploaded by GitHub Actions {now_et():%Y-%m-%d}"
+                      + (" (slot moved)" if moved else "") + f"; YouTube status {res.get('status', {}).get('privacyStatus')}"
+                      + f" publishAt {res.get('status', {}).get('publishAt')}")
+        write_rows(fields, rows)  # save after each upload so a crash can't cause a double upload
+        done += 1
+        summary(f"- Uploaded {r['slug']} -> {vid}, goes live {fmt_et(slot)}")
+
+    summary(f"{done} uploaded, {len(todo) - done} still ready.")
+    if err:
+        raise SystemExit(f"::error::{err}")
+
+
+if __name__ == "__main__":
+    main()

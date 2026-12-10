@@ -107,6 +107,28 @@ If any answer is "no", fix and re-render (up to 2 tries); otherwise skip it (sta
 reason in notes) and make a replacement topic if time allows.
 
 ### 6. Publish
+**Uploader: `windsor`** (switch this word to `github-actions` once the owner's setup below passes
+its first real upload; until then use Windsor as described in 6.1–6.4).
+
+**When the uploader is `github-actions`** (the channel's own YouTube API project, 100 uploads/day free):
+1. For each Short that passed, copy `out/<slug>.mp4` → `videos/<slug>.mp4` and write
+   `specs/<slug>.meta.json`: `{"title", "description", "tags", "category_id": "28", "made_for_kids": false}`
+   (same title/description/tag rules as 6.3 below).
+2. Add/keep its tracker row as `ready` with its slot in `publish_at_et`. Commit and push. The push
+   to `tracker.csv` starts the workflow `.github/workflows/upload.yml`, which runs
+   `engine/upload_youtube.py`: it uploads every `ready` row oldest first as private + `publishAt`,
+   moves a row to the next open slot if its slot is under 1 hour away, and commits the tracker back
+   (`scheduled`, video_id, url). Step 2.1 ("upload ready rows first") is then just a push.
+3. Wait ~3 min, check the run: `gh api "repos/automationfixmyprocess/afmp-shorts/actions/runs?per_page=3"`
+   (and `.../actions/runs/<id>/jobs` for the log), then `git pull` and read the tracker.
+   - `invalid_grant` / "sign-in expired": the owner must redo the sign-in step (OAuth Playground)
+     and update the `YT_REFRESH_TOKEN` secret. Tell them; use Windsor for 1 upload meanwhile.
+   - quota/limit error: rows stay `ready`; the daily backup run (09:23 UTC) retries.
+   - **Never upload the same row with Windsor while the workflow may be running** (double upload).
+     Use Windsor only if the workflow failed, and only after `git pull` shows the row still `ready`.
+4. Windsor is still used for comments, analytics, `update_video_details` and pulling videos.
+
+**When the uploader is `windsor`:**
 For each Short that passed:
 1. Copy `out/<slug>.mp4` → `videos/<slug>.mp4`, commit, push to `main`.
 2. If its slot is now less than 1 hour away, move it to the next open slot. Upload in slot order.
@@ -204,3 +226,15 @@ The owner approved automatic replies as the channel to grow engagement.
    as negative/sensitive so the owner can decide, and the top viewer topic requests.
 6. Commit and push. Send the owner a short phone-friendly report: totals, top video, what
    changes this week.
+
+## Own YouTube API uploader — setup status (started 2026-12-10)
+Windsor's team limit is 1 upload/day, so the owner approved moving uploads to the channel's own
+Google Cloud project `afmp-uploader` (YouTube Data API v3) run from GitHub Actions.
+Owner steps: 1) create project + enable API · 2) OAuth consent screen (External, **In production**,
+not Testing — Testing tokens expire in 7 days) + OAuth client (Web app, redirect URI
+`https://developers.google.com/oauthplayground`) · 3) get a refresh token in OAuth Playground with
+scopes `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
+· 4) add repo secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+Then: run the workflow in `check` mode, then one real upload; verify on YouTube (Windsor
+`get_data`/the video URL) that it's private with the right go-live time; then set Uploader to
+`github-actions` in step 6. Never ask the owner to paste secrets into chat.
