@@ -226,6 +226,84 @@ def endcard(dur=5.4):
     return (dur, f)
 
 
+# ---------- tap-through phone demo ----------
+PW, PH = 640, 900  # phone size on screen
+
+@functools.lru_cache(None)
+def _demo_screen(title, rows, tap, toggle, pressed, on, back):
+    """One phone screen: large title + grouped rows. rows: tuple of labels ('' = blank placeholder row)."""
+    im = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, PW - 1, PH - 1], 86, fill=(12, 13, 22, 255), outline=(95, 100, 135, 255), width=9)
+    d.rounded_rectangle([PW / 2 - 85, 30, PW / 2 + 85, 72], 21, fill=(0, 0, 0, 255))
+    d.text((70, 52), "9:41", font=font(F_BOLD, 30), fill=WHITE, anchor="lm")
+    y = 120
+    if back:
+        d.text((48, y + 20), "‹ Back", font=font(F_SEMI, 32), fill=CYAN, anchor="lm")
+    y += 62
+    tt = text(title, F_BLACK, 56, PW - 90, WHITE, YELLOW, "left")
+    im.alpha_composite(tt, (44, y)); y += tt.height + 24
+    rh, x0, x1 = 108, 28, PW - 28
+    d.rounded_rectangle([x0, y, x1, y + rh * len(rows)], 30, fill=(30, 32, 48, 255))
+    for i, lab in enumerate(rows):
+        ry = y + i * rh
+        if i == tap and pressed:
+            d.rounded_rectangle([x0 + 4, ry + 4, x1 - 4, ry + rh - 4], 26, fill=CYAN + (70,), outline=CYAN + (255,), width=4)
+        if i: d.line([(x0 + 30, ry), (x1 - 20, ry)], fill=(60, 64, 86, 255), width=2)
+        cy = ry + rh / 2
+        if lab:
+            col = (YELLOW if (i == tap and pressed) else WHITE)
+            d.text((x0 + 34, cy), lab, font=font(F_BOLD, 42), fill=col, anchor="lm")
+        else:
+            w = 170 + (i * 97) % 150
+            d.rounded_rectangle([x0 + 34, cy - 12, x0 + 34 + w, cy + 12], 12, fill=(70, 74, 100, 255))
+        if i == tap and toggle:
+            sw, sh = 104, 60; sx = x1 - 34 - sw
+            d.rounded_rectangle([sx, cy - sh / 2, sx + sw, cy + sh / 2], sh // 2, fill=(GREEN if on else (80, 84, 108)) + (255,))
+            kx = sx + sw - sh / 2 if on else sx + sh / 2
+            d.ellipse([kx - 25, cy - 25, kx + 25, cy + 25], fill=WHITE + (255,))
+        else:
+            d.text((x1 - 40, cy), "›", font=font(F_BOLD, 44), fill=(120, 124, 150, 255), anchor="mm")
+    return im, y, rh
+
+
+def tap_demo(headline, screens, per=2.4, dur=None):
+    """Phone that taps through screens step by step (generic UI, no logos).
+    screens: [{"title": "Settings", "rows": ["Wi-Fi", "", "Focus"], "tap": 2, "toggle": false, "caption": "Tap *Focus*"}]
+    Rows you haven't verified must be "" (shown as blank placeholder bars). Max 6 rows, labels <= ~22 chars.
+    caption (optional, per screen) replaces the headline while that screen is shown."""
+    n = len(screens)
+    dur = dur or round(0.5 + per * n + 0.9, 1)
+    scr = [(s["title"], tuple(s["rows"]), int(s["tap"]), bool(s.get("toggle")), s.get("caption") or headline) for s in screens]
+    PCY = 960  # phone centre y (phone spans ~510-1410, clear of the bottom 20%)
+    def f(L, t, d, T):
+        k = min(n - 1, int(max(0, t - 0.5) // per)); u = max(0, t - 0.5) - k * per
+        title, rows, tap, toggle, cap = scr[k]
+        # caption: pop in again for each new screen
+        pop(L, text(cap, F_BLACK, 76, 960, WHITE, YELLOW), W / 2, 330, u if k else t, 0.0)
+        pressed = u > 0.85 or k < int(max(0, t - 0.5) // per)
+        on = toggle and u > 1.15
+        im, y0, rh = _demo_screen(title, rows, tap, toggle, pressed, on, k > 0)
+        # slide in from the right for screens after the first
+        e = ease_out_cubic(u / 0.4) if k else ease_out_cubic(t / 0.5)
+        dx = (1 - e) * (420 if k else 0)
+        put(L, im, W / 2 + dx, PCY, alpha=e if not k else 1.0)
+        # finger tap ring
+        if 0.55 < u < 1.7:
+            p = clamp((u - 0.55) / 0.3)
+            tx = W / 2 + PW / 2 - 120  # right side of the row (over the chevron / switch)
+            ty = PCY - PH / 2 + y0 + tap * rh + rh / 2
+            dr = ImageDraw.Draw(L)
+            r = 46 - 10 * ease_out_cubic(clamp((u - 0.85) / 0.2))
+            ring = 46 + 50 * clamp((u - 0.85) / 0.5)
+            a = int(255 * p * (1 - clamp((u - 1.4) / 0.3)))
+            dr.ellipse([tx - r, ty - r, tx + r, ty + r], fill=(255, 255, 255, int(a * 0.55)), outline=(255, 255, 255, a), width=5)
+            if u > 0.85:
+                ra = int(a * (1 - clamp((u - 0.85) / 0.5)))
+                dr.ellipse([tx - ring, ty - ring, tx + ring, ty + ring], outline=CYAN + (ra,), width=5)
+    return (dur, f)
+
+
 BUILDERS = {"hook": hook, "statement": statement, "steps": steps, "labeled_rows": labeled_rows,
             "bad_example": bad_example, "good_example": good_example, "phone_message": phone_message,
-            "chips": chips_scene, "big_number": big_number}
+            "chips": chips_scene, "big_number": big_number, "tap_demo": tap_demo}

@@ -8,13 +8,14 @@ import sys, os, json, subprocess
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from engine import render, still
-from blocks import BUILDERS, endcard, TAG
-import music
 
 spec_path = sys.argv[1]
 spec = json.load(open(spec_path))
 slug = spec["slug"]
+os.environ["AFMP_THEME"] = spec.get("theme", "midnight")  # must be set before importing the engine
+from engine import render, still
+from blocks import BUILDERS, endcard, TAG
+import music
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(root, "out"); os.makedirs(out, exist_ok=True)
 

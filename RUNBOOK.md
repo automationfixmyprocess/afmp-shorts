@@ -88,8 +88,21 @@ Scene types (see `specs/EXAMPLE-all-blocks.json` for every one in use). Text sup
 | `big_number` | `number`, `caption`, `sub`? | Stat / time saved |
 | `phone_message` | `headline`, `title`, `subtitle`, `status`, `message`, `footer`? | Phone mockup with a message |
 | `chips` | `headline`, `label`, `items` (2–3 short), `visual` = hosts/wave/none | "Great for:" tags |
+| `tap_demo` | `headline`, `screens` [{`title`, `rows` (≤6, labels ≤22 chars, `""` = blank placeholder), `tap` (row index), `toggle`?, `caption`?}] (2–5 screens) | Phone that taps through the menu path step by step. **Preferred over `steps` whenever the tip has a menu path** |
 
 Guidelines: 4–6 scenes + end card, **25–40 s total**. Hook → why it matters → steps → payoff.
+
+**Look & variety (owner gave Claude the call on format, 2026-12-10; keep it pleasing to the eye):**
+- `theme`: one of `midnight`, `ocean`, `sunset`, `forest`, `grape` (colours, background pattern).
+  **Never the same theme for two Shorts in a row on the schedule**, and use 3 different themes each day.
+- Use `tap_demo` for any tip with a menu path (Settings → …). Row labels you show must be the exact
+  verified menu names; every row you haven't verified must be `""` (blank bar) — never invent menu items.
+  Use a short `caption` per screen ("Tap *Keyboard*"). Keep `steps` for non-menu how-tos.
+- Don't repeat the exact same scene sequence in two Shorts in a row (mix `statement`, `big_number`,
+  `bad_example`/`good_example`, `labeled_rows`, `chips`, `tap_demo`).
+- Why: YouTube's monetization policy excludes "inauthentic" content that looks templated or
+  mass-produced (support.google.com/youtube/answer/1311392). Each Short must look and read distinct.
+- **No voiceover** — owner decision 2026-12-10 (no recordings, no AI voice). Text + music only.
 
 Render: `python3 engine/make_short.py specs/<slug>.json` → `out/<slug>.mp4` and
 `out/<slug>_check.png`. **Read the check image** and fix any text that overflows, wraps badly

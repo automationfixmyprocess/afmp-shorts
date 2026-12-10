@@ -12,16 +12,31 @@ F_XBOLD = FD + "InterDisplay-ExtraBold.otf"
 F_BOLD = FD + "InterDisplay-Bold.otf"
 F_SEMI = FD + "InterDisplay-SemiBold.otf"
 
-BG_TOP = (9, 12, 28)
-BG_BOT = (18, 14, 44)
+# Colour themes. Pick one per Short with "theme" in the spec (make_short sets AFMP_THEME before import).
+# CYAN = accent colour, YELLOW = highlight colour (names kept for backwards compatibility).
+THEMES = {
+    "midnight": dict(BG_TOP=(9, 12, 28), BG_BOT=(18, 14, 44), MUTED=(160, 168, 200), CYAN=(61, 224, 255),
+                     YELLOW=(255, 210, 63), CARD=(28, 32, 62), CARD2=(38, 44, 84),
+                     BLOBS=[(61, 224, 255), (150, 80, 255), (255, 210, 63)], PATTERN="dots"),
+    "ocean":    dict(BG_TOP=(4, 20, 34), BG_BOT=(6, 38, 56), MUTED=(150, 190, 205), CYAN=(72, 230, 200),
+                     YELLOW=(255, 214, 92), CARD=(14, 44, 64), CARD2=(20, 60, 84),
+                     BLOBS=[(40, 200, 220), (40, 120, 255), (72, 230, 200)], PATTERN="grid"),
+    "sunset":   dict(BG_TOP=(30, 10, 28), BG_BOT=(58, 18, 40), MUTED=(215, 170, 185), CYAN=(255, 128, 102),
+                     YELLOW=(255, 214, 110), CARD=(62, 26, 50), CARD2=(84, 36, 64),
+                     BLOBS=[(255, 110, 90), (220, 60, 140), (255, 190, 80)], PATTERN="diagonal"),
+    "forest":   dict(BG_TOP=(6, 22, 18), BG_BOT=(12, 38, 30), MUTED=(160, 200, 180), CYAN=(110, 232, 150),
+                     YELLOW=(250, 220, 90), CARD=(18, 48, 40), CARD2=(26, 64, 52),
+                     BLOBS=[(90, 220, 140), (40, 160, 200), (220, 220, 90)], PATTERN="dots"),
+    "grape":    dict(BG_TOP=(20, 10, 40), BG_BOT=(40, 16, 66), MUTED=(190, 170, 220), CYAN=(255, 120, 200),
+                     YELLOW=(255, 220, 100), CARD=(44, 26, 78), CARD2=(60, 36, 100),
+                     BLOBS=[(255, 100, 190), (130, 90, 255), (90, 200, 255)], PATTERN="grid"),
+}
+THEME_NAME = os.environ.get("AFMP_THEME", "midnight")
+_T = THEMES.get(THEME_NAME, THEMES["midnight"])
+BG_TOP, BG_BOT, MUTED, CYAN, YELLOW, CARD, CARD2 = (_T[k] for k in ("BG_TOP", "BG_BOT", "MUTED", "CYAN", "YELLOW", "CARD", "CARD2"))
 WHITE = (245, 247, 255)
-MUTED = (160, 168, 200)
-CYAN = (61, 224, 255)
-YELLOW = (255, 210, 63)
 RED = (255, 84, 104)
 GREEN = (64, 222, 140)
-CARD = (28, 32, 62)
-CARD2 = (38, 44, 84)
 
 
 @functools.lru_cache(None)
@@ -50,11 +65,20 @@ def _make_bg():
     bot = np.array(BG_BOT)[None, None, :]
     arr = (top * (1 - g) + bot * g).repeat(W, axis=1).astype(np.uint8)
     img = Image.fromarray(arr, "RGB").convert("RGBA")
-    # subtle dot grid
-    d = ImageDraw.Draw(img)
-    for y in range(40, H, 60):  # works for both orientations
-        for x in range(30, W, 60):
-            d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=(255, 255, 255, 14))
+    # subtle pattern (varies by theme), drawn on an overlay so it blends instead of overwriting pixels
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    pat = _T.get("PATTERN", "dots")
+    if pat == "grid":
+        for y in range(0, H, 90): d.line([(0, y), (W, y)], fill=(255, 255, 255, 16), width=2)
+        for x in range(0, W, 90): d.line([(x, 0), (x, H)], fill=(255, 255, 255, 16), width=2)
+    elif pat == "diagonal":
+        for k in range(-H, W, 70): d.line([(k, 0), (k + H, H)], fill=(255, 255, 255, 14), width=2)
+    else:
+        for y in range(40, H, 60):  # works for both orientations
+            for x in range(30, W, 60):
+                d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=(255, 255, 255, 70))
+    img.alpha_composite(ov)
     return img
 
 def _blob(color, r, a):
@@ -68,7 +92,8 @@ def background(T):
     global BG, BLOBS
     if BG is None:
         BG = _make_bg()
-        BLOBS = [(_blob(CYAN, 260, 70), 0.13, 0), (_blob((150, 80, 255), 320, 80), 0.09, 2), (_blob(YELLOW, 180, 30), 0.11, 4)]
+        b1, b2, b3 = _T["BLOBS"]
+        BLOBS = [(_blob(b1, 260, 70), 0.13, 0), (_blob(b2, 320, 80), 0.09, 2), (_blob(b3, 180, 30), 0.11, 4)]
     img = BG.copy()
     for i, (b, sp, ph) in enumerate(BLOBS):
         cx = W / 2 + math.sin(T * sp * 2 + ph) * 380

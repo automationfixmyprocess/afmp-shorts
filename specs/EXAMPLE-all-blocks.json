@@ -1,15 +1,126 @@
 {
-  "slug": "EXAMPLE-all-blocks",
-  "music_key": 2,
-  "scenes": [
-    {"type": "hook", "line": "Your AI answers feel *generic?*", "sub": "Blame the prompt.", "visual": "none", "dur": 3.4},
-    {"type": "bad_example", "label": "Most people type:", "quote": "“Write a resume summary.”", "result": "= bland, generic answer"},
-    {"type": "labeled_rows", "title": "Use this *4-part* formula", "rows": [["ROLE", "You're a hiring manager."], ["CONTEXT", "I'm an ER nurse, 5 years in."], ["TASK", "Write my resume summary."], ["FORMAT", "3 lines, confident tone."]]},
-    {"type": "good_example", "label": "Now type:", "body": "You're a hiring manager. I'm an ER nurse, 5 years in. Write my resume summary in *3 lines, confident tone.*", "result": "= specific, usable answer"},
-    {"type": "big_number", "number": "5 hrs", "caption": "saved *every week*", "sub": "by automating email replies"},
-    {"type": "steps", "title": "Here's how:", "items": ["Open Settings", "Tap Apps", "Tap Phone", "Pick “Ask Reason for Calling”"]},
-    {"type": "phone_message", "headline": "Strangers must say *who they are*", "title": "Unknown Caller", "subtitle": "+1 (555) 013-2297", "status": "Caller says:", "message": "Hi, this is Mike from Dr. Patel's dental office.", "footer": "...before your phone rings."},
-    {"type": "chips", "headline": "Two AI hosts *talk through your material*", "label": "Great for:", "items": ["Exams", "Long reports", "Your commute"]},
-    {"type": "statement", "text_": "Works in *any* AI chatbot", "sub": "ChatGPT · Gemini · Claude", "dur": 3.0}
-  ]
+ "slug": "EXAMPLE-all-blocks",
+ "music_key": 2,
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Your AI answers feel *generic?*",
+   "sub": "Blame the prompt.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people type:",
+   "quote": "“Write a resume summary.”",
+   "result": "= bland, generic answer"
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Use this *4-part* formula",
+   "rows": [
+    [
+     "ROLE",
+     "You're a hiring manager."
+    ],
+    [
+     "CONTEXT",
+     "I'm an ER nurse, 5 years in."
+    ],
+    [
+     "TASK",
+     "Write my resume summary."
+    ],
+    [
+     "FORMAT",
+     "3 lines, confident tone."
+    ]
+   ]
+  },
+  {
+   "type": "good_example",
+   "label": "Now type:",
+   "body": "You're a hiring manager. I'm an ER nurse, 5 years in. Write my resume summary in *3 lines, confident tone.*",
+   "result": "= specific, usable answer"
+  },
+  {
+   "type": "big_number",
+   "number": "5 hrs",
+   "caption": "saved *every week*",
+   "sub": "by automating email replies"
+  },
+  {
+   "type": "steps",
+   "title": "Here's how:",
+   "items": [
+    "Open Settings",
+    "Tap Apps",
+    "Tap Phone",
+    "Pick “Ask Reason for Calling”"
+   ]
+  },
+  {
+   "type": "phone_message",
+   "headline": "Strangers must say *who they are*",
+   "title": "Unknown Caller",
+   "subtitle": "+1 (555) 013-2297",
+   "status": "Caller says:",
+   "message": "Hi, this is Mike from Dr. Patel's dental office.",
+   "footer": "...before your phone rings."
+  },
+  {
+   "type": "chips",
+   "headline": "Two AI hosts *talk through your material*",
+   "label": "Great for:",
+   "items": [
+    "Exams",
+    "Long reports",
+    "Your commute"
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Works in *any* AI chatbot",
+   "sub": "ChatGPT · Gemini · Claude",
+   "dur": 3.0
+  },
+  {
+   "type": "tap_demo",
+   "headline": "Set it up:",
+   "screens": [
+    {
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "General",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Open Settings → *General*"
+    },
+    {
+     "title": "General",
+     "rows": [
+      "",
+      "Keyboard",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Keyboard*"
+    },
+    {
+     "title": "Keyboard",
+     "rows": [
+      "",
+      "Some Toggle"
+     ],
+     "tap": 1,
+     "toggle": true,
+     "caption": "Turn it *on*"
+    }
+   ]
+  }
+ ],
+ "theme": "midnight"
 }
