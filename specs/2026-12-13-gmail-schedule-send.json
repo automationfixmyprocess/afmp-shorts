@@ -1,0 +1,83 @@
+{
+ "slug": "2026-12-13-gmail-schedule-send",
+ "music_style": "lofi",
+ "music_key": 2,
+ "theme": "midnight",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Write it tonight. *Send it tomorrow.*",
+   "sub": "Gmail will wait for you.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In the Gmail app:",
+   "screens": [
+    {
+     "title": "",
+     "rows": [
+      "",
+      "",
+      "",
+      "Compose"
+     ],
+     "tap": 3,
+     "caption": "Tap *Compose*, write your email"
+    },
+    {
+     "title": "",
+     "rows": [
+      "",
+      "Schedule send",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *More* (top right) → *Schedule send*"
+    },
+    {
+     "title": "Schedule send",
+     "rows": [
+      "",
+      "",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Pick a *day and time*"
+    }
+   ]
+  },
+  {
+   "type": "labeled_rows",
+   "title": "On a *computer:*",
+   "rows": [
+    [
+     "1",
+     "Click the arrow next to Send"
+    ],
+    [
+     "2",
+     "Click Schedule send"
+    ],
+    [
+     "3",
+     "Pick a date and time"
+    ]
+   ]
+  },
+  {
+   "type": "big_number",
+   "number": "100",
+   "caption": "emails can be *scheduled*",
+   "sub": "at the same time"
+  },
+  {
+   "type": "statement",
+   "text_": "Changed your mind?\nTap *Cancel send*",
+   "sub": "in Scheduled · it goes back to drafts",
+   "dur": 3.6,
+   "size": 85
+  }
+ ]
+}

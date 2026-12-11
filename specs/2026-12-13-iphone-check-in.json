@@ -1,0 +1,83 @@
+{
+ "slug": "2026-12-13-iphone-check-in",
+ "music_style": "bright",
+ "music_key": 3,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Your iPhone tells family *you're home*",
+   "sub": "Automatically. No texting.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "statement",
+   "text_": "No more *“text me when you get there”*",
+   "sub": "It's called Check In\niOS 17+ on both iPhones",
+   "dur": 3.2,
+   "size": 88
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In Messages:",
+   "screens": [
+    {
+     "title": "Messages",
+     "rows": [
+      "",
+      "",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Open a chat with *family*"
+    },
+    {
+     "title": "",
+     "rows": [
+      "",
+      "",
+      "",
+      "More"
+     ],
+     "tap": 3,
+     "caption": "Tap *+* (you may need *More*)"
+    },
+    {
+     "title": "",
+     "rows": [
+      "",
+      "Check In",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Check In* → *Edit*"
+    },
+    {
+     "title": "Check In",
+     "rows": [
+      "When I arrive",
+      "After a timer"
+     ],
+     "tap": 0,
+     "caption": "Pick *When I arrive* → *Send*"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Arrive, and they get an *alert* you made it",
+   "sub": "Check In ends by itself",
+   "dur": 3.4,
+   "size": 88
+  },
+  {
+   "type": "statement",
+   "text_": "Way late and *not answering?*",
+   "sub": "They're sent your location",
+   "dur": 3.2,
+   "size": 92
+  }
+ ]
+}

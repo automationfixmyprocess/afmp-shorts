@@ -1,0 +1,58 @@
+{
+ "slug": "2026-12-13-ai-email-to-todo",
+ "music_style": "upbeat",
+ "music_key": -1,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Long email? Let AI *find your tasks*",
+   "visual": "wave",
+   "dur": 3.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people:",
+   "quote": "“Reread the whole thread… twice.”",
+   "result": "= tasks still slip through"
+  },
+  {
+   "type": "good_example",
+   "label": "Paste it into AI and type:",
+   "body": "List every *task, owner and deadline* in this email as a checklist.",
+   "result": "= a clear to-do list"
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Then *keep going:*",
+   "rows": [
+    [
+     "ASK",
+     "What's still unanswered?"
+    ],
+    [
+     "ASK",
+     "What do I owe, by when?"
+    ],
+    [
+     "ASK",
+     "Draft a short reply"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Works in *any* AI chatbot",
+   "sub": "ChatGPT · Gemini · Claude",
+   "dur": 3.0,
+   "size": 95
+  },
+  {
+   "type": "statement",
+   "text_": "Remove *private info* before you paste",
+   "sub": "Check your work rules first",
+   "dur": 3.2,
+   "size": 88
+  }
+ ]
+}
