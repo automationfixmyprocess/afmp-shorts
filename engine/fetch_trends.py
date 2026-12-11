@@ -28,8 +28,18 @@ SEEDS = ["how to automate", "iphone tips", "iphone hidden", "android tips", "cha
 NICHE = re.compile(r"\b(iphone|ios|ipad|android|pixel|samsung|galaxy|chatgpt|openai|gemini|claude|"
                    r"copilot|ai|siri|alexa|excel|sheets|gmail|outlook|windows|mac|macos|macbook|"
                    r"chrome|shortcut|shortcuts|automat\w*|zapier|notion|app|apps|productivity|"
-                   r"tips?|hacks?|settings?|feature|update|prompts?|google|microsoft|apple|"
+                   r"tips?|hacks?|prompts?|google|microsoft|apple|"
                    r"tech|laptop|phone|spam|scam|password|wifi|wi-fi)\b", re.I)
+
+
+FOREIGN = re.compile(r"[\u0900-\u0dff\u0600-\u06ff\u0e00-\u0eff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]|"
+                     r"\b(hindi|bangla|bengali|tamil|telugu|malayalam|kannada|marathi|urdu|"
+                     r"gujarati|punjabi|nepali|español|espanol|em portugues)\b", re.I)
+
+
+def us_english(text):
+    """Drop items aimed at non-US-English audiences (owner targets the US)."""
+    return not FOREIGN.search(text)
 
 
 def get(url, headers=None, timeout=30):
@@ -67,6 +77,8 @@ def yt_popular(token, region, cat):
         raise
     out = []
     for it in json.loads(body).get("items", []):
+        if not us_english(it["snippet"]["title"]):
+            continue
         sn, st = it["snippet"], it.get("statistics", {})
         out.append({"id": it["id"], "title": sn["title"], "channel": sn["channelTitle"],
                     "views": int(st.get("viewCount", 0)), "published": sn["publishedAt"][:10]})
@@ -90,7 +102,7 @@ def google_trends(geo):
 def yt_suggest(seed, gl):
     q = urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "en", "gl": gl, "q": seed})
     data = json.loads(get(f"https://suggestqueries.google.com/complete/search?{q}").decode("utf-8", "replace"))
-    return [s for s in data[1] if s.lower() != seed.lower()]
+    return [s for s in data[1] if s.lower() != seed.lower() and us_english(s)]
 
 
 def fmt_views(n):
@@ -137,7 +149,7 @@ def main():
             gb_terms = set()
             problems.append(f"Google Trends GB: {e}")
         for t in us:
-            mark = "🔧 " if NICHE.search(t["term"] + " " + t["news"]) else ""
+            mark = "🔧 " if NICHE.search(t["term"]) else ""
             tag = " **US+UK**" if t["term"].lower() in gb_terms else ""
             news = f" — _{t['news']}_" if t["news"] else ""
             lines.append(f"- {mark}{t['term']} ({t['traffic'] or '?'} searches){tag}{news}")
