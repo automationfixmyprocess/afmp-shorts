@@ -50,6 +50,18 @@ the quality gate, in `videos/`, not uploaded yet), `skipped`, `pulled`, `publish
    no tracker row uses.
 
 ### 3. Pick topics (one per needed slot)
+- **Read `trends/latest.md` first** (daily snapshot from `.github/workflows/trends.yml`, ~07:17 UTC;
+  added 2026-12-12 on owner request). It lists the US most-popular YouTube videos in Tech / How-to /
+  Education, US trending Google searches (niche ones marked 🔧) and US YouTube autocomplete for
+  niche seed phrases. If its date isn't today, the fetch failed — check the run, mention it in the
+  report, and pick topics as below.
+  - **US first.** UK data is used ONLY to flag trends shared by both countries (`US+UK`); treat
+    those as a stronger signal. Never pick a UK-only trend or write for a UK audience.
+  - Aim for **1 of the 3 daily Shorts** to ride a trend that fits the niche (a new feature people
+    are searching for, a how-to that's popular this week). The rest stay evergreen how-tos.
+    Ignore news, sports, celebrity and political trends.
+  - Use it for *what* to cover, never *how*: don't copy another creator's title, script or
+    format, and still verify every fact (below). Note `trend: <term>` in the tracker row's notes.
 - Research with WebSearch: what's new/trending in automation, AI tools, phone/PC productivity
   for US users. Prefer evergreen, practical how-tos.
 - Don't repeat a topic or a near-duplicate already in `tracker.csv`. Vary categories across each day
