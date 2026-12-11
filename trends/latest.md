@@ -8,7 +8,7 @@ Use as topic *input* only: pick what fits the niche, still verify every fact, ne
 ### Science & Technology
 - iPhone VS Keys.. — CarterPCs · 6.4M views · 2026-12-08 **US+UK**
 - I tried to buy a PS5 PRO! 🥺❤️ — Keenan Bank · 10.9M views · 2026-11-30 **US+UK**
-- How to play GTA 6 on a Samsung TV without an Xbox #tech #xbox #samsung — Andrew Bond · 850K views · 2026-12-10 **US+UK**
+- How to play GTA 6 on a Samsung TV without an Xbox #tech #xbox #samsung — Andrew Bond · 851K views · 2026-12-10 **US+UK**
 - 🚨SOME CUSTOMERS ARE INSANE😭‼️Are you having a tech problem? We accept mail ins! We have a Mail-In — Digital Doctor  · 10.5M views · 2026-11-30 **US+UK**
 - Why Do People Pour Liquid Into Computers? 💻 — Dary Stories · 2.6M views · 2026-12-07 **US+UK**
 - The Verge PC Build Guide 2.0 🔨 — Neural Stack · 4.1M views · 2026-12-07 **US+UK**
@@ -17,8 +17,8 @@ Use as topic *input* only: pick what fits the niche, still verify every fact, ne
 - They Swapped More Than SIM Trays! 😳 — GK Daily · 5.5M views · 2026-12-02 **US+UK**
 - I turned my keyboard into art! — Pygmallionaire · 12.1M views · 2026-12-01 **US+UK**
 - Iphone Ai's Created Their Own Language!? ft. Jumpers Jump — MadHubz · 3.2M views · 2026-12-05 **US+UK**
-- 10Gbps! — Marques Brownlee · 1.5M views · 2026-12-09 **US+UK**
-- #stitch with Dohyun Kim click clac #keyboard #thock #mech #mechanicalkeyboard #diy #gaming #keeb — Brett Tech · 945K views · 2026-12-05 **US+UK**
+- 10Gbps! — Marques Brownlee · 1.6M views · 2026-12-09 **US+UK**
+- #stitch with Dohyun Kim click clac #keyboard #thock #mech #mechanicalkeyboard #diy #gaming #keeb — Brett Tech · 946K views · 2026-12-05 **US+UK**
 - Gamer Builds A 30 Fan System To Cool His 5090 — UFD Tech · 2.5M views · 2026-11-24
 - His Little Sister’s PC Beats His RTX 5090 — META PCs · 1.9M views · 2026-12-07 **US+UK**
 - Samsung Slowed Its Phone In SECRET. One Renamed App Made Its CEO BOW. — Drew Carrell · 2.4M views · 2026-12-05 **US+UK**
@@ -29,7 +29,7 @@ Use as topic *input* only: pick what fits the niche, still verify every fact, ne
 - The $179 Graphics Card That Turned Into a $299 Flagship — Dart Games · 1.4M views · 2026-12-09 **US+UK**
 - This Machine Types A Sentence In 1 Second🤯 — QuikCuriosity · 2.4M views · 2026-12-04 **US+UK**
 - Is Google forcing AI onto schools & students? — GenericArtDad · 255K views · 2026-12-10
-- Samsung Roasted The iPhone Duo 💀 — Azzex · 905K views · 2026-12-10 **US+UK**
+- Samsung Roasted The iPhone Duo 💀 — Azzex · 906K views · 2026-12-10 **US+UK**
 - The Slowest WiFi in History? 😭 — Luca Vlad · 411K views · 2026-12-09 **US+UK**
 
 ### Howto & Style
@@ -40,27 +40,27 @@ Use as topic *input* only: pick what fits the niche, still verify every fact, ne
 - $1,000 Painting? Wait Until the Expert Sees It 😱🎨 — Pawn Goldmine · 14.1M views · 2026-11-25
 - finally caught this mf — sean sean · 11.3M views · 2026-12-06 **US+UK**
 - Fork + apple trend is getting ridiculous 😭 — John Casterline · 5.7M views · 2026-12-10 **US+UK**
-- It’s what friends do — Kyle Justin · 10.2M views · 2026-12-08 **US+UK**
+- It’s what friends do — Kyle Justin · 10.3M views · 2026-12-08 **US+UK**
 - Forget Elf on the Shelf… Try Mouse in the House! 🐭🎄 #christmas #cristmasdecor — Samantha Home Aesthetic · 8.6M views · 2026-12-06
 - Even Santa NEEDS groceries 🥹 — ViralZone  · 16.8M views · 2026-12-07 **US+UK**
 - Inside the couch rooms — Zach King · 46.1M views · 2026-12-10 **US+UK**
 - Jingle bell Brazilian dance trend #trend #shorts — Tellopiano 🦅🔥 · 8.1M views · 2026-12-09 **US+UK**
 - The Future of Band-Aids — ProjectTomorrow · 7.8M views · 2026-12-08 **US+UK**
 - Such a Kind Girl 🥰 — FamOnShorts · 10.9M views · 2026-12-10 **US+UK**
-- Brazilian christmas couple #trending #dance #dancetrend #funny #couple #ootdguide #memes #humor — Hellboy Gaming · 52.2M views · 2026-12-07 **US+UK**
-- Kendama pros rate each other’s best tricks! NARU, MIGUEL, etc #kendama — Cheyne Gitsham · 15.0M views · 2026-12-08 **US+UK**
+- Brazilian christmas couple #trending #dance #dancetrend #funny #couple #ootdguide #memes #humor — Hellboy Gaming · 52.3M views · 2026-12-07 **US+UK**
+- Kendama pros rate each other’s best tricks! NARU, MIGUEL, etc #kendama — Cheyne Gitsham · 15.1M views · 2026-12-08 **US+UK**
 - I think I made her a lil mad @Sephora — Nathan Kessel · 12.9M views · 2026-12-06 **US+UK**
 - Statue of Liberty Made out of Doritos😭 🗽 — Landen Levine · 6.7M views · 2026-12-08 **US+UK**
 - POV: You're a Toddler Dad 😂 #toddlerdad #shorts — Easehug · 37.3M views · 2026-12-08 **US+UK**
-- I got it one piece at a time #fypシ #shorts #mechanic — CarHax Shorts · 3.2M views · 2026-12-09
 - This Console Table Plays Music When You Open the Drawer 🎶🪵 — History Seeker · 27.6M views · 2026-12-02 **US+UK**
 - How To Choose Ice Cream Date Night Challenge! 🍨 — Jojo Sim · 12.2M views · 2026-12-08
 - I prefer my Christmas trees edible 😅🎄 — MoreWolfie · 5.4M views · 2026-12-10 **US+UK**
 - I Found My Highschool Truck (And Bought It Back) — Southern Adventures · 3.1M views · 2026-12-09
 - A Private Place to Change After Soccer | Sideline Shed — Sideline Shed · 47.4M views · 2026-12-06
+- Secret Santa Gift Exchange Did Not Go As She Expected — Short Comment · 4.8M views · 2026-12-08 **US+UK**
 
 ### Education
-- क्या सुप्रीम कोर्ट में गिर जाएगा परिसीमन बिल? | राज्यसभा से पास हुआ परिसीमन बिल | By Ankit Sir — Ankit Inspires India · 2.2M views · 2026-12-03 **US+UK**
+- (no US chart for this category today)
 
 ## 2. Trending Google searches (US, last ~24 h)
 
@@ -71,7 +71,7 @@ Niche-relevant terms are marked 🔧. Most daily trends are news/sports — igno
 - variety (500+ searches) — _The Worst Movies of 2026_
 - best chance white christmas regions (10000+ searches) — _First White Christmas forecast models show which regions around the country have the best shot at snow_
 - mackenzie scott 39 million gift (500+ searches) — _Billionaire MacKenzie Scott donates $39 million to Addison-based nonprofit_
-- 🔧 elijah blue allman conservatorship update (500+ searches) — _Exclusive | Cher makes stunning move in troubled son Elijah Blue Allman's conservatorship case_
+- elijah blue allman conservatorship update (500+ searches) — _Exclusive | Cher makes stunning move in troubled son Elijah Blue Allman's conservatorship case_
 - kiara romero (200+ searches) — _Youth grabs a share of the lead at Grant Thornton as Romero, Koivun birdie the last seven_
 - jason statham (1000+ searches) — _Jason Statham’s New Action Thriller Brings John Wick Mayhem to Prime Video_
 - spurs vs celtics (1000+ searches) — _Why a return to the NBA Cup Finals is step one for the Spurs_
@@ -82,13 +82,13 @@ Niche-relevant terms are marked 🔧. Most daily trends are news/sports — igno
 - **how to automate** → how to automate schedule 1; how to automate powah energizing orb; how to automate in fl studio; how to automate mekanism with ae2; how to automate youtube shorts; how to automate job search using ai (US+UK); how to automate furnaces rust; how to automate inscriber ae2; how to automate pitch in fl studio; how to automate in ableton
 - **iphone tips** → iphone tips and tricks (US+UK); iphone tips for seniors (US+UK); iphone tips and tricks 2026 (US+UK); iphone tips and tricks ios 26 (US+UK); iphone tips for seniors rich bowlin; iphone tips for new users; iphone tips and tricks for new users; iphone tips and tricks for seniors; iphone tips and tricks ios 27
 - **iphone hidden** → iphone hidden features (US+UK); iphone hidden apps (US+UK); iphone hidden photos (US+UK); iphone hidden tricks; iphone hidden folder (US+UK); iphone hidden magic spells; iphone hidden camera (US+UK); iphone hidden messages; iphone hidden settings (US+UK); iphone hidden album
-- **android tips** → android tips and tricks (US+UK); android tips and tricks 2026 (US+UK); android tips for iphone users (US+UK); android tips for seniors; android tips and tricks bangla (US+UK); android tips 2026 (US+UK); android tips and tricks tamil (US+UK); android tips malayalam (US+UK); android tips and tricks 2025
+- **android tips** → android tips and tricks (US+UK); android tips and tricks 2026 (US+UK); android tips for iphone users (US+UK); android tips for seniors; android tips 2026 (US+UK); android tips and tricks 2025
 - **chatgpt** → chatgpt dots; chatgpt astro; chatgpt vs stockfish (US+UK); chatgpt chess (US+UK); chatgpt work; chatgpt ads (US+UK); chatgpt vs claude (US+UK); chatgpt 5.6; chatgpt codex
 - **gemini ai** → gemini ai pro (US+UK); gemini ai agent; gemini ai tutorial; gemini air directv; gemini ai funny response; gemini ai video (US+UK); gemini ai glasses; gemini ai studio; gemini ai review
 - **ai tool** → ai tools (US+UK); ai tools for business (US+UK); ai tools 2026; ai tools tutorial; ai tools to make money (US+UK); ai tools for content creation (US+UK); ai toolkit; ai tool you should use; ai tools for students (US+UK); ai tools for beginners (US+UK)
 - **excel tips** → excel tips and tricks (US+UK); excel tips and tricks for beginners (US+UK); excel tips and tricks 2025; excel tips and tricks 2026 (US+UK); excel tips for beginners (US+UK); excel tips for data analysis; excel tips for accountants; excel tips and tricks for accounting; excel tips 2026; excel tips for finance
 - **google sheets** → google sheets calendar template (US+UK); google sheets calendar (US+UK); google sheets organizational chart; google sheets gemini (US+UK); google sheets using mobile phone (US+UK); google sheets tutorial (US+UK); google sheets budget template; google sheets budget; google sheets for beginners
-- **gmail tips** → gmail tips and tricks (US+UK); gmail tips and tricks 2026 (US+UK); gmail tips for productivity (US+UK); gmail tips 2026 (US+UK); gmail tips how to create multiple email addresses in one gmail account (US+UK); gmail tips and tricks 2025; gmail tips and tricks in tamil (US+UK); gmail tips and tricks tutorial (US+UK); gmail tips and tricks malayalam (US+UK)
+- **gmail tips** → gmail tips and tricks (US+UK); gmail tips and tricks 2026 (US+UK); gmail tips for productivity (US+UK); gmail tips 2026 (US+UK); gmail tips how to create multiple email addresses in one gmail account (US+UK); gmail tips and tricks 2025; gmail tips and tricks tutorial (US+UK)
 - **windows 11 tips** → windows 11 tips and tricks (US+UK); windows 11 tips and tricks 2026 (US+UK); windows 11 tips and tricks for gamers (US+UK); windows 11 tips and tricks for beginners (US+UK); windows 11 tips & tricks you should know (US+UK); windows 11 tips 2026; windows 11 tips for gaming; windows 11 tips for faster performance; windows 11 tips and tricks pc
 - **mac tips** → mac tips and tricks (US+UK); mac tips and tricks for beginners (US+UK); mac tips and tricks 2026 (US+UK); mac tips for beginners (US+UK); mac tips 2026 (US+UK); mac tips for students; mac tips for developers; mac tips for new users (US+UK); mac tips and tricks minecraft (US+UK)
 - **productivity apps** → productivity apps for ipad (US+UK); productivity apps iphone (US+UK); productivity apps review (US+UK); productivity apps 2026 (US+UK); productivity apps android (US+UK); productivity apps for students (US+UK); productivity apps for adhd; productivity apps for windows (US+UK); productivity apps for pc
