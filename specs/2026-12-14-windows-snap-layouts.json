@@ -1,0 +1,52 @@
+{
+ "slug": "2026-12-14-windows-snap-layouts",
+ "music_style": "upbeat",
+ "music_key": 1,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Stop dragging windows *around your screen*",
+   "sub": "Windows 11 can\ndo it for you.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "big_number",
+   "number": "Win + Z",
+   "caption": "opens *Snap layouts*",
+   "sub": "or hover over\nthe maximize button"
+  },
+  {
+   "type": "steps",
+   "title": "Split your screen:",
+   "items": [
+    "Press Win + Z",
+    "Pick a layout and a spot",
+    "Snap Assist shows your apps",
+    "Click one to fill each spot"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Even *faster:*",
+   "rows": [
+    [
+     "Win + ←",
+     "Snap window to the left half"
+    ],
+    [
+     "Win + →",
+     "Snap window to the right half"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Two apps\nside by side\nin *2 seconds*",
+   "dur": 3.4,
+   "size": 90
+  }
+ ]
+}

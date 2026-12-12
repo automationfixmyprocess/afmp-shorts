@@ -1,0 +1,57 @@
+{
+ "slug": "2026-12-14-gmail-plus-addresses",
+ "music_style": "lofi",
+ "music_key": 3,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Your Gmail has *unlimited* email addresses",
+   "sub": "No new account needed.",
+   "visual": "none",
+   "dur": 3.6
+  },
+  {
+   "type": "statement",
+   "text_": "Add a *+ and any word*\nbefore the @",
+   "dur": 3.6,
+   "size": 90
+  },
+  {
+   "type": "labeled_rows",
+   "title": "All land in *your inbox:*",
+   "rows": [
+    [
+     "SHOP",
+     "you+shop@gmail.com"
+    ],
+    [
+     "BANK",
+     "you+bank@gmail.com"
+    ],
+    [
+     "NEWS",
+     "you+news@gmail.com"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Then automate it:",
+   "items": [
+    "Sign up with you+shop",
+    "Make a Gmail filter",
+    "Filter that address",
+    "Auto-label or archive it"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "statement",
+   "text_": "Spam sent to *you+shop?*\nNow you know\nwhere it came from",
+   "sub": "Heads-up: a few sites\nwon't accept the +",
+   "dur": 4.0,
+   "size": 80
+  }
+ ]
+}

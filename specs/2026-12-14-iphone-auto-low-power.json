@@ -1,0 +1,17 @@
+{
+ "slug": "2026-12-14-iphone-auto-low-power",
+ "music_style": "bright",
+ "music_key": -2,
+ "theme": "forest",
+ "scenes": [
+  {"type": "hook", "line": "Your iPhone can *save its own battery*", "visual": "phone", "dur": 3.4},
+  {"type": "statement", "text_": "Turn on *Low Power Mode* automatically\nat the % you pick", "dur": 3.8, "size": 85},
+  {"type": "tap_demo", "headline": "In the Shortcuts app:", "screens": [
+    {"title": "Automation", "rows": ["", "", ""], "tap": 0, "caption": "Open *Automation*, tap *+*"},
+    {"title": "", "rows": ["", "", "Battery Level"], "tap": 2, "caption": "Tap *Battery Level*"},
+    {"title": "Battery Level", "rows": ["Falls Below 50%", "", "Run Immediately"], "tap": 2, "caption": "Set your %, tap *Run Immediately*"},
+    {"title": "", "rows": ["Set Low Power Mode", "", ""], "tap": 0, "caption": "Tap *Next*, add *Set Low Power Mode*"}
+  ]},
+  {"type": "statement", "text_": "Tap *Done*", "sub": "It now runs on its own", "dur": 3.0, "size": 100}
+ ]
+}
