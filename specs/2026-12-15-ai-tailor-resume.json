@@ -1,0 +1,61 @@
+{
+ "slug": "2026-12-15-ai-tailor-resume",
+ "music_style": "upbeat",
+ "music_key": 2,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Make AI *tailor your resume* to any job",
+   "visual": "wave",
+   "dur": 3.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people:",
+   "quote": "“Send the same resume to every job.”",
+   "result": "= generic, easy to skip"
+  },
+  {
+   "type": "good_example",
+   "label": "Paste job post + resume:",
+   "body": "List the *top 5 skills* this job wants and which ones my resume is missing.",
+   "result": "= your gap list"
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Then *ask:*",
+   "rows": [
+    [
+     "ASK",
+     "Reword my bullets to match"
+    ],
+    [
+     "ASK",
+     "Use the job post's own words"
+    ],
+    [
+     "RULE",
+     "Don't invent anything"
+    ]
+   ]
+  },
+  {
+   "type": "chips",
+   "headline": "Also try it for:",
+   "label": "Same trick",
+   "items": [
+    "Cover letters",
+    "Interview prep"
+   ],
+   "visual": "none"
+  },
+  {
+   "type": "statement",
+   "text_": "Delete your *address*\nand phone number\nbefore pasting",
+   "sub": "Works in any AI chatbot",
+   "dur": 3.4,
+   "size": 74
+  }
+ ]
+}

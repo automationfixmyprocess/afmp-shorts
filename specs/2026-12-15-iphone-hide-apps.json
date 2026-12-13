@@ -1,0 +1,74 @@
+{
+ "slug": "2026-12-15-iphone-hide-apps",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "midnight",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Hide any app on your *iPhone*",
+   "visual": "none",
+   "dur": 3.2,
+   "sub": "No more snooping."
+  },
+  {
+   "type": "statement",
+   "text_": "Lock it behind *Face ID*\nand take it off\nyour Home Screen",
+   "sub": "iOS 18 or later",
+   "dur": 3.8,
+   "size": 82
+  },
+  {
+   "type": "tap_demo",
+   "headline": "Touch and hold the app:",
+   "screens": [
+    {
+     "title": "",
+     "rows": [
+      "Require Face ID",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Tap *Require Face ID*"
+    },
+    {
+     "title": "",
+     "rows": [
+      "Require Face ID",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Hide and Require Face ID*"
+    },
+    {
+     "title": "",
+     "rows": [
+      "Hide App",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Unlock, then tap *Hide App*"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Find it later:\n*App Library → Hidden*",
+   "sub": "Unlock with Face ID",
+   "dur": 3.4,
+   "size": 88
+  },
+  {
+   "type": "chips",
+   "headline": "Great for:",
+   "label": "Hide & lock",
+   "items": [
+    "Banking apps",
+    "Gift shopping",
+    "Private chats"
+   ],
+   "visual": "none"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "slug": "2026-12-15-excel-today-shortcut",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Stop typing the date in *Excel*",
+   "sub": "One key combo does it.",
+   "visual": "none",
+   "dur": 3.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people:",
+   "quote": "“12/15/2026” typed by hand, row after row",
+   "result": "= slow and typo-prone"
+  },
+  {
+   "type": "labeled_rows",
+   "title": "In Excel on *Windows:*",
+   "rows": [
+    [
+     "DATE",
+     "Ctrl + ;"
+    ],
+    [
+     "TIME",
+     "Ctrl + Shift + ;"
+    ],
+    [
+     "BOTH",
+     "Ctrl+; → Space → Ctrl+Shift+;"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "The date *stays fixed*\ngreat for logs\nand timestamps",
+   "dur": 3.6,
+   "size": 82
+  },
+  {
+   "type": "statement",
+   "text_": "Want it to *update?*\nType =TODAY()",
+   "sub": "Refreshes when the sheet recalculates",
+   "dur": 3.6,
+   "size": 88
+  }
+ ]
+}
