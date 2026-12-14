@@ -6,57 +6,57 @@ Use as topic *input* only: pick what fits the niche, still verify every fact, ne
 ## 1. Most-watched on YouTube (US) — tech / how-to / education charts
 
 ### Science & Technology
-- Ranking Best iPhone Duo Surprises Ever #ranking #shorts — DN Shorts · 7.2M views · 2026-12-12 **US+UK**
-- The iPhone Duo folding test is over…(ish) CNET — CarterPCs · 4.6M views · 2026-12-11
+- Ranking Best iPhone Duo Surprises Ever #ranking #shorts — DN Shorts · 7.4M views · 2026-12-12 **US+UK**
+- The iPhone Duo folding test is over…(ish) CNET — CarterPCs · 4.7M views · 2026-12-11
 - The Verge PC Build Guide 2.0 🔨 — Neural Stack · 6.8M views · 2026-12-07 **US+UK**
 - PS2 Secret ORANGE SCREEN?! #retrogaming #playstation #satire #shorts — Rob Laub Law · 1.3M views · 2026-12-12 **US+UK**
 - I tried to buy a PS5 PRO! 🥺❤️ — Keenan Bank · 11.2M views · 2026-11-30 **US+UK**
-- Why Do People Pour Liquid Into Computers? 💻 — Dary Stories · 3.5M views · 2026-12-07 **US+UK**
+- Why Do People Pour Liquid Into Computers? 💻 — Dary Stories · 3.6M views · 2026-12-07 **US+UK**
 - 🚨SOME CUSTOMERS ARE INSANE😭‼️Are you having a tech problem? We accept mail ins! We have a Mail-In — Digital Doctor  · 11.1M views · 2026-11-30 **US+UK**
-- How to play GTA 6 on a Samsung TV without an Xbox #tech #xbox #samsung — Andrew Bond · 991K views · 2026-12-10 **US+UK**
+- How to play GTA 6 on a Samsung TV without an Xbox #tech #xbox #samsung — Andrew Bond · 993K views · 2026-12-10 **US+UK**
 - How 3 Textbooks Saved Nvidia | Jensen Huang — VP Motion · 1.6M views · 2026-12-09 **US+UK**
-- MAKING A HOMEMADE PROJECTOR 😱 — Speed McQueen · 860K views · 2026-12-13 **US+UK**
-- Cruising through the Bermuda Triangle?! 😱🌊 Good thing I had my TCL TAB A1 NXTPAPER with me! #TCL — Victoriasway  · 983K views · 2026-12-13
+- MAKING A HOMEMADE PROJECTOR 😱 — Speed McQueen · 954K views · 2026-12-13 **US+UK**
+- Cruising through the Bermuda Triangle?! 😱🌊 Good thing I had my TCL TAB A1 NXTPAPER with me! #TCL — Victoriasway  · 1.2M views · 2026-12-13
 - The Slowest WiFi in History? 😭 — Luca Vlad · 1.2M views · 2026-12-09 **US+UK**
-- iPhone Duo hits 1 million folds in ongoing fold test by CNET — Vahap Demir · 3.4M views · 2026-12-11 **US+UK**
-- There is no Way , This is Real 😱 #shorts — MONEY TALKS WIRELESS · 2.1M views · 2026-12-09 **US+UK**
+- iPhone Duo hits 1 million folds in ongoing fold test by CNET — Vahap Demir · 3.5M views · 2026-12-11 **US+UK**
+- There is no Way , This is Real 😱 #shorts — MONEY TALKS WIRELESS · 2.2M views · 2026-12-09 **US+UK**
 - Learn Morse Code anywhere with this😍 Can you decode the message?👀 Comment below! #morsecode #stem — nux GADGETS · 10.3M views · 2026-12-01 **US+UK**
 - #stitch with Dohyun Kim click clac #keyboard #thock #mech #mechanicalkeyboard #diy #gaming #keeb — Brett Tech · 1.3M views · 2026-12-05 **US+UK**
 - His Little Sister’s PC Beats His RTX 5090 — META PCs · 2.5M views · 2026-12-07 **US+UK**
-- I turned my keyboard into art! — Pygmallionaire · 13.2M views · 2026-12-01 **US+UK**
+- I turned my keyboard into art! — Pygmallionaire · 13.3M views · 2026-12-01 **US+UK**
 - They Swapped More Than SIM Trays! 😳 — GK Daily · 6.0M views · 2026-12-02 **US+UK**
-- Which one is your notification bell ?  #relaxing #3danimation — Satisfy3Dverse · 7.6M views · 2026-12-13 **US+UK**
+- Which one is your notification bell ?  #relaxing #3danimation — Satisfy3Dverse · 8.0M views · 2026-12-13 **US+UK**
 - Iphone Ai's Created Their Own Language!? ft. Jumpers Jump — MadHubz · 3.5M views · 2026-12-05 **US+UK**
-- Why the Internet is Dying. — Mrwhosetheboss · 8.6M views · 2026-12-10 **US+UK**
+- Why the Internet is Dying. — Mrwhosetheboss · 8.7M views · 2026-12-10 **US+UK**
 - These Smart Glasses Turn Your Phone Into a 140-Inch Screen! — Mindsy · 2.6M views · 2026-12-05
 - This drone is illegal in the USA… for now. Meet the DJI Martice 5T #dji #matrice5t — Dylan Gorman · 2.3M views · 2026-12-09 **US+UK**
 - Samsung Galaxy S27 Ultra Cobalt Violet#trend #tiktok #usa — Pippu · 4.9M views · 2026-12-10 **US+UK**
 
 ### Howto & Style
-- The Chipotle Bowl Ordering Hack 😏 — Zack D. Films · 27.5M views · 2026-12-12 **US+UK**
-- Why do people build stone circles in the ocean? — SelfBuilt · 9.0M views · 2026-12-13 **US+UK**
-- Ranking Best Of Uncanny Strength (Pt.2) — MrPurifiedWater · 19.0M views · 2026-12-13 **US+UK**
-- ​This mom's Elf prank on her son 👀 — MANNOM · 7.4M views · 2026-12-10 **US+UK**
-- #regena #shorts — Regena Davids · 12.5M views · 2026-12-12 **US+UK**
+- The Chipotle Bowl Ordering Hack 😏 — Zack D. Films · 27.6M views · 2026-12-12 **US+UK**
+- Why do people build stone circles in the ocean? — SelfBuilt · 10.5M views · 2026-12-13 **US+UK**
+- Ranking Best Of Uncanny Strength (Pt.2) — MrPurifiedWater · 19.6M views · 2026-12-13 **US+UK**
+- ​This mom's Elf prank on her son 👀 — MANNOM · 7.6M views · 2026-12-10 **US+UK**
+- #regena #shorts — Regena Davids · 12.6M views · 2026-12-12 **US+UK**
 - All pain no gain😭 #calisthenics #fails #workoutfails #viral #foryou — Darksthenics · 8.0M views · 2026-12-12 **US+UK**
 - It’s what friends do — Kyle Justin · 18.6M views · 2026-12-08 **US+UK**
-- the art of deception 🥰 — Syd Wingold · 9.0M views · 2026-12-11 **US+UK**
-- How to handle your picky client with kindness — Claws London · 11.9M views · 2026-12-08 **US+UK**
-- Pure joy #family #inspiration #shorts #hopecore #kindness — UnhearLines · 9.5M views · 2026-12-11 **US+UK**
+- the art of deception 🥰 — Syd Wingold · 9.1M views · 2026-12-11 **US+UK**
+- How to handle your picky client with kindness — Claws London · 12.0M views · 2026-12-08 **US+UK**
+- Pure joy #family #inspiration #shorts #hopecore #kindness — UnhearLines · 9.7M views · 2026-12-11 **US+UK**
 - Owner Finds His Stolen Bike For Sale 😮 IG/m.falvi — ClashBiker · 23.6M views · 2026-12-07 **US+UK**
 - I prefer my Christmas trees edible 😅🎄 — MoreWolfie · 11.5M views · 2026-12-10 **US+UK**
-- December 11, 2026 — Ivy Jones · 10.6M views · 2026-12-11 **US+UK**
+- December 11, 2026 — Ivy Jones · 10.7M views · 2026-12-11 **US+UK**
 - Let’s Check On Their Relationships ❤️ — Last Laugh Podcast · 9.0M views · 2026-12-11 **US+UK**
 - Whatever she’s sized, she’s sized, she is the size what she’s sized 😭 — Doggostv · 7.3M views · 2026-12-09
+- do you get in? 😭 #running #crosscountry #trackandfield #400m #coach — Coach John XC  · 6.6M views · 2026-12-12 **US+UK**
 - your sign to make a fish pond in science class with your friend #viral #funny #foryou — Jennifer Luvs Hair · 7.8M views · 2026-12-12 **US+UK**
-- do you get in? 😭 #running #crosscountry #trackandfield #400m #coach — Coach John XC  · 6.5M views · 2026-12-12 **US+UK**
 - Hunting with that one lucky friend — Digital Taxidermy · 4.7M views · 2026-12-11
 - Next day shipping!!! #themugly #themuglydolls — themuglydolls · 2.9M views · 2026-12-13 **US+UK**
-- I love this trend — Brooke Monk Fans · 12.2M views · 2026-12-12 **US+UK**
-- I Cut Off Her Stuck Bracelet and Turned It Into a Silver Chain! — Crafter Duck GARAGE · 84.6M views · 2026-12-11 **US+UK**
+- I Cut Off Her Stuck Bracelet and Turned It Into a Silver Chain! — Crafter Duck GARAGE · 86.1M views · 2026-12-11 **US+UK**
+- I love this trend — Brooke Monk Fans · 12.3M views · 2026-12-12 **US+UK**
 - I was told to pack light. Sooo I only packed one bucket. 🥒#pickles  #PickleLover #roadtrip — Josh's Pickles · 3.6M views · 2026-12-11
-- I don’t think I wanna open any more advent calendars after this… — Nick Wilkins · 10.3M views · 2026-12-10 **US+UK**
-- when the jackhammer slips — N, B, CONSTRUCTION  · 34.8M views · 2026-12-08 **US+UK**
+- I don’t think I wanna open any more advent calendars after this… — Nick Wilkins · 10.4M views · 2026-12-10 **US+UK**
+- when the jackhammer slips — N, B, CONSTRUCTION  · 34.9M views · 2026-12-08
 - The 5-Second Rule Every Dad Needs to Teach their Daughter  #youtubeshorts #advice #fyp # #mindset — volt mindset ⭐ · 48.0M views · 2026-12-02 **US+UK**
 
 ### Education
@@ -66,16 +66,16 @@ Use as topic *input* only: pick what fits the niche, still verify every fact, ne
 
 Niche-relevant terms are marked 🔧. Most daily trends are news/sports — ignore those.
 
-- torrance (100+ searches) — _Remains of 28 people discovered inside stolen moving truck in Torrance_
-- cameo (100+ searches) — _Saturday Night Live: Robert De Niro returns and Mick Jagger cameos in fun festive episode_
-- simu liu (100+ searches) — _Simu Liu Says He Was ‘a Little Anxious’ About Joining ‘Avengers: Doomsday’ (Exclusive)_
-- golf (1000+ searches) — _Judge blocks plan to close East Potomac Park for golf course renovation_
-- go fund me (200+ searches) — _Vermonters rally for Jacky Liang in Burlington_
-- alan jones (200+ searches) — _‘Money, desperation, opportunism’ behind Alan Jones allegations, defence says in closing submissions_
-- angelina jolie (200+ searches) — _Angelina Jolie, Brad Pitt’s Daughter Shiloh Is Following in Parents’ Footsteps With New Career Move_
-- mariah carey (500+ searches) — _‘It’s time!’ Mariah Carey is returning to the Super Bowl stage after 25 years_
-- blender (1000+ searches) — _Capital Brands Recalls About 31.5 Million Nutribullet 600 and 900 Series Blenders Due to Laceration and Burn Hazards_
-- codex (2000+ searches) — _GPT-6.3 Astra in GitHub Copilot - GitHub Changelog_
+- fred vasseur (200+ searches) **US+UK** — _Fred Vasseur quits as Ferrari F1 boss after season of struggles for Hamilton, Leclerc_
+- seattle weather (100+ searches) — _Atmospheric river drenching the PNW this week with heavy rain_
+- covid symptoms (500+ searches) — _Perijove, A New COVID Variant, Is Spreading. What Are the Symptoms?_
+- jason sudeikis (200+ searches) — _The Star of Apple TV’s Biggest Series Officially Teases Season 5 Return_
+- nbis (200+ searches) — _Nebius Group (NBIS) Draws Investigation Over $40 Billion AI Cloud Revenue Claims_
+- lbj (200+ searches) — _Bygone Walla Walla: Lyndon B. Johnson dedicates Ice Harbor Dam_
+- florida state seminoles football (200+ searches) — _Florida State expected to hire Holmon Wiggins as wide receivers coach_
+- st louis weather (200+ searches) — _Snowfall forecast holds steady, Monday travel could be tricky_
+- new york weather (200+ searches) — _Heavy rain, 40 mph wind gusts could slam NYC area Monday | Live updates_
+- new york traffic (100+ searches) — _SUPER SLOW: ‘Stop Super Speeder’ Law Won’t Be Enforced Until 2028, Mamdani Says_
 
 ## 3. What people type into YouTube search (US autocomplete)
 
@@ -84,8 +84,8 @@ Niche-relevant terms are marked 🔧. Most daily trends are news/sports — igno
 - **iphone hidden** → iphone hidden features (US+UK); iphone hidden apps (US+UK); iphone hidden photos (US+UK); iphone hidden tricks (US+UK); iphone hidden folder (US+UK); iphone hidden magic spells; iphone hidden camera (US+UK); iphone hidden messages; iphone hidden settings (US+UK)
 - **android tips** → android tips and tricks (US+UK); android tips and tricks 2026 (US+UK); android tips for iphone users (US+UK); android tips and tricks 2025; android tips 2026 (US+UK)
 - **chatgpt** → chatgpt 6.3 astra (US+UK); chatgpt dots (US+UK); chatgpt vs stockfish (US+UK); chatgpt astro; chatgpt chess (US+UK); chatgpt work; chatgpt commercial; chatgpt vs martin (US+UK); chatgpt vs claude (US+UK)
-- **gemini ai** → gemini ai pro (US+UK); gemini ai tutorial; gemini ai agent; gemini air directv; gemini ai funny response; gemini ai video (US+UK); gemini ai studio; gemini ai review; gemini ai plus (US+UK)
-- **ai tool** → ai tools (US+UK); ai tools for business (US+UK); ai tools 2026; ai tools for content creators (US+UK); ai tools tutorial; ai toolkit; ai tool you should use; ai tools for beginners (US+UK); ai tools for students (US+UK); ai toolkit lora training
+- **gemini ai** → gemini ai pro (US+UK); gemini ai tutorial; gemini ai agent; gemini air directv; gemini ai funny response; gemini ai video (US+UK); gemini ai studio; gemini ai review; gemini ai plus
+- **ai tool** → ai tools (US+UK); ai tools for business (US+UK); ai tools 2026; ai tools tutorial; ai tools for content creation (US+UK); ai toolkit; ai tool you should use; ai tools for students (US+UK); ai toolkit lora training; ai tools for small business
 - **excel tips** → excel tips and tricks (US+UK); excel tips and tricks for beginners (US+UK); excel tips and tricks 2026 (US+UK); excel tips and tricks 2025; excel tips for beginners (US+UK); excel tips for data analysis; excel tips for accountants; excel tips and tricks for accounting; excel tips 2026; excel tips for finance
 - **google sheets** → google sheets calendar template (US+UK); google sheets calendar (US+UK); google sheets gemini (US+UK); google sheets organizational chart; google sheets using mobile phone (US+UK); google sheets tutorial (US+UK); google sheets tutorial for beginners; google sheets budget template; google sheets budget
 - **gmail tips** → gmail tips and tricks (US+UK); gmail tips and tricks 2026 (US+UK); gmail tips for productivity (US+UK); gmail tips 2026 (US+UK); gmail tips how to create multiple email addresses in one gmail account (US+UK); gmail tips and tricks crack the windows (US+UK); gmail tips and tricks 2025; gmail tips and tricks tutorial (US+UK)
