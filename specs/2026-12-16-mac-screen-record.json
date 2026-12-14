@@ -1,0 +1,64 @@
+{
+ "slug": "2026-12-16-mac-screen-record",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Record your Mac\n*with 3 keys*",
+   "visual": "wave",
+   "dur": 2.2
+  },
+  {
+   "type": "statement",
+   "text_": "Press\n*Shift + Command + 5*",
+   "sub": "Opens Screenshot tools",
+   "dur": 3.4,
+   "size": 84
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Pick *one:*",
+   "rows": [
+    [
+     "ALL",
+     "Record Entire Screen"
+    ],
+    [
+     "PART",
+     "Record Selected Portion"
+    ],
+    [
+     "THEN",
+     "Click Record"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Done? Click *Stop*\nin the menu bar",
+   "sub": "Saved to your Desktop",
+   "dur": 3.6,
+   "size": 84
+  },
+  {
+   "type": "chips",
+   "headline": "Great for:",
+   "label": "Screen recording",
+   "items": [
+    "Bug reports",
+    "Quick how-tos",
+    "Showing a demo"
+   ],
+   "visual": "none"
+  },
+  {
+   "type": "statement",
+   "text_": "Mac or PC —\nwhich do *you* use?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 90
+  }
+ ]
+}

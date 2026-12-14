@@ -1,0 +1,73 @@
+{
+ "slug": "2026-12-16-iphone-sleep-timer",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Sleep timer for\n*music & podcasts*",
+   "visual": "wave",
+   "dur": 2.2
+  },
+  {
+   "type": "statement",
+   "text_": "Works with *Spotify*,\nApple Music, podcasts…",
+   "sub": "Built into the Clock app",
+   "dur": 3.4,
+   "size": 80
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In the Clock app:",
+   "screens": [
+    {
+     "title": "Timers",
+     "rows": [
+      "",
+      "When Timer Ends",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Set a time, tap *When Timer Ends*"
+    },
+    {
+     "title": "When Timer Ends",
+     "rows": [
+      "",
+      "",
+      "",
+      "Stop Playing"
+     ],
+     "tap": 3,
+     "caption": "Tap *Stop Playing*"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Tap *Set*, then *Start*",
+   "sub": "Audio stops when the timer ends",
+   "dur": 3.0,
+   "size": 96
+  },
+  {
+   "type": "chips",
+   "headline": "Great for:",
+   "label": "Sleep timer",
+   "items": [
+    "Bedtime podcasts",
+    "Rain sounds",
+    "Audiobooks"
+   ],
+   "visual": "none"
+  },
+  {
+   "type": "statement",
+   "text_": "What do *you*\nfall asleep to?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 92
+  }
+ ]
+}
