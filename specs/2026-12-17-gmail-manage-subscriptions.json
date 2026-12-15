@@ -1,0 +1,84 @@
+{
+ "slug": "2026-12-17-gmail-manage-subscriptions",
+ "music_style": "lofi",
+ "music_key": 0,
+ "theme": "midnight",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Unsubscribe from\nemails *in one place*",
+   "visual": "wave",
+   "dur": 2.2
+  },
+  {
+   "type": "statement",
+   "text_": "Gmail lists your\nsenders on *one page*",
+   "sub": "No digging for tiny links",
+   "dur": 3.2,
+   "size": 90
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In the Gmail app:",
+   "screens": [
+    {
+     "title": "Gmail",
+     "rows": [
+      "Menu",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Tap the *Menu* (top left)"
+    },
+    {
+     "title": "Menu",
+     "rows": [
+      "",
+      "",
+      "Manage subscriptions",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Tap *Manage subscriptions*"
+    },
+    {
+     "title": "Manage subscriptions",
+     "rows": [
+      "",
+      "Unsubscribe",
+      "",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Find a sender,\ntap *Unsubscribe*"
+    }
+   ]
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Good to *know:*",
+   "rows": [
+    [
+     "COMPUTER",
+     "More → Manage subscriptions"
+    ],
+    [
+     "WAIT",
+     "It can take a few days to stop"
+    ],
+    [
+     "MISSING?",
+     "It's still rolling out to some"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "How many lists\nare *you* on?",
+   "sub": "Drop your number below",
+   "dur": 3.0,
+   "size": 92
+  }
+ ]
+}

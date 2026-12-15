@@ -1,0 +1,74 @@
+{
+ "slug": "2026-12-17-iphone-video-frame-photo",
+ "music_style": "upbeat",
+ "music_key": 1,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "hook",
+   "line": "Turn a video into\na *full-res photo*",
+   "sub": "New in iOS 27",
+   "visual": "none",
+   "dur": 2.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people:",
+   "quote": "Pause + screenshot",
+   "result": "= blurrier + needs a crop",
+   "dur": 4.2
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In the Photos app:",
+   "screens": [
+    {
+     "title": "Photos",
+     "rows": [
+      "",
+      "Your video",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Open a video, *pause* on the best frame"
+    },
+    {
+     "title": "More (…)",
+     "rows": [
+      "",
+      "Save Video Frame…",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *More (…)* then *Save Video Frame as Photo*"
+    }
+   ],
+   "per": 3.2
+  },
+  {
+   "type": "labeled_rows",
+   "title": "What you *get:*",
+   "rows": [
+    [
+     "QUALITY",
+     "Your video's full resolution"
+    ],
+    [
+     "DETAILS",
+     "Keeps the date and location"
+    ],
+    [
+     "SAVED TO",
+     "Your photo library"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Which video would\n*you* grab a photo from?",
+   "sub": "Tell me in the comments",
+   "dur": 3.2,
+   "size": 80
+  }
+ ]
+}
