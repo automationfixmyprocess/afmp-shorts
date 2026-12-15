@@ -304,6 +304,12 @@ def tap_demo(headline, screens, per=2.4, dur=None):
     return (dur, f)
 
 
-BUILDERS = {"hook": hook, "statement": statement, "steps": steps, "labeled_rows": labeled_rows,
+def neon_hook(**kw):
+    """Animated neon opening matching the thumbnail: lines (2), icon, sub, color, dur. See engine/neon.py."""
+    import neon
+    return neon.neon_hook(**kw)
+
+
+BUILDERS = {"neon_hook": neon_hook, "hook": hook, "statement": statement, "steps": steps, "labeled_rows": labeled_rows,
             "bad_example": bad_example, "good_example": good_example, "phone_message": phone_message,
             "chips": chips_scene, "big_number": big_number, "tap_demo": tap_demo}

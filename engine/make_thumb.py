@@ -15,6 +15,12 @@ ICON_PKG = "@iconify-json/fluent-emoji@1.2.7"
 COLORS = {"cyan": ("#35f0ff", "#5b21d6"), "pink": ("#ff5fc4", "#a3163f"), "green": ("#4dff9a", "#0b6b5a"),
           "gold": ("#ffd84a", "#a8480a"), "violet": ("#b78cff", "#2433c4")}
 
+# shrink the title / sub line until they fit inside the side margins
+FIT_JS = """async () => { await document.fonts.ready;
+              for (const [box, max] of [['.t', 980], ['.s', 940]]) { const e = document.querySelector(box);
+                const w = Math.max(...[...e.querySelectorAll('span')].map(s => s.getBoundingClientRect().width));
+                if (w > max) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * max / w + 'px'; } }"""
+
 
 def icon_svg(name):
     cache = os.path.join(tempfile.gettempdir(), "afmp-fluent-emoji")
@@ -62,11 +68,7 @@ def main(slugs):
             with open(f, "w", encoding="utf-8") as fh:
                 fh.write(page_html(specs[slug]))
             pg.goto("file://" + f)
-            # shrink the title / sub line until they fit inside the side margins
-            pg.evaluate("""async () => { await document.fonts.ready;
-              for (const [box, max] of [['.t', 980], ['.s', 940]]) { const e = document.querySelector(box);
-                const w = Math.max(...[...e.querySelectorAll('span')].map(s => s.getBoundingClientRect().width));
-                if (w > max) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * max / w + 'px'; } }""")
+            pg.evaluate(FIT_JS)
             pg.screenshot(path=out, type="jpeg", quality=88)
             print(out, round(os.path.getsize(out) / 1e6, 2), "MB")
         b.close()
