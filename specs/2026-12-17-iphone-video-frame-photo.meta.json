@@ -11,14 +11,5 @@
   "video to photo iphone"
  ],
  "category_id": "28",
- "made_for_kids": false,
- "thumb": {
-  "lines": [
-   "VIDEO TO",
-   "PHOTO"
-  ],
-  "icon": "camera-with-flash",
-  "sub": "new in iOS 27",
-  "color": "cyan"
- }
+ "made_for_kids": false
 }

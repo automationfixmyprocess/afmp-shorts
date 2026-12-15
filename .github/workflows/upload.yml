@@ -10,11 +10,7 @@ on:
         description: "upload, upload-one (test), check (test sign-in only) or dry-run"
         default: upload
         type: choice
-        options: [upload, upload-one, check, dry-run, thumbnail]
-      slug:
-        description: "thumbnail mode only: slug of the Short to set thumbnails/<slug>.jpg on"
-        default: ""
-        type: string
+        options: [upload, upload-one, check, dry-run, thumbnails]
   schedule:
     - cron: "23 9 * * *"   # daily backup run, ~1:23 AM PT
 
@@ -36,15 +32,14 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          THUMB_SLUG: ${{ github.event.inputs.slug }}
         run: python3 engine/upload_youtube.py --${{ github.event.inputs.mode || 'upload' }}
       - name: Save tracker
         if: always()
         run: |
-          if git diff --quiet tracker.csv; then exit 0; fi
+          if git diff --quiet tracker.csv thumbnails/set.csv; then exit 0; fi
           git config user.name "afmp-uploader"
           git config user.email "afmp-uploader@users.noreply.github.com"
-          git add tracker.csv
-          git commit -m "Uploader: mark uploaded videos scheduled"
+          git add tracker.csv thumbnails/set.csv
+          git commit -m "Uploader: save upload and thumbnail status"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
           exit 1

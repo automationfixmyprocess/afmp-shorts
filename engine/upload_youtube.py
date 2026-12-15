@@ -15,8 +15,7 @@ Modes:  python3 engine/upload_youtube.py            upload
         python3 engine/upload_youtube.py --upload-one  upload only the oldest ready row (test)
         python3 engine/upload_youtube.py --check    verify credentials + channel, no upload
         python3 engine/upload_youtube.py --dry-run  print the slot plan, no network
-        python3 engine/upload_youtube.py --thumbnail (env THUMB_SLUG) set thumbnails/<slug>.jpg on that
-                                         row's existing video, then print what YouTube now shows
+        python3 engine/upload_youtube.py --thumbnails  only set missing thumbnails (upload mode does this too)
 """
 import csv, json, os, sys, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timedelta, time
@@ -98,7 +97,7 @@ def http(req, data=None):
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "replace")
         if e.code in (403, 429) and any(k in body for k in
-                ("quotaExceeded", "uploadLimitExceeded", "rateLimitExceeded", "dailyLimitExceeded")):
+                ("quotaExceeded", "uploadLimitExceeded", "uploadRateLimitExceeded", "rateLimitExceeded", "dailyLimitExceeded")):
             raise QuotaError(body[:500])
         raise RuntimeError(f"HTTP {e.code} {req.full_url.split('?')[0]}: {body[:800]}")
 
@@ -184,27 +183,44 @@ def video_info(token, video_id):
     return items[0] if items else {}
 
 
-def thumbnail_mode(token, rows):
-    import base64, time as _t
-    slug = os.environ.get("THUMB_SLUG", "")
-    row = next((r for r in rows if r["slug"] == slug and r["video_id"]), None)
-    path = os.path.join(ROOT, "thumbnails", slug + ".jpg")
-    if not row or not os.path.exists(path):
-        raise SystemExit(f"::error::No uploaded video or thumbnail file for slug '{slug}'.")
-    vid = row["video_id"]
-    before = video_info(token, vid)
-    summary(f"{slug} ({vid}): processing {before.get('processingDetails', {}).get('processingStatus')}, "
-            f"status {json.dumps(before.get('status'))}")
-    res = set_thumbnail(token, vid, path)
-    summary(f"Thumbnail accepted by YouTube: {json.dumps(res.get('items'))[:1500]}")
-    _t.sleep(30)
-    after = video_info(token, vid)
-    summary(f"After: status {json.dumps(after.get('status'))}")
-    thumbs = after.get("snippet", {}).get("thumbnails", {})
-    summary("Sizes: " + ", ".join(f"{k} {v.get('width')}x{v.get('height')}" for k, v in thumbs.items()))
-    url = thumbs.get("medium", {}).get("url")
-    if url:  # small preview in the log so the result can be checked by eye
-        print("PREVIEW_B64 " + base64.b64encode(http(urllib.request.Request(url))[2]).decode())
+THUMB_LOG = os.path.join(ROOT, "thumbnails", "set.csv")  # slug,video_id,set_at_utc - one row per thumbnail on YouTube
+
+
+def set_missing_thumbnails(token, rows):
+    """Set thumbnails/<slug>.jpg on every uploaded row not yet in thumbnails/set.csv.
+    Never fails the run: anything left over is retried on the next run."""
+    import time as _t
+    with open(THUMB_LOG, newline="", encoding="utf-8") as f:
+        done = {r["video_id"] for r in csv.DictReader(f)}
+    todo = [r for r in rows if r["video_id"] and r["video_id"] not in done
+            and r["category"] != "long-form" and r["status"] not in FREE_STATUSES
+            and os.path.exists(os.path.join(ROOT, "thumbnails", r["slug"] + ".jpg"))]
+    todo.sort(key=lambda r: r["publish_at_et"], reverse=True)  # newest first
+    n = 0
+    for r in todo:
+        vid = r["video_id"]
+        try:
+            for _ in range(20):  # YouTube may ignore a thumbnail set before processing finishes
+                state = video_info(token, vid).get("processingDetails", {}).get("processingStatus")
+                if state != "processing":
+                    break
+                _t.sleep(15)
+            if state != "succeeded":
+                summary(f"::warning::Thumbnail for {r['slug']} skipped: processing status {state}")
+                continue
+            set_thumbnail(token, vid, os.path.join(ROOT, "thumbnails", r["slug"] + ".jpg"))
+        except QuotaError as e:
+            summary(f"::warning::Thumbnail limit reached, the rest retry next run: {e}")
+            break
+        except Exception as e:
+            summary(f"::warning::Thumbnail for {r['slug']} failed: {e}")
+            continue
+        with open(THUMB_LOG, "a", newline="", encoding="utf-8") as f:
+            csv.writer(f, lineterminator="\n").writerow([r["slug"], vid, datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")])
+        n += 1
+        summary(f"- Thumbnail set: {r['slug']}")
+        _t.sleep(3)
+    summary(f"{n} of {len(todo)} pending thumbnail(s) set.")
 
 
 # ---------- main ----------
@@ -256,8 +272,8 @@ def main():
         summary(f"Credentials OK. {len(todo)} ready row(s) would upload.")
         return
 
-    if mode == "--thumbnail":
-        thumbnail_mode(token, rows)
+    if mode == "--thumbnails":
+        set_missing_thumbnails(token, rows)
         return
 
     if mode == "--upload-one":
@@ -294,6 +310,7 @@ def main():
         summary(f"- Uploaded {r['slug']} -> {vid}, goes live {fmt_et(slot)}")
 
     summary(f"{done} uploaded, {len(todo) - done} still ready.")
+    set_missing_thumbnails(token, rows)
     if err:
         raise SystemExit(f"::error::{err}")
 

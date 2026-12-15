@@ -120,6 +120,13 @@ Render: `python3 engine/make_short.py specs/<slug>.json` → `out/<slug>.mp4` an
 `out/<slug>_check.png`. **Read the check image** and fix any text that overflows, wraps badly
 (orphan word), or overlaps; re-render if needed.
 
+**Thumbnail (every Short; owner chose the Neon style 2026-12-15):** add the slug to `thumbnails/thumbs.json`
+(2 short lines based on the title, an icon, a short sub line, a color) and run
+`python3 engine/make_thumb.py <slug>` → `thumbnails/<slug>.jpg`. Look at the image. Rotate the color
+(cyan, pink, green, gold, violet; never the same twice in a row). The words must be true to the video.
+Commit it with the Short: the upload workflow sets it once YouTube finishes processing and logs it in
+`thumbnails/set.csv`. Failures only warn and retry next run. To replace one, delete its row in `set.csv`.
+
 ### 5. Quality gate (self-review — every item must pass)
 Read the check image and watch for problems, then answer each honestly:
 1. **Accurate:** every claim, menu path, feature name, price and "free" was verified this run
@@ -202,7 +209,7 @@ Title/description/tags live in `specs/long/<slug>.meta.json`. Tracker category `
 - A `ready` long-form row is uploaded in step 2.1 too, but with its own meta.json (no `#shorts`
   in the title) and its own `publish_at_et` from the tracker (default slot: 5 PM ET). If that time
   is under 1 hour away, use the next day at 5 PM ET.
-- Windsor can't set thumbnails: tell the owner the thumbnail file is in `thumbnails/` so they can
+- Long-form thumbnails are still set by hand: tell the owner the thumbnail file is in `thumbnails/` so they can
   set it in the YouTube app (video → Edit → thumbnail).
 - Max 1 long-form per week during the test; review subs/retention after 3–4 weeks.
 
@@ -228,6 +235,10 @@ The owner approved automatic replies as the channel to grow engagement.
 5. Mention the count in the daily report (e.g. "Replied to 6 comments, held 1 spam").
 
 ## Weekly review (Mondays)
+0. **Thumbnail test (started 2026-12-15, report Dec 21 and Dec 28):** neon thumbnails were added to all 26 older
+   Shorts. `thumbnails/baseline-2026-12-15.csv` has each one's views/likes before the change. Report views gained
+   since, and compare views from YouTube search + channel page + browse (where thumbnails show) with the week
+   before; the Shorts feed doesn't show thumbnails. Numbers are tiny, so say so and don't over-claim.
 1. Use Windsor `get_fields` then `get_data` (connector `youtube`, account `158826`) for the last
    7 days and all time: views, likes, comments, shares, subscribers gained, average view
    duration / percentage viewed, per video.

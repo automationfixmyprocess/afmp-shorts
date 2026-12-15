@@ -1,8 +1,8 @@
 """Neon title thumbnail (9:16) for a Short. Owner picked this style on 2026-12-15.
 
-Usage: python3 engine/make_thumb.py <slug>   -> thumbnails/<slug>.jpg (2160x3840)
-Reads the "thumb" block in specs/<slug>.meta.json:
-  "thumb": {"lines": ["VIDEO TO", "PHOTO"], "icon": "camera-with-flash", "sub": "new in iOS 27", "color": "cyan"}
+Usage: python3 engine/make_thumb.py <slug> [<slug> ...]   -> thumbnails/<slug>.jpg (2160x3840)
+Reads each slug's entry in thumbnails/thumbs.json:
+  "<slug>": {"lines": ["VIDEO TO", "PHOTO"], "icon": "camera-with-flash", "sub": "new in iOS 27", "color": "cyan"}
 lines: 2 short lines from the title (<= ~11 characters each; line 2 glows). icon: a name from the
 Fluent Emoji set (MIT, github.com/microsoft/fluentui-emoji). color: cyan | pink | green | gold | violet.
 Text sits in the middle 4:5 area because YouTube may crop the top and bottom.
@@ -51,24 +51,26 @@ body{{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:I
 <div class="t">{lines}</div><div class="r"></div><div class="i">{icon_svg(t["icon"])}</div><div class="s"><span>{html.escape(t["sub"])}</span></div>"""
 
 
-def main(slug):
-    meta = json.load(open(os.path.join(ROOT, "specs", slug + ".meta.json"), encoding="utf-8"))
-    out = os.path.join(ROOT, "thumbnails", slug + ".jpg")
+def main(slugs):
+    specs = json.load(open(os.path.join(ROOT, "thumbnails", "thumbs.json"), encoding="utf-8"))
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
-        f = os.path.join(tmp, "t.html")
-        open(f, "w", encoding="utf-8").write(page_html(meta["thumb"]))
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=2)
-        pg.goto("file://" + f)
-        # shrink the title / sub line until they fit inside a 50px margin
-        pg.evaluate("""async () => { await document.fonts.ready;
-          for (const [box, max] of [['.t', 980], ['.s', 940]]) { const e = document.querySelector(box);
-            const w = Math.max(...[...e.querySelectorAll('span')].map(s => s.getBoundingClientRect().width));
-            if (w > max) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * max / w + 'px'; } }""")
-        pg.screenshot(path=out, type="jpeg", quality=88)
+        for slug in slugs:
+            out = os.path.join(ROOT, "thumbnails", slug + ".jpg")
+            f = os.path.join(tmp, "t.html")
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(page_html(specs[slug]))
+            pg.goto("file://" + f)
+            # shrink the title / sub line until they fit inside the side margins
+            pg.evaluate("""async () => { await document.fonts.ready;
+              for (const [box, max] of [['.t', 980], ['.s', 940]]) { const e = document.querySelector(box);
+                const w = Math.max(...[...e.querySelectorAll('span')].map(s => s.getBoundingClientRect().width));
+                if (w > max) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * max / w + 'px'; } }""")
+            pg.screenshot(path=out, type="jpeg", quality=88)
+            print(out, round(os.path.getsize(out) / 1e6, 2), "MB")
         b.close()
-    print(out, round(os.path.getsize(out) / 1e6, 2), "MB")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1:])
