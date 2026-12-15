@@ -10,7 +10,11 @@ on:
         description: "upload, upload-one (test), check (test sign-in only) or dry-run"
         default: upload
         type: choice
-        options: [upload, upload-one, check, dry-run]
+        options: [upload, upload-one, check, dry-run, thumbnail]
+      slug:
+        description: "thumbnail mode only: slug of the Short to set thumbnails/<slug>.jpg on"
+        default: ""
+        type: string
   schedule:
     - cron: "23 9 * * *"   # daily backup run, ~1:23 AM PT
 
@@ -32,6 +36,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          THUMB_SLUG: ${{ github.event.inputs.slug }}
         run: python3 engine/upload_youtube.py --${{ github.event.inputs.mode || 'upload' }}
       - name: Save tracker
         if: always()

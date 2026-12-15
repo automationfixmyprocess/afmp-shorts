@@ -15,6 +15,8 @@ Modes:  python3 engine/upload_youtube.py            upload
         python3 engine/upload_youtube.py --upload-one  upload only the oldest ready row (test)
         python3 engine/upload_youtube.py --check    verify credentials + channel, no upload
         python3 engine/upload_youtube.py --dry-run  print the slot plan, no network
+        python3 engine/upload_youtube.py --thumbnail (env THUMB_SLUG) set thumbnails/<slug>.jpg on that
+                                         row's existing video, then print what YouTube now shows
 """
 import csv, json, os, sys, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timedelta, time
@@ -164,6 +166,47 @@ def upload(token, path, meta, publish_at):
     return json.loads(resp)
 
 
+def set_thumbnail(token, video_id, path):
+    """Custom thumbnail (works for Shorts; the channel must be verified at youtube.com/verify)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    req = urllib.request.Request(
+        f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media",
+        method="POST", headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg",
+                                "Content-Length": str(len(data))})
+    return json.loads(http(req, data)[2])
+
+
+def video_info(token, video_id):
+    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,processingDetails"
+                                 f"&id={video_id}", headers={"Authorization": f"Bearer {token}"})
+    items = json.loads(http(req)[2]).get("items", [])
+    return items[0] if items else {}
+
+
+def thumbnail_mode(token, rows):
+    import base64, time as _t
+    slug = os.environ.get("THUMB_SLUG", "")
+    row = next((r for r in rows if r["slug"] == slug and r["video_id"]), None)
+    path = os.path.join(ROOT, "thumbnails", slug + ".jpg")
+    if not row or not os.path.exists(path):
+        raise SystemExit(f"::error::No uploaded video or thumbnail file for slug '{slug}'.")
+    vid = row["video_id"]
+    before = video_info(token, vid)
+    summary(f"{slug} ({vid}): processing {before.get('processingDetails', {}).get('processingStatus')}, "
+            f"status {json.dumps(before.get('status'))}")
+    res = set_thumbnail(token, vid, path)
+    summary(f"Thumbnail accepted by YouTube: {json.dumps(res.get('items'))[:1500]}")
+    _t.sleep(30)
+    after = video_info(token, vid)
+    summary(f"After: status {json.dumps(after.get('status'))}")
+    thumbs = after.get("snippet", {}).get("thumbnails", {})
+    summary("Sizes: " + ", ".join(f"{k} {v.get('width')}x{v.get('height')}" for k, v in thumbs.items()))
+    url = thumbs.get("medium", {}).get("url")
+    if url:  # small preview in the log so the result can be checked by eye
+        print("PREVIEW_B64 " + base64.b64encode(http(urllib.request.Request(url))[2]).decode())
+
+
 # ---------- main ----------
 def read_rows():
     with open(TRACKER, newline="", encoding="utf-8") as f:
@@ -211,6 +254,10 @@ def main():
         raise SystemExit(f"::error::Signed in to the wrong channel ({title} {handle}); expected {EXPECTED_CHANNEL}.")
     if mode == "--check":
         summary(f"Credentials OK. {len(todo)} ready row(s) would upload.")
+        return
+
+    if mode == "--thumbnail":
+        thumbnail_mode(token, rows)
         return
 
     if mode == "--upload-one":
