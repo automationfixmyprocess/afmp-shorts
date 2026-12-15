@@ -91,7 +91,8 @@ Scene types (see `specs/EXAMPLE-all-blocks.json` for every one in use). Text sup
 
 | type | fields | use |
 |---|---|---|
-| `hook` | `line`, `sub`?, `visual` = wave/phone/none, `dur` | Always first. ≤ 8 words, curiosity or pain point. `sub` only shows with visual none |
+| `hook` | `line`, `sub`?, `visual` = wave/phone/none, `dur` | Retired 2026-12-15: use `neon_hook`. (≤ 8 words rule still applies) |
+| `neon_hook` | `lines` (2 short lines), `icon`, `sub`, `color`, `dur` (2.4) | **Always first (owner approved 2026-12-15), replaces `hook`.** Use the same lines/icon/sub/color as the Short's entry in `thumbnails/thumbs.json` |
 | `statement` | `text_`, `sub`?, `dur`, `size`? | One big idea |
 | `steps` | `title`, `items` (≤5, each ≤ 32 chars), `highlight_last`? | The how-to. Core of most Shorts |
 | `labeled_rows` | `title`, `rows` [[LABEL, body ≤ 34 chars], …] (≤4) | Formulas, comparisons |
@@ -239,6 +240,8 @@ The owner approved automatic replies as the channel to grow engagement.
    Shorts. `thumbnails/baseline-2026-12-15.csv` has each one's views/likes before the change. Report views gained
    since, and compare views from YouTube search + channel page + browse (where thumbnails show) with the week
    before; the Shorts feed doesn't show thumbnails. Numbers are tiny, so say so and don't over-claim.
+   **Neon opening test (report Dec 28):** Shorts from 2026-12-18 on open with `neon_hook`. Compare engaged-view
+   rate and average % viewed with Shorts published Dec 7-17 (old opening).
 1. Use Windsor `get_fields` then `get_data` (connector `youtube`, account `158826`) for the last
    7 days and all time: views, likes, comments, shares, subscribers gained, average view
    duration / percentage viewed, per video.
