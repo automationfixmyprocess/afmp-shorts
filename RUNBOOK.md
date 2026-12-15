@@ -172,7 +172,7 @@ For each Short that passed:
    - `video_url`: `https://raw.githubusercontent.com/automationfixmyprocess/afmp-shorts/main/videos/<slug>.mp4`
    - `title`: ≤ 70 chars, ends with ` #shorts`, 1 emoji max
    - `description`: 2–4 lines restating the tip/steps, then
-     `💬 Comment the app or task you want automated next!`
+     `💬 What topic should I find tips and tricks on next? Tell me in the comments!`
      `Like, subscribe & share — @AutomationFixMyProcess posts new tech & automation tips every day!`
      then 4–5 hashtags ending with `#shorts`
    - `tags`: 6–8 relevant phrases; `category_id`: `"28"`; `made_for_kids`: false

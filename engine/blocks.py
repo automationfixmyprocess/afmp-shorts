@@ -222,7 +222,7 @@ def endcard(dur=5.4):
             put(L, text(lab, F_XBOLD, 50, 400, YELLOW if active else WHITE), cx, 1120, alpha=ease_out_cubic(x * 1.6))
         pop(L, text("for a new tech tip *every day*", F_BOLD, 56, 900, MUTED), W / 2, 1280, t, 3.2)
         pop(L, card(860, 110, CARD2, 55), W / 2, 1420, t, 3.4)
-        pop(L, text("Comment what to *automate next*", F_XBOLD, 48, 820, WHITE), W / 2, 1424, t, 3.4)
+        pop(L, text("What topic do you want *tips on?*", F_XBOLD, 48, 820, WHITE), W / 2, 1424, t, 3.4)
     return (dur, f)
 
 
