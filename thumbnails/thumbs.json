@@ -34,5 +34,7 @@
  "2026-12-17-iphone-video-frame-photo": {"lines": ["VIDEO TO", "PHOTO"], "icon": "camera-with-flash", "sub": "new in iOS 27", "color": "cyan"},
  "2026-12-17-gmail-manage-subscriptions": {"lines": ["JUNK MAIL", "GONE"], "icon": "open-mailbox-with-raised-flag", "sub": "one page in Gmail", "color": "pink"},
  "2026-12-17-ai-gift-ideas": {"lines": ["STUCK ON", "A GIFT?"], "icon": "wrapped-gift", "sub": "let AI ask you", "color": "green"},
- "2026-12-18-android-notification-history": {"lines": ["SWIPED AWAY", "AN ALERT?"], "icon": "bell", "sub": "Android keeps a list", "color": "pink"}
+ "2026-12-18-android-notification-history": {"lines": ["SWIPED AWAY", "AN ALERT?"], "icon": "bell", "sub": "Android keeps a list", "color": "pink"},
+ "2026-12-18-gmail-out-of-office": {"lines": ["OUT OF", "OFFICE?"], "icon": "beach-with-umbrella", "sub": "Gmail replies for you", "color": "cyan"},
+ "2026-12-18-chatgpt-morning-briefing": {"lines": ["AI MORNING", "BRIEFING"], "icon": "sunrise", "sub": "free ChatGPT task", "color": "gold"}
 }
