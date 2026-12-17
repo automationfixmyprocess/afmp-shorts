@@ -1,0 +1,98 @@
+{
+ "slug": "2026-12-19-iphone-wifi-qr-code",
+ "music_style": "bright",
+ "music_key": -1,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "SHARE WI-FI",
+    "NO TYPING"
+   ],
+   "icon": "mobile-phone",
+   "sub": "iPhone QR code",
+   "color": "green",
+   "dur": 2.4
+  },
+  {
+   "type": "statement",
+   "text_": "Holiday guests want\nyour *Wi-Fi password?*",
+   "sub": "Show them a code instead",
+   "dur": 3.2,
+   "size": 84
+  },
+  {
+   "type": "tap_demo",
+   "headline": "On your iPhone:",
+   "screens": [
+    {
+     "title": "Passwords",
+     "rows": [
+      "",
+      "Wi-Fi",
+      "",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Open the *Passwords* app,\ntap *Wi-Fi*"
+    },
+    {
+     "title": "Wi-Fi",
+     "rows": [
+      "Your network",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Tap *your network*"
+    },
+    {
+     "title": "Your network",
+     "rows": [
+      "",
+      "",
+      "Show Network QR Code"
+     ],
+     "tap": 2,
+     "caption": "Tap\n*Show Network QR Code*"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Your guest *just:*",
+   "items": [
+    "Opens the camera",
+    "Points it at your code",
+    "Taps to join"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Good to *know:*",
+   "rows": [
+    [
+     "ANDROID",
+     "Guests can scan it too"
+    ],
+    [
+     "NEEDS",
+     "iOS 18 or later"
+    ],
+    [
+     "SAFETY",
+     "Treat the code like a password"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Who always asks for\n*your Wi-Fi* first?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 84
+  }
+ ]
+}

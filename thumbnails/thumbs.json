@@ -36,5 +36,8 @@
  "2026-12-17-ai-gift-ideas": {"lines": ["STUCK ON", "A GIFT?"], "icon": "wrapped-gift", "sub": "let AI ask you", "color": "green"},
  "2026-12-18-android-notification-history": {"lines": ["SWIPED AWAY", "AN ALERT?"], "icon": "bell", "sub": "Android keeps a list", "color": "pink"},
  "2026-12-18-gmail-out-of-office": {"lines": ["OUT OF", "OFFICE?"], "icon": "beach-with-umbrella", "sub": "Gmail replies for you", "color": "cyan"},
- "2026-12-18-chatgpt-morning-briefing": {"lines": ["AI MORNING", "BRIEFING"], "icon": "sunrise", "sub": "free ChatGPT task", "color": "gold"}
+ "2026-12-18-chatgpt-morning-briefing": {"lines": ["AI MORNING", "BRIEFING"], "icon": "sunrise", "sub": "free ChatGPT task", "color": "gold"},
+ "2026-12-19-iphone-wifi-qr-code": {"lines": ["SHARE WI-FI", "NO TYPING"], "icon": "mobile-phone", "sub": "iPhone QR code", "color": "green"},
+ "2026-12-19-smart-tv-tracking-off": {"lines": ["TV TRACKING", "TURN IT OFF"], "icon": "television", "sub": "Samsung, LG, Roku, Vizio", "color": "pink"},
+ "2026-12-19-chatgpt-shorter-answers": {"lines": ["CHATGPT", "TOO WORDY?"], "icon": "speech-balloon", "sub": "fix it one time", "color": "violet"}
 }

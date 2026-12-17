@@ -1,0 +1,82 @@
+{
+ "slug": "2026-12-19-chatgpt-shorter-answers",
+ "music_style": "upbeat",
+ "music_key": -2,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "CHATGPT",
+    "TOO WORDY?"
+   ],
+   "icon": "speech-balloon",
+   "sub": "fix it one time",
+   "color": "violet",
+   "dur": 2.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Stop typing this:",
+   "quote": "“Can you make that shorter?”",
+   "result": "= asking in every chat"
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In the ChatGPT app:",
+   "screens": [
+    {
+     "title": "ChatGPT",
+     "rows": [
+      "Profile picture",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Tap your *profile picture*"
+    },
+    {
+     "title": "Settings",
+     "rows": [
+      "",
+      "Personalization",
+      "",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Personalization*"
+    },
+    {
+     "title": "Personalization",
+     "rows": [
+      "",
+      "Custom instructions",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Custom instructions*"
+    }
+   ]
+  },
+  {
+   "type": "good_example",
+   "label": "Paste this:",
+   "body": "Keep answers *under 100 words*. Start with the answer. No intro. Use bullets for steps.",
+   "result": "Then save it"
+  },
+  {
+   "type": "statement",
+   "text_": "Works in every\n*new chat*",
+   "sub": "Free plan too",
+   "dur": 3.0,
+   "size": 96
+  },
+  {
+   "type": "statement",
+   "text_": "What *rule* would\nyou give your AI?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 84
+  }
+ ]
+}

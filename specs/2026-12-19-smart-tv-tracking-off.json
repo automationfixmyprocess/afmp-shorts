@@ -1,0 +1,73 @@
+{
+ "slug": "2026-12-19-smart-tv-tracking-off",
+ "music_style": "lofi",
+ "music_key": 1,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "TV TRACKING",
+    "TURN IT OFF"
+   ],
+   "icon": "television",
+   "sub": "Samsung, LG, Roku, Vizio",
+   "color": "pink",
+   "dur": 2.4
+  },
+  {
+   "type": "statement",
+   "text_": "Many smart TVs can\n*identify what you watch*",
+   "sub": "It's called ACR",
+   "dur": 3.6,
+   "size": 80
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Find this in *Settings:*",
+   "rows": [
+    [
+     "SAMSUNG",
+     "Viewing Information Services"
+    ],
+    [
+     "LG",
+     "Live Plus"
+    ],
+    [
+     "ROKU TV",
+     "Use Info from TV Inputs"
+    ],
+    [
+     "VIZIO",
+     "Viewing Data"
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "On a *Samsung TV:*",
+   "items": [
+    "Open Settings, then Support",
+    "Select Terms & Privacy",
+    "Select Privacy Choices",
+    "Viewing Info Services: off"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "statement",
+   "text_": "Menus vary\nby *model*",
+   "sub": "It limits tracking, but doesn't end all of it",
+   "dur": 3.4,
+   "size": 92
+  },
+  {
+   "type": "statement",
+   "text_": "Which *TV brand*\ndo you have?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 92
+  }
+ ]
+}
