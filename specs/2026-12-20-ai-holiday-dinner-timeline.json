@@ -1,0 +1,64 @@
+{
+ "slug": "2026-12-20-ai-holiday-dinner-timeline",
+ "music_style": "upbeat",
+ "music_key": 1,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "HOLIDAY",
+    "DINNER PLAN"
+   ],
+   "icon": "stopwatch",
+   "sub": "AI builds the timeline",
+   "color": "cyan",
+   "dur": 2.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people ask:",
+   "quote": "“How long do I cook a turkey?”",
+   "result": "= one dish, not the meal",
+   "dur": 4.0
+  },
+  {
+   "type": "good_example",
+   "label": "Type this instead:",
+   "body": "Dinner is at *5 PM*. I'm making turkey, stuffing, potatoes and pie with *one oven*. Work backward and give me a *timeline*.",
+   "result": "= a step-by-step schedule"
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Then *ask for:*",
+   "rows": [
+    [
+     "PREP",
+     "What I can do the day before"
+    ],
+    [
+     "LIST",
+     "A shopping list"
+    ],
+    [
+     "PRINT",
+     "A one-page checklist"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Use your *recipe's*\ncook times",
+   "sub": "AI can get times wrong",
+   "dur": 3.0,
+   "size": 88
+  },
+  {
+   "type": "statement",
+   "text_": "What's the one dish\nyou *always* make?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 84
+  }
+ ]
+}

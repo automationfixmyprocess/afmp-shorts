@@ -1,0 +1,92 @@
+{
+ "slug": "2026-12-20-iphone-hidden-photos",
+ "music_style": "bright",
+ "music_key": 2,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "HIDE YOUR",
+    "PHOTOS"
+   ],
+   "icon": "framed-picture",
+   "sub": "locked with Face ID",
+   "color": "gold",
+   "dur": 2.4
+  },
+  {
+   "type": "statement",
+   "text_": "Some photos aren't\nfor *everyone's eyes*",
+   "sub": "Like gift receipts",
+   "dur": 3.2,
+   "size": 84
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In the Photos app:",
+   "screens": [
+    {
+     "title": "Photos",
+     "rows": [
+      "Your photo",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "*Tap and hold*\nthe photo"
+    },
+    {
+     "title": "Your photo",
+     "rows": [
+      "",
+      "",
+      "Hide",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Tap *Hide*,\nthen confirm"
+    },
+    {
+     "title": "Collections",
+     "rows": [
+      "",
+      "",
+      "Hidden"
+     ],
+     "tap": 2,
+     "caption": "Find it later in\n*Collections → Hidden*"
+    }
+   ]
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Good to *know:*",
+   "rows": [
+    [
+     "LOCKED",
+     "Face ID or Touch ID to open"
+    ],
+    [
+     "NEEDS",
+     "iOS 16 or later"
+    ],
+    [
+     "EXTRA",
+     "Settings → Apps → Photos"
+    ],
+    [
+     "THEN",
+     "Turn off Show Hidden Album"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "What would you\n*hide* first?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 88
+  }
+ ]
+}

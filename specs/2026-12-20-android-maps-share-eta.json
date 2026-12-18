@@ -1,0 +1,87 @@
+{
+ "slug": "2026-12-20-android-maps-share-eta",
+ "music_style": "bright",
+ "music_key": -2,
+ "theme": "midnight",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "SHARE YOUR",
+    "ETA"
+   ],
+   "icon": "automobile",
+   "sub": "Google Maps on Android",
+   "color": "pink",
+   "dur": 2.4
+  },
+  {
+   "type": "statement",
+   "text_": "Driving home for\nthe *holidays?*",
+   "sub": "No more \"are you close?\"",
+   "dur": 3.2,
+   "size": 84
+  },
+  {
+   "type": "tap_demo",
+   "headline": "In Google Maps:",
+   "screens": [
+    {
+     "title": "Google Maps",
+     "rows": [
+      "Your destination",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Set a destination,\n*start navigation*"
+    },
+    {
+     "title": "Navigating",
+     "rows": [
+      "",
+      "Share trip progress",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Swipe up the card, tap\n*Share trip progress*"
+    },
+    {
+     "title": "Share trip progress",
+     "rows": [
+      "Your contact",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Pick a person,\ntap *Share*"
+    }
+   ]
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Good to *know:*",
+   "rows": [
+    [
+     "SHARES",
+     "Your ETA and live location"
+    ],
+    [
+     "STOPS",
+     "When you arrive"
+    ],
+    [
+     "EARLY",
+     "Swipe up → Stop sharing"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Who *always* texts\n\"are you close?\"",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 84
+  }
+ ]
+}
