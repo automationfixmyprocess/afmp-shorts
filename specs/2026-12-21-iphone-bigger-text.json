@@ -1,0 +1,92 @@
+{
+ "slug": "2026-12-21-iphone-bigger-text",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "BIGGER",
+    "TEXT"
+   ],
+   "icon": "magnifying-glass-tilted-left",
+   "sub": "on your iPhone",
+   "color": "gold",
+   "dur": 2.4
+  },
+  {
+   "type": "statement",
+   "text_": "Setting up a parent's\n*iPhone* for Christmas?",
+   "sub": "Do this first",
+   "dur": 3.2,
+   "size": 80
+  },
+  {
+   "type": "tap_demo",
+   "headline": "iOS 27:",
+   "screens": [
+    {
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "Appearance",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Open Settings →\n*Appearance*"
+    },
+    {
+     "title": "Appearance",
+     "rows": [
+      "",
+      "Text Size",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Text Size*"
+    },
+    {
+     "title": "Text Size",
+     "rows": [
+      "",
+      "",
+      ""
+     ],
+     "tap": 1,
+     "caption": "*Drag the slider*\nto the right"
+    }
+   ]
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Good to *know:*",
+   "rows": [
+    [
+     "iOS 26",
+     "Display & Brightness → Text Size"
+    ],
+    [
+     "BIGGER",
+     "Accessibility → Display & Text Size"
+    ],
+    [
+     "THEN",
+     "Larger Text → drag the slider"
+    ],
+    [
+     "WORKS IN",
+     "Mail, Notes, Calendar & more"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "What else would you\n*set up* for them?",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 84
+  }
+ ]
+}

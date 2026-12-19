@@ -1,0 +1,90 @@
+{
+ "slug": "2026-12-21-chatgpt-temporary-chat",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "CHATGPT",
+    "NO HISTORY"
+   ],
+   "icon": "speech-balloon",
+   "sub": "Temporary chat",
+   "color": "cyan",
+   "dur": 2.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Most people:",
+   "quote": "“Help me plan a surprise for my wife”",
+   "result": "= saved in your chat history"
+  },
+  {
+   "type": "tap_demo",
+   "headline": "Do this instead:",
+   "screens": [
+    {
+     "title": "ChatGPT",
+     "rows": [
+      "New chat",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Open a *new chat*"
+    },
+    {
+     "title": "New chat",
+     "rows": [
+      "",
+      "Temporary chat",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Select\n*Temporary chat*"
+    },
+    {
+     "title": "Temporary chat",
+     "rows": [
+      "",
+      "",
+      ""
+     ],
+     "tap": 0,
+     "caption": "Check the *label*,\nthen type"
+    }
+   ]
+  },
+  {
+   "type": "labeled_rows",
+   "title": "A temporary chat:",
+   "rows": [
+    [
+     "HISTORY",
+     "Stays out of it"
+    ],
+    [
+     "MEMORY",
+     "Doesn't create memories"
+    ],
+    [
+     "TRAINING",
+     "Not used to improve models"
+    ],
+    [
+     "NOTE",
+     "OpenAI may keep it 30 days"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "What would you keep\n*out of your history?*",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 84
+  }
+ ]
+}
