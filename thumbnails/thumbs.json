@@ -45,5 +45,8 @@
  "2026-12-20-android-maps-share-eta": {"lines": ["SHARE YOUR", "ETA"], "icon": "automobile", "sub": "Google Maps on Android", "color": "pink"},
  "2026-12-21-iphone-bigger-text": {"lines": ["BIGGER", "TEXT"], "icon": "magnifying-glass-tilted-left", "sub": "on your iPhone", "color": "gold"},
  "2026-12-21-chatgpt-temporary-chat": {"lines": ["CHATGPT", "NO HISTORY"], "icon": "speech-balloon", "sub": "Temporary chat", "color": "cyan"},
- "2026-12-21-windows-screenshot-shortcut": {"lines": ["SCREENSHOT", "ANY PART"], "icon": "scissors", "sub": "Windows 11 shortcut", "color": "green"}
+ "2026-12-21-windows-screenshot-shortcut": {"lines": ["SCREENSHOT", "ANY PART"], "icon": "scissors", "sub": "Windows 11 shortcut", "color": "green"},
+ "2026-12-22-iphone-guided-access": {"lines": ["LOCK IPHONE", "TO ONE APP"], "icon": "locked", "sub": "Guided Access", "color": "violet"},
+ "2026-12-22-excel-freeze-top-row": {"lines": ["HEADERS", "STAY PUT"], "icon": "snowflake", "sub": "Excel Freeze Top Row", "color": "cyan"},
+ "2026-12-22-ai-holiday-card-messages": {"lines": ["HOLIDAY", "CARDS"], "icon": "envelope", "sub": "AI that sounds personal", "color": "pink"}
 }

@@ -1,0 +1,66 @@
+{
+ "slug": "2026-12-22-excel-freeze-top-row",
+ "music_style": "bright",
+ "music_key": -2,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "HEADERS",
+    "STAY PUT"
+   ],
+   "icon": "snowflake",
+   "sub": "Excel Freeze Top Row",
+   "color": "cyan",
+   "dur": 2.4
+  },
+  {
+   "type": "bad_example",
+   "label": "Scrolling a big sheet:",
+   "quote": "“Wait… which column is this?”",
+   "result": "= scroll back up. Again."
+  },
+  {
+   "type": "big_number",
+   "number": "3 clicks",
+   "caption": "row 1 *always visible*",
+   "sub": "Excel on PC"
+  },
+  {
+   "type": "steps",
+   "title": "Here's how:",
+   "items": [
+    "Click the View tab",
+    "Click Freeze Panes",
+    "Choose Freeze Top Row"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Good to *know:*",
+   "rows": [
+    [
+     "MORE ROWS",
+     "Select cell below → Freeze Panes"
+    ],
+    [
+     "UNDO IT",
+     "Freeze Panes → Unfreeze Panes"
+    ],
+    [
+     "ON A MAC",
+     "View tab → Freeze Top Row"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "What Excel task\neats your *time?*",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 84
+  }
+ ]
+}
