@@ -16,6 +16,8 @@ Modes:  python3 engine/upload_youtube.py            upload
         python3 engine/upload_youtube.py --check    verify credentials + channel, no upload
         python3 engine/upload_youtube.py --dry-run  print the slot plan, no network
         python3 engine/upload_youtube.py --thumbnails  only set missing thumbnails (upload mode does this too)
+        python3 engine/upload_youtube.py --stats    read-only: lifetime views/likes/comments per tracker video
+                                                    + subscriber count -> stats/<UTC date>.csv (Windsor fallback)
 """
 import csv, json, os, sys, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timedelta, time
@@ -176,6 +178,38 @@ def set_thumbnail(token, video_id, path):
     return json.loads(http(req, data)[2])
 
 
+def write_stats(token, rows):
+    """Read-only snapshot of public stats (videos.list + channels.list, ~2 quota units)."""
+    ids = [r["video_id"] for r in rows if r.get("video_id")]
+    auth = {"Authorization": f"Bearer {token}"}
+    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true", headers=auth)
+    ch = (json.loads(http(req)[2]).get("items") or [{}])[0].get("statistics", {})
+    got = {}
+    for i in range(0, len(ids), 50):
+        req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=statistics,status,contentDetails"
+                                     f"&id={','.join(ids[i:i+50])}", headers=auth)
+        for it in json.loads(http(req)[2]).get("items", []):
+            got[it["id"]] = it
+    stamp = datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
+    os.makedirs(os.path.join(ROOT, "stats"), exist_ok=True)
+    path = os.path.join(ROOT, "stats", stamp[:10] + ".csv")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["fetched_utc", "slug", "video_id", "privacy", "duration", "views", "likes", "comments"])
+        w.writerow([stamp, "_channel", "", "", "", ch.get("viewCount", ""), ch.get("subscriberCount", ""),
+                    ch.get("videoCount", "")])
+        for r in rows:
+            it = got.get(r.get("video_id"))
+            if not it:
+                continue
+            st = it.get("statistics", {})
+            w.writerow([stamp, r["slug"], r["video_id"], it.get("status", {}).get("privacyStatus", ""),
+                        it.get("contentDetails", {}).get("duration", ""), st.get("viewCount", 0),
+                        st.get("likeCount", 0), st.get("commentCount", 0)])
+    summary(f"Stats saved: {path} (subscribers {ch.get('subscriberCount')}, {len(got)} videos). "
+            "Channel row: views=channel views, likes=subscribers, comments=public video count.")
+
+
 def video_info(token, video_id):
     req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,processingDetails"
                                  f"&id={video_id}", headers={"Authorization": f"Bearer {token}"})
@@ -274,6 +308,10 @@ def main():
 
     if mode == "--thumbnails":
         set_missing_thumbnails(token, rows)
+        return
+
+    if mode == "--stats":
+        write_stats(token, rows)
         return
 
     if mode == "--upload-one":
