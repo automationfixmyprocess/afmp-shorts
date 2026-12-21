@@ -48,5 +48,8 @@
  "2026-12-21-windows-screenshot-shortcut": {"lines": ["SCREENSHOT", "ANY PART"], "icon": "scissors", "sub": "Windows 11 shortcut", "color": "green"},
  "2026-12-22-iphone-guided-access": {"lines": ["LOCK IPHONE", "TO ONE APP"], "icon": "locked", "sub": "Guided Access", "color": "violet"},
  "2026-12-22-excel-freeze-top-row": {"lines": ["HEADERS", "STAY PUT"], "icon": "snowflake", "sub": "Excel Freeze Top Row", "color": "cyan"},
- "2026-12-22-ai-holiday-card-messages": {"lines": ["HOLIDAY", "CARDS"], "icon": "envelope", "sub": "AI that sounds personal", "color": "pink"}
+ "2026-12-22-ai-holiday-card-messages": {"lines": ["HOLIDAY", "CARDS"], "icon": "envelope", "sub": "AI that sounds personal", "color": "pink"},
+ "2026-12-23-iphone-quick-start": {"lines": ["NEW IPHONE?", "MOVE IT ALL"], "icon": "mobile-phone", "sub": "Quick Start, built in", "color": "gold"},
+ "2026-12-23-mac-right-click": {"lines": ["RIGHT-CLICK", "ON A MAC"], "icon": "laptop", "sub": "3 easy ways", "color": "green"},
+ "2026-12-23-tv-motion-smoothing": {"lines": ["NEW TV LOOKS", "TOO SMOOTH?"], "icon": "television", "sub": "Turn off motion smoothing", "color": "cyan"}
 }

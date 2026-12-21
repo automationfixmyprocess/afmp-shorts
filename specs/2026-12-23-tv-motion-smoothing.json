@@ -1,0 +1,9 @@
+{"slug": "2026-12-23-tv-motion-smoothing", "music_style": "upbeat", "music_key": 3, "theme": "grape",
+ "scenes": [
+  {"type": "neon_hook", "lines": ["NEW TV LOOKS", "TOO SMOOTH?"], "icon": "television", "sub": "Turn off motion smoothing", "color": "cyan", "dur": 2.4},
+  {"type": "statement", "text_": "That's *motion\nsmoothing*", "sub": "The “soap opera effect”", "dur": 3.0, "size": 92},
+  {"type": "labeled_rows", "title": "Look for this *setting:*", "rows": [["SAMSUNG", "Auto Motion Plus / Picture Clarity"], ["LG", "TruMotion"], ["SONY", "Motionflow"], ["MANY TVS", "Filmmaker Mode picture preset"]]},
+  {"type": "steps", "title": "On a *Samsung TV:*", "items": ["Open Settings, then Picture", "Select Expert Settings", "Auto Motion Plus Settings", "Turn it off"], "highlight_last": true},
+  {"type": "statement", "text_": "Menus vary by\n*model and year*", "sub": "Look in Picture settings", "dur": 3.0, "size": 88},
+  {"type": "statement", "text_": "Did your TV come\nwith it *on?*", "sub": "Tell me in the comments", "dur": 3.0, "size": 88}
+ ]}

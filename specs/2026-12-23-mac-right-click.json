@@ -1,0 +1,11 @@
+{"slug": "2026-12-23-mac-right-click", "music_style": "bright", "music_key": -1, "theme": "ocean",
+ "scenes": [
+  {"type": "neon_hook", "lines": ["RIGHT-CLICK", "ON A MAC"], "icon": "laptop", "sub": "3 easy ways", "color": "green", "dur": 2.4},
+  {"type": "bad_example", "label": "New Mac owners:", "quote": "“Where's the right-click button?”", "result": "= there isn't one. But…"},
+  {"type": "labeled_rows", "title": "3 ways to *right-click:*", "rows": [["TRACKPAD", "Click with two fingers"], ["KEYBOARD", "Hold Control + click"], ["TAP", "Two-finger tap (Tap to click on)"]]},
+  {"type": "statement", "text_": "Apple calls it\n*secondary click*", "sub": "Look for it in Settings", "dur": 3.0, "size": 88},
+  {"type": "tap_demo", "headline": "Change how it works:", "screens": [
+    {"title": "System Settings", "rows": ["", "", "", "Trackpad", ""], "tap": 3, "caption": "System Settings → *Trackpad*"},
+    {"title": "Trackpad", "rows": ["", "Secondary click", ""], "tap": 1, "caption": "Pick your *Secondary click*"}]},
+  {"type": "statement", "text_": "What's your first\n*Mac question?*", "sub": "Tell me in the comments", "dur": 3.0, "size": 88}
+ ]}

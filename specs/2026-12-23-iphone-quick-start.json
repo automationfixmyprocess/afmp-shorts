@@ -1,0 +1,67 @@
+{
+ "slug": "2026-12-23-iphone-quick-start",
+ "music_style": "lofi",
+ "music_key": 2,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "NEW IPHONE?",
+    "MOVE IT ALL"
+   ],
+   "icon": "mobile-phone",
+   "sub": "Quick Start, built in",
+   "color": "gold",
+   "dur": 2.4
+  },
+  {
+   "type": "statement",
+   "text_": "Just hold them\n*side by side*",
+   "sub": "No computer needed",
+   "dur": 3.2,
+   "size": 88
+  },
+  {
+   "type": "steps",
+   "title": "Here's how:",
+   "items": [
+    "Old iPhone: Bluetooth on",
+    "Turn on the new iPhone",
+    "Place it next to the old one",
+    "Follow the prompts, set Face ID",
+    "Choose how to transfer data"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Before you *start:*",
+   "rows": [
+    [
+     "WI-FI",
+     "Old iPhone on Wi-Fi, unlocked"
+    ],
+    [
+     "UPDATE",
+     "Both on the latest iOS"
+    ],
+    [
+     "POWER",
+     "Keep both plugged in"
+    ],
+    [
+     "CLOSE",
+     "Keep them together till done"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "New phone\nfor *Christmas?*",
+   "sub": "Tell me which one in the comments",
+   "dur": 3.0,
+   "size": 92
+  }
+ ]
+}
