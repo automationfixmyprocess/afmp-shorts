@@ -1,0 +1,9 @@
+{"slug": "2026-12-24-gmail-free-up-storage", "music_style": "upbeat", "music_key": 2, "theme": "ocean",
+ "scenes": [
+  {"type": "neon_hook", "lines": ["GMAIL", "FULL?"], "icon": "wastebasket", "sub": "Find the biggest emails", "color": "violet", "dur": 2.4},
+  {"type": "big_number", "number": "15 GB", "caption": "shared by *Gmail, Drive & Photos*", "sub": "Free Google storage"},
+  {"type": "labeled_rows", "title": "Paste into Gmail *search:*", "rows": [["OVER 10 MB", "has:attachment larger:10M"], ["BIG PDFS", "filename:.pdf larger:5M"], ["OLD FILES", "older_than:2y has:attachment"]]},
+  {"type": "steps", "title": "Then:", "items": ["Select what you don't need", "Delete it", "Empty your Trash too"], "highlight_last": true},
+  {"type": "statement", "text_": "Trash *still counts*\nuntil it's emptied", "sub": "Space can take 2–3 days to update", "dur": 3.0, "size": 84},
+  {"type": "statement", "text_": "How full is\nyour *Gmail?*", "sub": "Tell me in the comments", "dur": 3.0, "size": 88}
+ ]}

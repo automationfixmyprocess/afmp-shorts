@@ -1,0 +1,9 @@
+{"slug": "2026-12-24-excel-remove-duplicates", "music_style": "lofi", "music_key": -1, "theme": "midnight",
+ "scenes": [
+  {"type": "neon_hook", "lines": ["DUPLICATE", "ROWS?"], "icon": "broom", "sub": "Excel Remove Duplicates", "color": "gold", "dur": 2.4},
+  {"type": "bad_example", "label": "Cleaning a list by hand:", "quote": "“Delete… delete… missed one.”", "result": "= 20 minutes gone."},
+  {"type": "statement", "text_": "Copy your\ndata *first*", "sub": "Removing duplicates is permanent", "dur": 2.8, "size": 92},
+  {"type": "steps", "title": "Here's *how:*", "items": ["Select your data", "Click the Data tab", "Click Remove Duplicates", "Check the columns to compare", "Click OK"], "highlight_last": true},
+  {"type": "labeled_rows", "title": "Good to *know:*", "rows": [["DUPLICATE =", "Every checked column matches"], ["NOT CAUGHT", "Extra spaces, 5 vs $5"], ["ON A MAC", "Data → Remove Duplicates"]]},
+  {"type": "statement", "text_": "What's the messiest\nsheet you *fix?*", "sub": "Tell me in the comments", "dur": 3.0, "size": 84}
+ ]}

@@ -1,0 +1,67 @@
+{
+ "slug": "2026-12-24-airpods-share-audio",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "neon_hook",
+   "lines": [
+    "2 AIRPODS",
+    "1 IPHONE"
+   ],
+   "icon": "headphone",
+   "sub": "Share Audio, built in",
+   "color": "pink",
+   "dur": 2.4
+  },
+  {
+   "type": "statement",
+   "text_": "Share one movie,\n*no splitter*",
+   "sub": "Great on flights",
+   "dur": 3.0,
+   "size": 88
+  },
+  {
+   "type": "steps",
+   "title": "Here's *how:*",
+   "items": [
+    "Connect your AirPods",
+    "Control Center → AirPods icon",
+    "Tap Share Audio",
+    "Bring their AirPods close",
+    "Tap Share Audio again"
+   ],
+   "highlight_last": true
+  },
+  {
+   "type": "labeled_rows",
+   "title": "Good to *know:*",
+   "rows": [
+    [
+     "WORKS WITH",
+     "AirPods & many Beats models"
+    ],
+    [
+     "PAIRING",
+     "May need: hold button on case"
+    ],
+    [
+     "VOLUME",
+     "Control Center → hold volume"
+    ],
+    [
+     "STOP IT",
+     "Share Audio → tap their name"
+    ]
+   ]
+  },
+  {
+   "type": "statement",
+   "text_": "Who are you\nsharing *with?*",
+   "sub": "Tell me in the comments",
+   "dur": 3.0,
+   "size": 88
+  }
+ ]
+}
