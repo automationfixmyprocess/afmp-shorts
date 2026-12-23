@@ -1,5 +1,12 @@
 # Channel insights
 
+## Format reset 2026-12-23 (owner: "something is really off track")
+- **Likely main cause: people don't stay.** ~26% engaged views, ~44% watched; Shorts-feed views fell 277 -> 96 in a week.
+  Still title card, silent text slides, ~8 s of ending. All replaced by format v2 (RUNBOOK).
+- **Second cause: topics are useful but not surprising.** Best: call screening 89, smart TV tracking 55. Prefer those kinds.
+- **No subs is expected at this size:** 725 views is too few to judge. Fix staying power first, then subs.
+- Overrides below: "Keep the neon hook" is cancelled.
+
 Updated by the weekly review. The daily run reads this before choosing topics.
 
 ## Review 2026-12-21 (Mon) — week 2 (Dec 14–20), 21 Shorts
@@ -53,4 +60,4 @@ Thumbnail test: 26 older Shorts +41 views since Dec 15; channel-page views 0 →
 - (none yet — 0 comments on the channel as of Dec 21)
 
 ## Standing rules
-- How-to Shorts with numbered steps, hook ≤ 8 words, 25–40 s total.
+- Format v2: demo first, voice, 14–25 s, hook ≤ 8 words.

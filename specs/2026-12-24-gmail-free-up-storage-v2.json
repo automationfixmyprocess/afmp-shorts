@@ -1,0 +1,58 @@
+{
+ "slug": "2026-12-24-gmail-free-up-storage-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 2,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "search",
+   "query": "has:attachment larger:10M",
+   "results": [
+    [
+     "Vacation video",
+     "24 MB"
+    ],
+    [
+     "House photos",
+     "18 MB"
+    ],
+    [
+     "Slides final",
+     "15 MB"
+    ],
+    [
+     "Old scans",
+     "12 MB"
+    ]
+   ],
+   "phases": [
+    {
+     "headline": "Gmail *full?*\nTry this search",
+     "state": "full"
+    },
+    {
+     "headline": "Find the\n*biggest emails*",
+     "state": "type",
+     "query": "has:attachment larger:10M"
+    },
+    {
+     "headline": "Delete what you\n*don't need*",
+     "state": "delete"
+    },
+    {
+     "headline": "Now\n*empty Trash*",
+     "state": "trash"
+    }
+   ],
+   "vo": [
+    "Gmail storage full? Type this one search.",
+    "Has attachment, larger, ten M. That shows every email with a file over ten megabytes.",
+    "Delete the ones you don't need.",
+    "Then empty your Trash, because it still counts until you do."
+   ]
+  }
+ ]
+}

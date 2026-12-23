@@ -1,0 +1,82 @@
+{
+ "slug": "2026-12-24-excel-remove-duplicates-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "midnight",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "sheet",
+   "data": [
+    [
+     "Ana",
+     "Dallas",
+     "$40"
+    ],
+    [
+     "Ben",
+     "Boston",
+     "$25"
+    ],
+    [
+     "Ana",
+     "Dallas",
+     "$40"
+    ],
+    [
+     "Cam",
+     "Miami",
+     "$60"
+    ],
+    [
+     "Ben",
+     "Boston",
+     "$25"
+    ],
+    [
+     "Dee",
+     "Denver",
+     "$15"
+    ],
+    [
+     "Ana",
+     "Dallas",
+     "$40"
+    ]
+   ],
+   "phases": [
+    {
+     "headline": "Delete *duplicates*\nin seconds",
+     "state": "dupes"
+    },
+    {
+     "headline": "Copy it first,\nthen *select it*",
+     "state": "select"
+    },
+    {
+     "headline": "*Data* tab",
+     "state": "ribbon",
+     "tab": "Data",
+     "button": "Remove Duplicates"
+    },
+    {
+     "headline": "Pick columns,\n*click OK*",
+     "state": "dialog"
+    },
+    {
+     "headline": "Duplicates\n*gone*",
+     "state": "clean"
+    }
+   ],
+   "vo": [
+    "Stop deleting duplicate rows in Excel by hand.",
+    "Make a copy of your data first. Then select it.",
+    "On the Data tab, click Remove Duplicates.",
+    "Check the columns to compare, and click OK.",
+    "And the duplicates are gone."
+   ]
+  }
+ ]
+}

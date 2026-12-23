@@ -29,7 +29,9 @@ def _layers(spec):
     return out
 
 
-def neon_hook(lines, icon, sub, color="cyan", dur=2.4):
+def neon_hook(lines, icon, sub, color="cyan", dur=2.4, cold=False):
+    """cold=True (v2): fully lit from frame 0 (no switch-on flicker), constant slow push-in so every
+    frame moves, sub line hidden (the voice says it). Use with a spoken hook line."""
     L_ = _layers({"lines": lines, "icon": icon, "sub": sub, "color": color})
     box = {k: L_[k].getbbox() for k in ("ring", "icon", "title", "sub")}
     im = {k: L_[k].crop(b) for k, b in box.items()}
@@ -38,6 +40,16 @@ def neon_hook(lines, icon, sub, color="cyan", dur=2.4):
 
     def f(L, t, d, T):
         L.alpha_composite(L_["bg"])
+        if cold:
+            z = 1.0 + 0.03 * t  # slow push-in on ring/icon only
+            a = 0.9 + 0.1 * math.sin(t * 7)
+            u = (t * 1.2) % 1
+            put(L, im["ring"], c["ring"][0], c["ring"][1], alpha=0.4 * (1 - u), scale=z * (1 + 0.35 * ease_out_cubic(u)))
+            put(L, im["ring"], c["ring"][0], c["ring"][1], alpha=a, scale=z)
+            ic = im["icon"].rotate(7 * math.sin(t * 6.5), Image.BICUBIC, expand=True)
+            put(L, ic, c["icon"][0], c["icon"][1] + 14 * math.sin(t * 5), scale=z * (1 + 0.06 * math.sin(t * 9)))
+            put(L, im["title"], c["title"][0], c["title"][1], scale=1.06 - 0.06 * ease_out_back(clamp(t / 0.3)))
+            return
         a = flick[int(t * 26)] if t * 26 < len(flick) else 0.88 + 0.12 * math.sin(t * 7)
         u = (t * 0.9) % 1  # ripple leaving the ring
         put(L, im["ring"], *c["ring"], alpha=0.38 * (1 - u), scale=1 + 0.32 * ease_out_cubic(u))

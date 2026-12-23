@@ -502,5 +502,59 @@
   "icon": "wastebasket",
   "sub": "Find the biggest emails",
   "color": "violet"
+ },
+ "2026-12-23-iphone-quick-start-v2": {
+  "lines": [
+   "NEW IPHONE?",
+   "MOVE IT ALL"
+  ],
+  "icon": "mobile-phone",
+  "sub": "Quick Start, built in",
+  "color": "gold"
+ },
+ "2026-12-23-mac-right-click-v2": {
+  "lines": [
+   "RIGHT-CLICK",
+   "ON A MAC"
+  ],
+  "icon": "laptop",
+  "sub": "3 easy ways",
+  "color": "green"
+ },
+ "2026-12-23-tv-motion-smoothing-v2": {
+  "lines": [
+   "NEW TV LOOKS",
+   "TOO SMOOTH?"
+  ],
+  "icon": "television",
+  "sub": "Turn off motion smoothing",
+  "color": "cyan"
+ },
+ "2026-12-24-airpods-share-audio-v2": {
+  "lines": [
+   "2 AIRPODS",
+   "1 IPHONE"
+  ],
+  "icon": "headphone",
+  "sub": "Share Audio, built in",
+  "color": "pink"
+ },
+ "2026-12-24-excel-remove-duplicates-v2": {
+  "lines": [
+   "DUPLICATE",
+   "ROWS?"
+  ],
+  "icon": "broom",
+  "sub": "Excel Remove Duplicates",
+  "color": "gold"
+ },
+ "2026-12-24-gmail-free-up-storage-v2": {
+  "lines": [
+   "GMAIL",
+   "FULL?"
+  ],
+  "icon": "wastebasket",
+  "sub": "Find the biggest emails",
+  "color": "violet"
  }
 }

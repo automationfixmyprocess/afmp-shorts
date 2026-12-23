@@ -1,0 +1,55 @@
+{
+ "slug": "2026-12-23-mac-right-click-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 2,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "desktop",
+   "phases": [
+    {
+     "headline": "No right-click\non a *Mac?*",
+     "state": "click"
+    },
+    {
+     "headline": "Or hold\n*Control + click*",
+     "state": "control"
+    },
+    {
+     "headline": "Open *Trackpad*\nsettings",
+     "state": "settings",
+     "title": "System Settings",
+     "rows": [
+      "",
+      "",
+      "",
+      "Trackpad",
+      ""
+     ],
+     "tap": 3
+    },
+    {
+     "headline": "Pick your\n*Secondary click*",
+     "state": "settings",
+     "title": "Trackpad",
+     "rows": [
+      "",
+      "Secondary click",
+      "",
+      ""
+     ],
+     "tap": 1
+    }
+   ],
+   "vo": [
+    "Your Mac does have a right click. Just press the trackpad with two fingers.",
+    "Or, hold Control and click.",
+    "Want to change it? Open System Settings, then Trackpad.",
+    "Then choose Secondary click. That's Apple's name for right click."
+   ]
+  }
+ ]
+}

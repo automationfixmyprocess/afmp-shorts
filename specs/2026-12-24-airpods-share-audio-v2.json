@@ -1,0 +1,44 @@
+{
+ "slug": "2026-12-24-airpods-share-audio-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "share",
+   "phases": [
+    {
+     "headline": "2 pairs of AirPods,\n*1 iPhone*",
+     "state": "play",
+     "size": 96
+    },
+    {
+     "headline": "Tap the\n*AirPods icon*",
+     "state": "panel"
+    },
+    {
+     "headline": "Tap\n*Share Audio*",
+     "state": "button"
+    },
+    {
+     "headline": "Bring theirs\n*close*",
+     "state": "near"
+    },
+    {
+     "headline": "Now you're\n*both listening*",
+     "state": "done"
+    }
+   ],
+   "vo": [
+    "Two people can listen to one iPhone, each on their own AirPods.",
+    "With yours connected, open Control Center and tap the AirPods icon.",
+    "Tap Share Audio.",
+    "Hold your friend's AirPods close to the iPhone, then tap Share Audio again.",
+    "Follow the steps, and you're both listening. Many Beats work too."
+   ]
+  }
+ ]
+}

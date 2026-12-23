@@ -1,0 +1,43 @@
+{
+ "slug": "2026-12-23-iphone-quick-start-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": 0,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "transfer",
+   "phases": [
+    {
+     "headline": "New iPhone?\n*Move everything*",
+     "state": "flow"
+    },
+    {
+     "headline": "Old iPhone:\n*turn these on*",
+     "state": "radios"
+    },
+    {
+     "headline": "Hold them\n*close together*",
+     "state": "near"
+    },
+    {
+     "headline": "Follow\n*the steps*",
+     "state": "prompt"
+    },
+    {
+     "headline": "Keep both\n*plugged in*",
+     "state": "plug"
+    }
+   ],
+   "vo": [
+    "Got a new iPhone? Move everything over, no computer needed.",
+    "On your old iPhone, turn on Wi-Fi and Bluetooth.",
+    "Turn on the new one, and place it right next to the old one.",
+    "Follow the steps on screen, and choose how to transfer your data.",
+    "Keep them close and plugged in until it's done."
+   ]
+  }
+ ]
+}

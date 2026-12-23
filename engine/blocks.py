@@ -79,8 +79,8 @@ def statement(text_, sub=None, dur=3.4, size=104, sub_color=MUTED):
     return (dur, f)
 
 
-def steps(title, items, highlight_last=True, per=1.6, dur=None):
-    """Numbered how-to cards (max 5). Each item <= ~32 chars."""
+def steps(title, items, highlight_last=True, per=1.6, dur=None, starts=None):
+    """Numbered how-to cards (max 5). Each item <= ~32 chars. starts: optional reveal time per item (voice sync)."""
     n = len(items)
     hgt = 150 if n <= 4 else 140
     gap = 190 if n <= 4 else 168
@@ -89,7 +89,7 @@ def steps(title, items, highlight_last=True, per=1.6, dur=None):
     def f(L, t, d, T):
         pop(L, text_img(title, 100), W / 2, 390, t, 0.0)
         for i, s in enumerate(items):
-            slide(L, step_card(i + 1, s, 920, hgt, CYAN, highlight_last and i == n - 1), W / 2, top + i * gap, t, 0.6 + i * per)
+            slide(L, step_card(i + 1, s, 920, hgt, CYAN, highlight_last and i == n - 1), W / 2, top + i * gap, t, starts[i] if starts else 0.6 + i * per)
     return (dur, f)
 
 
@@ -101,13 +101,13 @@ def _row(label, body, color):
     im.alpha_composite(text(body, F_BOLD, 50, 860, WHITE, YELLOW, "left"), (34, 24 + c.height + 12))
     return im
 
-def labeled_rows(title, rows, per=2.0, dur=None):
+def labeled_rows(title, rows, per=2.0, dur=None, starts=None):
     """rows: list of (LABEL, short body <= ~34 chars). Max 4."""
     dur = dur or round(0.9 + per * len(rows) + 1.3, 1)
     def f(L, t, d, T):
         pop(L, text_img(title, 92), W / 2, 380, t, 0.0)
         for i, (lab, body) in enumerate(rows):
-            slide(L, _row(lab, body, LABEL_COLORS[i % len(LABEL_COLORS)]), W / 2, 620 + i * 215, t, 0.9 + i * per)
+            slide(L, _row(lab, body, LABEL_COLORS[i % len(LABEL_COLORS)]), W / 2, 620 + i * 215, t, starts[i] if starts else 0.9 + i * per)
     return (dur, f)
 
 
@@ -267,7 +267,7 @@ def _demo_screen(title, rows, tap, toggle, pressed, on, back):
     return im, y, rh
 
 
-def tap_demo(headline, screens, per=2.4, dur=None):
+def tap_demo(headline, screens, per=2.4, dur=None, starts=None, instant=False):
     """Phone that taps through screens step by step (generic UI, no logos).
     screens: [{"title": "Settings", "rows": ["Wi-Fi", "", "Focus"], "tap": 2, "toggle": false, "caption": "Tap *Focus*"}]
     Rows you haven't verified must be "" (shown as blank placeholder bars). Max 6 rows, labels <= ~22 chars.
@@ -276,16 +276,19 @@ def tap_demo(headline, screens, per=2.4, dur=None):
     dur = dur or round(0.5 + per * n + 0.9, 1)
     scr = [(s["title"], tuple(s["rows"]), int(s["tap"]), bool(s.get("toggle")), s.get("caption") or headline) for s in screens]
     PCY = 960  # phone centre y (phone spans ~510-1410, clear of the bottom 20%)
+    st = list(starts) if starts else [0.5 + i * per for i in range(n)]
     def f(L, t, d, T):
-        k = min(n - 1, int(max(0, t - 0.5) // per)); u = max(0, t - 0.5) - k * per
+        k = max([0] + [i for i in range(n) if t >= st[i]]); u = max(0, t - st[k])
         title, rows, tap, toggle, cap = scr[k]
         # caption: pop in again for each new screen
-        pop(L, text(cap, F_BLACK, 76, 960, WHITE, YELLOW), W / 2, 330, u if k else t, 0.0)
-        pressed = u > 0.85 or k < int(max(0, t - 0.5) // per)
+        capim = text(cap, F_BLACK, 76, 960, WHITE, YELLOW)
+        if instant and not k: put(L, capim, W / 2, 330)
+        else: pop(L, capim, W / 2, 330, u if k else t, 0.0)
+        pressed = u > 0.85
         on = toggle and u > 1.15
         im, y0, rh = _demo_screen(title, rows, tap, toggle, pressed, on, k > 0)
         # slide in from the right for screens after the first
-        e = ease_out_cubic(u / 0.4) if k else ease_out_cubic(t / 0.5)
+        e = ease_out_cubic(u / 0.4) if k else (1.0 if instant else ease_out_cubic(t / 0.5))
         dx = (1 - e) * (420 if k else 0)
         put(L, im, W / 2 + dx, PCY, alpha=e if not k else 1.0)
         # finger tap ring
@@ -304,12 +307,28 @@ def tap_demo(headline, screens, per=2.4, dur=None):
     return (dur, f)
 
 
+def outro(line="Follow for a new tech tip *every day*", dur=2.0):
+    """v2 closing beat (replaces the 5.4 s end card): handle + one short line, ~2 s, spoken."""
+    if not _ICONS:
+        for k in ("like", "sub", "share"):
+            for a in (False, True): _ICONS[(k, a)] = _icon(k, 200, a)
+    def f(L, t, d, T):
+        put(L, text(HANDLE, F_BLACK, 66, 1000, CYAN), W / 2, 560)
+        put(L, text(line, F_BLACK, 84, 940), W / 2, 760)
+        press = 0.7; active = t >= press
+        bump = 1 + 0.18 * math.exp(-(t - press) * 9) * math.sin((t - press) * 30) if active else 1
+        put(L, _ICONS[("sub", active)], W / 2, 1060, scale=bump)
+    return (dur, f)
+
+
 def neon_hook(**kw):
     """Animated neon opening matching the thumbnail: lines (2), icon, sub, color, dur. See engine/neon.py."""
     import neon
     return neon.neon_hook(**kw)
 
 
+from demos import demo
+
 BUILDERS = {"neon_hook": neon_hook, "hook": hook, "statement": statement, "steps": steps, "labeled_rows": labeled_rows,
             "bad_example": bad_example, "good_example": good_example, "phone_message": phone_message,
-            "chips": chips_scene, "big_number": big_number, "tap_demo": tap_demo}
+            "chips": chips_scene, "big_number": big_number, "tap_demo": tap_demo, "outro": outro, "demo": demo}

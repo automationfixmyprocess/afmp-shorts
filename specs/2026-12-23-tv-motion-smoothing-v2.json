@@ -1,0 +1,53 @@
+{
+ "slug": "2026-12-23-tv-motion-smoothing-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "tv",
+   "phases": [
+    {
+     "headline": "Why movies look\n*weird on your TV*",
+     "state": "smooth"
+    },
+    {
+     "headline": "Turn off\n*motion smoothing*",
+     "state": "setting",
+     "brand": "SAMSUNG",
+     "name": "Auto Motion Plus"
+    },
+    {
+     "headline": "On *LG*",
+     "state": "setting",
+     "brand": "LG",
+     "name": "TruMotion"
+    },
+    {
+     "headline": "On *Sony*",
+     "state": "setting",
+     "brand": "SONY",
+     "name": "Motionflow"
+    },
+    {
+     "headline": "Or use\n*Filmmaker Mode*",
+     "state": "setting",
+     "brand": "MANY TVS",
+     "name": "Filmmaker Mode",
+     "value_on": "OFF",
+     "value_off": "ON"
+    }
+   ],
+   "vo": [
+    "If movies look weirdly smooth on your TV, it's probably this setting.",
+    "It's called motion smoothing. On Samsung, look for Auto Motion Plus, or Picture Clarity.",
+    "On LG, it's TruMotion.",
+    "On Sony, it's Motionflow.",
+    "Or pick Filmmaker Mode, if your TV has it. It turns smoothing off for you."
+   ]
+  }
+ ]
+}
