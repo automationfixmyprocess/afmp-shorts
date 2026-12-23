@@ -44,7 +44,7 @@ Thumbnail test: 26 older Shorts +41 views since Dec 15; channel-page views 0 →
 - **Retitle only within 48 h** of posting (older retitles haven't moved). Retitled AI gift ideas + AI
   holiday dinner to Christmas search phrases today — check Dec 28.
 
-**Data/tooling notes for future reviews**
+**Data/tooling notes for future reviews** (2026-12-23: analytics now from own API — `stats/analytics/`; Windsor notes below only matter for comments)
 - Windsor's shared YouTube quota can be used up when the Monday run starts (13:11 IST = 07:41 UTC); it resets at
   **08:00 UTC** (midnight PT). If it fails, wait until after 08:00 UTC and retry.
 - New fallback: run the upload workflow in `stats` mode (read-only, ~2 units of our own quota):

@@ -1,8 +1,12 @@
 # @AutomationFixMyProcess — Shorts runbook
 
-> **2026-12-10: uploads now go through GitHub Actions (own YouTube API project), not Windsor.** This
-> overrides any older instruction (including a scheduled-task prompt) that says to upload with Windsor.
-> See step 6. Windsor = comments, analytics, video edits, pulls, and upload fallback only.
+> **2026-12-23 (owner decision): Windsor is ONLY for comment replies.** Everything else (uploads, thumbnails,
+> analytics, retitles/description edits, pulls) goes through the channel's own YouTube API project via the
+> upload workflow (`engine/upload_youtube.py`). This overrides any older instruction, including a scheduled-task
+> prompt, that says to use Windsor for analytics, `update_video_details`, pulls or uploads.
+> **Interim:** the new modes need a new sign-in (scopes `yt-analytics.readonly` + `youtube.force-ssl`). Until the
+> workflow's `check` mode prints `analytics YES, edits/pulls YES`, Windsor may still be used for analytics and pulls
+> (not uploads). See "Own YouTube API" at the bottom.
 
 > **2026-12-23: FORMAT v2 (owner request + owner answers).** Every new Short has an AI voice and SHOWS the tip
 > happening from the first frame. See "Format v2" below; it overrides any older format rule in this file.
@@ -176,7 +180,7 @@ reason in notes) and make a replacement topic if time allows.
 
 ### 6. Publish
 **Uploader: `github-actions`** (live since 2026-12-10; first test upload verified private + publishAt).
-Use the Windsor steps (6.1–6.4) only as a fallback when the workflow fails.
+No Windsor upload fallback any more (owner, 2026-12-23): if the workflow fails, leave rows `ready` and tell the owner.
 
 **When the uploader is `github-actions`** (the channel's own YouTube API project, 100 uploads/day free):
 1. For each Short that passed, copy `out/<slug>.mp4` → `videos/<slug>.mp4` and write
@@ -190,13 +194,11 @@ Use the Windsor steps (6.1–6.4) only as a fallback when the workflow fails.
 3. Wait ~3 min, check the run: `gh api "repos/automationfixmyprocess/afmp-shorts/actions/runs?per_page=3"`
    (and `.../actions/runs/<id>/jobs` for the log), then `git pull` and read the tracker.
    - `invalid_grant` / "sign-in expired": the owner must redo the sign-in step (OAuth Playground)
-     and update the `YT_REFRESH_TOKEN` secret. Tell them; use Windsor for 1 upload meanwhile.
+     and update the `YT_REFRESH_TOKEN` secret. Tell them; rows stay `ready` until then.
    - quota/limit error: rows stay `ready`; the daily backup run (09:23 UTC) retries.
-   - **Never upload the same row with Windsor while the workflow may be running** (double upload).
-     Use Windsor only if the workflow failed, and only after `git pull` shows the row still `ready`.
-4. Windsor is still used for comments, analytics, `update_video_details` and pulling videos.
+4. Windsor is used only for comment replies. Edits and pulls: see "Edits and pulls" below.
 
-**When the uploader is `windsor`:**
+**When the uploader is `windsor`:** (retired 2026-12-23 — kept for reference only, do not use)
 For each Short that passed:
 1. Copy `out/<slug>.mp4` → `videos/<slug>.mp4`, commit, push to `main`.
 2. If its slot is now less than 1 hour away, move it to the next open slot. Upload in slot order.
@@ -216,13 +218,21 @@ Send today's new MP4s with SendUserFile (`status: proactive`), then one short Se
 a numbered list — title, YouTube link, go-live time in **ET and India time** (or why it was
 skipped / left `ready`) — and one line: *"Buffer: N Shorts scheduled ahead (target 9)."*
 Add: *"No action needed. Reply 'pull <number>' to stop one before it goes live."*
-If the owner asks to pull one, call `update_video_details` with `privacy_status: "private"` **and**
-`publish_at: "2027-12-31T17:00:00Z"`. Private alone does NOT cancel the schedule (found 2026-12-23) and Windsor can't
-clear it, only move it. Then run the workflow in `stats` mode and check the `publish_at` column in `stats/<date>.csv`.
-Mark it `pulled`, and tell the owner it needs Visibility -> Private in the YouTube app to remove the date for good.
+If the owner asks to pull one: add `{"video_id": "...", "slug": "...", "reason": "owner pull", "pull": true}` to
+`edits/pending.json`, commit and push (the push starts the workflow). The script sets it private, removes the go-live
+time and checks both; see the result in `edits/done.csv` and the run log. Mark the tracker row `pulled`.
+Interim (before the new sign-in): Windsor `update_video_details` with `privacy_status: "private"` **and**
+`publish_at: "2027-12-31T17:00:00Z"` (Windsor can't clear the date), then tell the owner to set Visibility -> Private
+in the YouTube app.
+
+### Edits and pulls (own API)
+`edits/pending.json` is a list; each entry: `video_id`, `slug`, `reason`, plus any of `title`, `description`, `tags`,
+`pull: true`, `publish_at` (ISO time with offset: reschedule, stays private). Push it, or run the workflow in `edits`
+mode. Applied entries leave the file and are logged in `edits/done.csv`; failed ones stay and retry next run.
+Each edit costs ~50 quota units (of 10,000/day). Never delete videos.
 
 ### Upload problems
-- **Upload capacity error** ("daily YouTube upload capacity is used up"): it's Windsor's shared
+- (Windsor-era, retired 2026-12-23) **Upload capacity error** ("daily YouTube upload capacity is used up"): it was Windsor's shared
   daily limit, resetting at midnight Pacific (1:30 PM India), and fills up through the day, so
   upload as early in the run as possible. Mark every Short not yet uploaded as `ready` (keep its
   video in `videos/`, commit, push) — the next run uploads `ready` rows first. Only if the buffer
@@ -276,15 +286,17 @@ The owner approved automatic replies as the channel to grow engagement.
    with older ones at the same age: engaged-view rate (baseline 26%), average seconds viewed (v2 is shorter, so % viewed
    rises by itself), Shorts-feed views, likes and subs per 1,000 views. Aim: engaged rate 40%+. If it's still under 30%
    after ~20 v2 Shorts, the format isn't the main problem: say so and propose a narrower channel topic or fewer, bigger videos.
-1. Use Windsor `get_fields` then `get_data` (connector `youtube`, account `158826`) for the last
-   7 days and all time: views, likes, comments, shares, subscribers gained, average view
-   duration / percentage viewed, per video.
-2. **US reach check:** pull `country` + `views` (last 7 days) and report the share of views from
+1. Data comes from the channel's own API, not Windsor: the daily scheduled run saves YouTube Analytics reports
+   (whole channel life, no 30-day cap) to `stats/analytics/<UTC date>/` — `videos.csv` (per video: views,
+   engagedViews, watch time, avg view duration/%, likes, comments, shares, subs gained), `daily.csv`, `traffic.csv`,
+   `search_terms.csv`, `country.csv`, `shorts_vs_long.csv`. For a fresh copy run the workflow in `analytics` mode.
+   Lifetime public counts: `stats` mode. Analytics lag 2–3 days.
+2. **US reach check:** `country.csv` (views by country) and report the share of views from
    the US (goal: rising toward 50%+). If US share is low, lean harder on US-specific content
    (US apps/services, $ prices, US carriers, US holidays/seasons, American spelling) and note it
    in `insights.md`.
-3. **Monetization progress:** pull `subscriber_count` (snapshot) and `engaged_views` for
-   `creator_content_type` = shorts over the last 90 days (closest proxy for YouTube's
+3. **Monetization progress:** subscribers from `stats/<date>.csv` (`_channel` row, likes column) and Shorts
+   engaged views from `shorts_vs_long.csv` / summed `daily.csv` over the last 90 days (closest proxy for YouTube's
    "qualified Shorts views"). Report progress against both YouTube Partner Program tiers
    (re-check the thresholds on support.google.com/youtube/answer/72851 if they look out of date):
    - Tier 1 (fan funding/Shopping): 500 subscribers + 3 public uploads in 90 days + 3M qualified Shorts views in 90 days
@@ -297,7 +309,7 @@ The owner approved automatic replies as the channel to grow engagement.
 3. Rewrite `insights.md`: 5–8 concrete bullets (e.g. "Gmail tips get 3× views → 1 per day",
    "Hooks with a number beat questions", "Move evening slot to 6 PM ET").
    After 3+ weeks of data, check YouTube audience activity and adjust slot times.
-4. Optionally improve titles/descriptions of underperforming videos with `update_video_details`
+4. Optionally improve titles/descriptions of underperforming videos via `edits/pending.json`
    (never delete videos).
 5. Comment replies happen in the daily run. In the report, list any comments that were skipped
    as negative/sensitive so the owner can decide, and the top viewer topic requests.
@@ -319,3 +331,15 @@ Status 2026-12-10: setup complete. App is **In production** (External); home + p
 Pages from `docs/` (automationfixmyprocess.github.io/afmp-shorts/) — keep them, Google requires them for production.
 Workflow modes: upload (default), upload-one (test), check (sign-in only), dry-run. Trigger manually with
 `gh api -X POST repos/automationfixmyprocess/afmp-shorts/actions/workflows/upload.yml/dispatches -f ref=main -f 'inputs[mode]=check'`.
+
+## Own YouTube API — analytics + edits added 2026-12-23
+Owner decision: Windsor only for comment replies; analytics, edits and pulls move to the own API project.
+Code: `engine/upload_youtube.py` modes `analytics` and `edits`; upload mode also applies pending edits, and the daily
+scheduled run (09:23 UTC) also saves analytics. `check` mode prints which scopes the sign-in has.
+**Owner steps (once):** 1) Google Cloud project `afmp-uploader` → APIs & Services → enable **YouTube Analytics API**.
+2) OAuth Playground (same client, "Use your own OAuth credentials") with scopes
+`https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly`
+→ sign in as automationfixmyprocess@gmail.com, pick the channel → exchange code → copy the refresh token.
+3) GitHub repo → Settings → Secrets → Actions → update `YT_REFRESH_TOKEN`. Never paste it into chat.
+Then run `check` mode: it must print `analytics YES, edits/pulls YES`; then `analytics` mode once and read the CSVs.
+Status 2026-12-23: code added and tested against a fake API; waiting for the owner's new sign-in.
