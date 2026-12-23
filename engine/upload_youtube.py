@@ -195,9 +195,9 @@ def write_stats(token, rows):
     path = os.path.join(ROOT, "stats", stamp[:10] + ".csv")
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["fetched_utc", "slug", "video_id", "privacy", "duration", "views", "likes", "comments"])
+        w.writerow(["fetched_utc", "slug", "video_id", "privacy", "duration", "views", "likes", "comments", "publish_at"])
         w.writerow([stamp, "_channel", "", "", "", ch.get("viewCount", ""), ch.get("subscriberCount", ""),
-                    ch.get("videoCount", "")])
+                    ch.get("videoCount", ""), ""])
         for r in rows:
             it = got.get(r.get("video_id"))
             if not it:
@@ -205,7 +205,8 @@ def write_stats(token, rows):
             st = it.get("statistics", {})
             w.writerow([stamp, r["slug"], r["video_id"], it.get("status", {}).get("privacyStatus", ""),
                         it.get("contentDetails", {}).get("duration", ""), st.get("viewCount", 0),
-                        st.get("likeCount", 0), st.get("commentCount", 0)])
+                        st.get("likeCount", 0), st.get("commentCount", 0),
+                        it.get("status", {}).get("publishAt", "")])  # set only while a go-live time exists
     summary(f"Stats saved: {path} (subscribers {ch.get('subscriberCount')}, {len(got)} videos). "
             "Channel row: views=channel views, likes=subscribers, comments=public video count.")
 
