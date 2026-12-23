@@ -556,5 +556,32 @@
   "icon": "wastebasket",
   "sub": "Find the biggest emails",
   "color": "violet"
+ },
+ "2026-12-25-iphone-stolen-device-protection-v2": {
+  "lines": [
+   "STOLEN",
+   "IPHONE?"
+  ],
+  "icon": "locked",
+  "sub": "Turn this on first",
+  "color": "cyan"
+ },
+ "2026-12-25-windows-black-screen-fix-v2": {
+  "lines": [
+   "BLACK",
+   "SCREEN?"
+  ],
+  "icon": "desktop-computer",
+  "sub": "Try Win+Ctrl+Shift+B",
+  "color": "green"
+ },
+ "2026-12-25-chatgpt-photo-question-v2": {
+  "lines": [
+   "SHOW IT TO",
+   "CHATGPT"
+  ],
+  "icon": "camera-with-flash",
+  "sub": "Ask about any photo",
+  "color": "pink"
  }
 }

@@ -8,6 +8,8 @@ kinds and states
   devices  share: play | panel | button | near | done     transfer: flow | radios | near | prompt | plug
   desktop  click | control | tap | settings(title, rows, tap)
   tv       smooth | setting(brand, name, value_off)
+  keys     keys=["Win","Ctrl",..] on the scene; black | press | wake | restart   (PC screen + keyboard combo)
+  chat     sc: subject (emoji name), question, answer_title; photo | attach(menu label) | ask | answer   (AI chat app on a phone)
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
 import functools, io, math
@@ -270,7 +272,84 @@ def tv(L, ph, u, T, sc, prev):
         box(L, 800, yy + 105, 985, yy + 195, (GREEN if off else RED) + (255,), 45); label(L, v, 892, yy + 150, 52, INK, "mm", F_BLACK); ring(L, 940, yy + 160, u, 1.0)
 
 
-KINDS = {"sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv}
+# ---------- keys (keyboard shortcut on a PC) ----------
+def keys(L, ph, u, T, sc, prev):
+    s = ph["state"]; ks = sc["keys"]
+    x0, y0, x1, y1 = 90, 540, 990, 1060
+    box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
+    box(L, 470, y1, 610, y1 + 50, (160, 166, 195, 255), 6); box(L, 380, y1 + 44, 700, y1 + 66, (160, 166, 195, 255), 10)
+    awake = s == "wake" and u > .55
+    if s == "wake" and .35 < u < .55: box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, WHITE + (220,), 14)   # flicker
+    if awake:
+        e = ease_out_cubic((u - .55) / .4)
+        box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (40, 90, 170, int(255 * e)), 14)
+        for i, (wx, wy) in enumerate(((180, 620), (430, 700))):
+            box(L, wx, wy, wx + 400, wy + 260, (246, 248, 252, int(255 * e)), 16)
+            box(L, wx, wy, wx + 400, wy + 44, (BLUE if i else (120, 128, 150)) + (int(255 * e),), 16)
+        box(L, x0 + 14, y1 - 74, x1 - 14, y1 - 14, (20, 24, 40, int(255 * e)), 10)
+        for i in range(5): box(L, 380 + i * 70, y1 - 64, 420 + i * 70, y1 - 24, (180, 190, 220, int(255 * e)), 8)
+        if u < 2.2: put(L, emoji("speaker-high-volume", 150), 870, 640, scale=1 + .1 * math.sin(T * 14))
+    elif s in ("black", "press", "restart"):
+        cx = 540 + 6 * math.sin(T * 3)
+        label(L, "?", cx, 800, 150, (90, 96, 130, int(150 + 90 * math.sin(T * 4))), "mm", F_BLACK)
+    if s == "restart":
+        put(L, emoji("counterclockwise-arrows-button", 260), 540, 1350, scale=1 + .06 * math.sin(T * 6))
+        return
+    # keyboard row with the combo
+    n = len(ks); kw = 210 if n > 3 else 260; gap = 22; tot = n * kw + (n - 1) * gap; kx0 = 540 - tot / 2; ky = 1290
+    box(L, 40, ky - 150, 1040, ky + 150, (30, 34, 52, 255), 34, (90, 96, 130, 255), 4)
+    for i, k in enumerate(ks):
+        on = s == "wake" or (s == "press" and u > .25 + i * .45)
+        dn = 8 if on else 0
+        bx = kx0 + i * (kw + gap)
+        box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, ((YELLOW if on else (205, 212, 228))) + (255,), 26)
+        label(L, k, bx + kw / 2, ky + dn, 64 if len(k) < 4 else 54, INK, "mm", F_BLACK)
+        if s == "press" and i < n - 1 and u > .25 + i * .45: label(L, "+", bx + kw + gap / 2, ky - 120, 60, YELLOW, "mm", F_BLACK)
+
+
+# ---------- chat (AI chat app on a phone) ----------
+def chat(L, ph, u, T, sc, prev):
+    s = ph["state"]; cx, cy, w, h = 540, 1020, 640, 980
+    _phone(L, cx, cy, w, h)
+    xl, xr, top, bot = cx - w / 2 + 34, cx + w / 2 - 34, cy - h / 2 + 90, cy + h / 2 - 40
+    if s == "photo":
+        put(L, emoji(sc["subject"], 380), cx + 10 * math.sin(T * 2), cy - 40, scale=1 + .04 * math.sin(T * 5))
+        for i in range(3):
+            a = T * 2 + i * 2.1
+            label(L, "?", cx + 230 * math.cos(a), cy - 40 + 260 * math.sin(a), 110, YELLOW, "mm", F_BLACK)
+        return
+    # input bar
+    box(L, xl, bot - 100, xr, bot, CARD2 + (255,), 50)
+    plus_hot = s == "attach" and u > .5
+    box(L, xl + 14, bot - 86, xl + 86, bot - 14, ((YELLOW if plus_hot else (90, 96, 130))) + (255,), 36)
+    label(L, "+", xl + 50, bot - 52, 64, INK, "mm", F_BLACK)
+    if s == "attach":
+        ring(L, xl + 50, bot - 50, u, .5)
+        if u > .75:
+            e = ease_out_back(clamp((u - .75) / .3))
+            box(L, xl, bot - 260 - 40 * (1 - e), xr - 60, bot - 130, (28, 32, 48, 255), 24, WHITE + (255,), 3)
+            hot = u > 1.6
+            box(L, xl + 16, bot - 240, xr - 76, bot - 150, ((YELLOW if hot else CARD)) + (255,), 18)
+            label(L, ph.get("menu", ""), xl + 40, bot - 195, 40, INK if hot else WHITE, f=F_BLACK)
+            ring(L, xr - 140, bot - 195, u, 1.6)
+        return
+    # attached photo + question bubble
+    put(L, emoji(sc["subject"], 170), xr - 100, top + 80)
+    q = sc["question"]; n = len(q) if s != "ask" else int(clamp((u - .2) / 1.6) * len(q))
+    lines = text(q[:n] if n else " ", F_BOLD, 40, w - 200, INK, INK, align="left")
+    box(L, xl + 90, top + 180, xr, top + 200 + lines.height + 30, (YELLOW if s == "answer" else (246, 248, 252)) + (255,), 28)
+    put(L, lines, xl + 90 + (xr - xl - 90) / 2, top + 205 + lines.height / 2 + 10)
+    if s == "answer":
+        y = top + 250 + lines.height
+        label(L, sc.get("answer_title", ""), xl, y + 30, 42, CYAN, f=F_BLACK)
+        for i in range(max(0, min(5, int((bot - 130 - (y + 100)) // 58)))):
+            v = clamp((u - .3 - i * .25) / .3)
+            if v > 0: bar(L, xl + 10, y + 100 + i * 58, (xr - xl - 40) * v * (0.55 + .4 * ((i * 37) % 10) / 10))
+
+
+KINDS = {"sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
+         "keys": keys, "chat": chat}
+
 
 def demo(kind, phases, starts=None, dur=None, **sc):
     fn = KINDS[kind]; st = list(starts or [i * 2.5 for i in range(len(phases))]); st[0] = 0.0

@@ -1,0 +1,43 @@
+{
+ "slug": "2026-12-25-chatgpt-photo-question-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "chat",
+   "subject": "video-game",
+   "question": "What does each button on this do?",
+   "answer_title": "Here's what each one does:",
+   "phases": [
+    {
+     "headline": "New gadget?\n*Show it to ChatGPT*",
+     "state": "photo",
+     "size": 90
+    },
+    {
+     "headline": "Tap *+*",
+     "state": "attach",
+     "menu": "Add photos & files"
+    },
+    {
+     "headline": "Add a photo,\n*ask your question*",
+     "state": "ask"
+    },
+    {
+     "headline": "It *explains*\nwhat it sees",
+     "state": "answer"
+    }
+   ],
+   "vo": [
+    "Got a gadget you can't figure out? Show it to ChatGPT.",
+    "In the app, tap the plus, then Add photos and files.",
+    "Pick a photo of it, and ask your question.",
+    "It explains what it sees. It works on the free plan too, with limits. Just double-check anything important."
+   ]
+  }
+ ]
+}

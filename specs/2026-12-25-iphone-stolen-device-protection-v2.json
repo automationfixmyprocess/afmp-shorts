@@ -1,0 +1,67 @@
+{
+ "slug": "2026-12-25-iphone-stolen-device-protection-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -2,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "tap_demo",
+   "headline": "Do this *before* your\niPhone gets stolen",
+   "screens": [
+    {
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "",
+      "Face ID & Passcode",
+      "",
+      ""
+     ],
+     "tap": 3,
+     "caption": "Do this *before* your\niPhone gets stolen"
+    },
+    {
+     "title": "Face ID & Passcode",
+     "rows": [
+      "",
+      "",
+      "",
+      "Stolen Device Protection",
+      ""
+     ],
+     "tap": 3,
+     "caption": "Tap *Stolen\nDevice Protection*"
+    },
+    {
+     "title": "Stolen Device Protection",
+     "rows": [
+      "",
+      ""
+     ],
+     "tap": 0,
+     "toggle": true,
+     "caption": "Turn it *on*"
+    },
+    {
+     "title": "Stolen Device Protection",
+     "rows": [
+      "",
+      "Always"
+     ],
+     "tap": 1,
+     "caption": "Extra safe?\nPick *Always*"
+    }
+   ],
+   "vo": [
+    "Turn this on before someone steals your iPhone and your passcode.",
+    "Open Settings, then Face ID and Passcode.",
+    "Enter your passcode, then tap Stolen Device Protection.",
+    "Turn it on. Away from home, big changes now need Face ID, and some need an hour's wait.",
+    "Want that at home too? Under Require Security Delay, choose Always."
+   ]
+  }
+ ]
+}

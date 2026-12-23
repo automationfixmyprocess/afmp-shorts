@@ -1,0 +1,44 @@
+{
+ "slug": "2026-12-25-windows-black-screen-fix-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "keys",
+   "keys": [
+    "Win",
+    "Ctrl",
+    "Shift",
+    "B"
+   ],
+   "phases": [
+    {
+     "headline": "Windows screen\nwent *black?*",
+     "state": "black"
+    },
+    {
+     "headline": "Press these\n*4 keys together*",
+     "state": "press"
+    },
+    {
+     "headline": "Beep or flicker?\n*It's waking up*",
+     "state": "wake"
+    },
+    {
+     "headline": "Still black?\nThen *restart*",
+     "state": "restart"
+    }
+   ],
+   "vo": [
+    "Windows screen went black? Try these four keys before you restart.",
+    "Hold Windows, Control, and Shift, then press B.",
+    "If you hear a beep or see a flicker, Windows just tried to wake up your screen.",
+    "Still black? Then restart your PC."
+   ]
+  }
+ ]
+}
