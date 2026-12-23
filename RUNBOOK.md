@@ -49,11 +49,6 @@ text slides, and spent ~8 s on a comment question + end card. (Small sample: v2 
 If the voice can't be set up: leave the slots empty, tell the owner, never fall back to the old format.
 Example names, amounts and file sizes in mockups are sample data; menu rows you haven't verified stay `""`.
 
-**One-time swap (Dec 23):** rows with status `hold` replace the old Short named in their notes. If any are still `hold`
-when the daily run starts: set that old video private with Windsor `update_video_details`, confirm it no longer has a
-go-live time, mark it `pulled`, change the `hold` row to `ready`, push. If the old one can't be made private, leave the
-`hold` row alone and tell the owner. `hold` rows count toward the buffer. Delete this paragraph when none are left.
-
 ---
 
 ## Daily run (3 Shorts/day, 9 kept scheduled ahead)
@@ -221,9 +216,10 @@ Send today's new MP4s with SendUserFile (`status: proactive`), then one short Se
 a numbered list — title, YouTube link, go-live time in **ET and India time** (or why it was
 skipped / left `ready`) — and one line: *"Buffer: N Shorts scheduled ahead (target 9)."*
 Add: *"No action needed. Reply 'pull <number>' to stop one before it goes live."*
-If the owner asks to pull one, call `update_video_details` with `privacy_status: "private"` and
-mark it `pulled` in the tracker. If it still shows a go-live schedule afterwards, tell the owner
-to open it in the YouTube app → Edit → Visibility → Private.
+If the owner asks to pull one, call `update_video_details` with `privacy_status: "private"` **and**
+`publish_at: "2027-12-31T17:00:00Z"`. Private alone does NOT cancel the schedule (found 2026-12-23) and Windsor can't
+clear it, only move it. Then run the workflow in `stats` mode and check the `publish_at` column in `stats/<date>.csv`.
+Mark it `pulled`, and tell the owner it needs Visibility -> Private in the YouTube app to remove the date for good.
 
 ### Upload problems
 - **Upload capacity error** ("daily YouTube upload capacity is used up"): it's Windsor's shared
