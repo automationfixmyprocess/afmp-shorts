@@ -1,0 +1,44 @@
+{
+ "slug": "2026-12-26-apple-gift-card-camera-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 3,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "giftcard",
+   "phases": [
+    {
+     "headline": "Don't type that\n*16-digit code*",
+     "state": "code"
+    },
+    {
+     "headline": "Open the\n*App Store*",
+     "state": "account"
+    },
+    {
+     "headline": "Tap\n*Redeem Code*",
+     "state": "redeem",
+     "label": "Redeem Code"
+    },
+    {
+     "headline": "Tap *Use Camera*",
+     "state": "camera"
+    },
+    {
+     "headline": "Tap *Redeem.*\nDone!",
+     "state": "done"
+    }
+   ],
+   "vo": [
+    "Got an Apple gift card? Don't type that sixteen-digit code.",
+    "Open the App Store and tap your photo in the top right.",
+    "Tap Redeem Code.",
+    "Tap Use Camera and point it at the code on the back.",
+    "Then tap Redeem. Won't scan? Choose Enter Code Manually."
+   ]
+  }
+ ]
+}

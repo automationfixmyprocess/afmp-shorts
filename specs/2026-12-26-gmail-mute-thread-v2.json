@@ -1,0 +1,46 @@
+{
+ "slug": "2026-12-26-gmail-mute-thread-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 0,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "mail",
+   "subject": "Holiday plans",
+   "phases": [
+    {
+     "headline": "Reply-all chain\n*won't stop?*",
+     "state": "pile"
+    },
+    {
+     "headline": "Touch and\n*hold* it",
+     "state": "hold"
+    },
+    {
+     "headline": "Tap *More,*\nthen *Mute*",
+     "state": "menu",
+     "menu": "Mute"
+    },
+    {
+     "headline": "Replies skip\nyour *inbox*",
+     "state": "muted"
+    },
+    {
+     "headline": "Find it with\n*is:muted*",
+     "state": "search",
+     "query": "is:muted"
+    }
+   ],
+   "vo": [
+    "Group email that won't stop buzzing? Mute it in Gmail.",
+    "Touch and hold the conversation.",
+    "Tap the three dots at the top, then Mute.",
+    "New replies skip your inbox and go straight to your archive.",
+    "Need it back? Search is, colon, muted."
+   ]
+  }
+ ]
+}

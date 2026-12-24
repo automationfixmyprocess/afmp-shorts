@@ -6,9 +6,11 @@ kinds and states
   sheet    data=[[..],..] on the scene; dupes | select | ribbon(tab, button) | dialog | clean | copy
   search   full | type(query, results=[[name,size],..]) | delete | trash
   devices  share: play | panel | button | near | done     transfer: flow | radios | near | prompt | plug
-  desktop  click | control | tap | settings(title, rows, tap)
+  desktop  click | control | tap | settings(title, rows, tap, toggle?) | start | clean   (start = Start menu with promos)
   tv       smooth | setting(brand, name, value_off)
   keys     keys=["Win","Ctrl",..] on the scene; black | press | wake | restart   (PC screen + keyboard combo)
+  giftcard code | account | redeem(label) | camera | done   (gift card + App Store redeem flow on a phone)
+  mail     sc: subject; pile | hold | menu(menu) | muted | search(query)   (email app on a phone: mute a thread)
   chat     sc: subject (emoji name), question, answer_title; photo | attach(menu label) | ask | answer   (AI chat app on a phone)
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
@@ -222,12 +224,34 @@ def desktop(L, ph, u, T, sc, prev):
         box(L, 60, 560, 1020, 1320, (24, 27, 44, 255), 34, (150, 156, 190, 255), 5)
         for i, c in enumerate((RED, YELLOW, GREEN)): box(L, 95 + i * 50, 590, 125 + i * 50, 620, c + (255,), 15)
         label(L, ph["title"], 540, 606, 46, WHITE, "mm", F_BLACK)
+        tg = ph.get("toggle"); rh = 150 if tg else 125
         for i, r in enumerate(ph["rows"]):
-            yy = 730 + i * 125; hot = i == ph["tap"] and u > .8
-            box(L, 95, yy - 52, 985, yy + 52, ((YELLOW if hot else CARD) + (255,)), 22)
-            if r: label(L, r, 135, yy, 52, INK if hot else WHITE)
+            yy = 730 + i * rh; hot = i == ph["tap"] and u > .8
+            box(L, 95, yy - rh / 2 + 10, 985, yy + rh / 2 - 10, (((YELLOW if hot else CARD) if not tg else (CARD2 if i == ph["tap"] else CARD)) + (255,)), 22)
+            if r and tg:
+                im = text(r, F_BOLD, 38, 640, WHITE, WHITE, align="left"); put(L, im, 135 + im.width / 2, yy)
+            elif r: label(L, r, 135, yy, 52, INK if hot else WHITE)
             else: bar(L, 135, yy, 220 + (i * 97) % 200)
-        ring(L, 820, 730 + ph["tap"] * 125, u, .8); return
+            if tg:
+                on = not (i == ph["tap"] and u > .8)
+                box(L, 830, yy - 32, 950, yy + 32, ((BLUE if on else (90, 94, 120))) + (255,), 32)
+                kx = 918 if on else 862; box(L, kx - 24, yy - 24, kx + 24, yy + 24, WHITE + (255,), 24)
+        ring(L, 890 if tg else 820, 730 + ph["tap"] * rh, u, .8); return
+    if s in ("start", "clean"):
+        box(L, 110, 540, 970, 1380, (30, 34, 52, 250), 34, (150, 156, 190, 255), 4)
+        label(L, "Pinned", 160, 610, 44, WHITE, f=F_BLACK)
+        ics = ["globe-with-meridians", "file-folder", "gear", "camera", "calendar", "musical-note", "memo", "envelope"]
+        for i, n in enumerate(ics): put(L, emoji(n, 96), 215 + (i % 4) * 215, 720 + (i // 4) * 150)
+        label(L, "Recommended", 160, 1000, 44, WHITE, f=F_BLACK)
+        fade = ease_in_out((u - .3) / .6) if s == "clean" else 0
+        for i in range(3):
+            yy = 1090 + i * 95; a = 255
+            box(L, 160, yy - 38, 920, yy + 38, (CARD2[0], CARD2[1], CARD2[2], a), 18)
+            put(L, emoji("shopping-bags", 64), 210, yy, alpha=1 - fade, scale=1 + (.1 * math.sin(T * 8 + i) if s == "start" else 0))
+            if fade > 0: put(L, emoji("page-facing-up", 64), 210, yy, alpha=fade)
+            box(L, 260, yy - 11, 260 + 300 + i * 80, yy + 11, (90, 96, 130, a), 11)
+        if s == "clean" and u > .9: put(L, badge("check"), 880, 1000, scale=ease_out_back(clamp((u - .9) / .4)) or .01)
+        return
     box(L, 60, 520, 1020, 1010, (34, 70, 140, 255), 34, (150, 156, 190, 255), 6)
     put(L, emoji("file-folder", 190), 330, 730)
     cyc = u % 2.2; at = .55; show = cyc > at
@@ -347,8 +371,127 @@ def chat(L, ph, u, T, sc, prev):
             if v > 0: bar(L, xl + 10, y + 100 + i * 58, (xr - xl - 40) * v * (0.55 + .4 * ((i * 37) % 10) / 10))
 
 
+# ---------- giftcard (redeem a gift card with the phone camera) ----------
+def _gcard(L, cx, cy, sc=1.0, code_col=None, a=1.0):
+    w, h = 560 * sc, 340 * sc
+    box(L, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, (240, 180, 60, int(255 * a)), int(30 * sc), WHITE + (int(255 * a),), 4)
+    put(L, emoji("wrapped-gift", int(130 * sc)), cx - w / 2 + 100 * sc, cy - h / 2 + 95 * sc, alpha=a)
+    for j in range(4):
+        x = cx - w / 2 + 50 * sc + j * 120 * sc
+        box(L, x, cy + h / 2 - 95 * sc, x + 100 * sc, cy + h / 2 - 45 * sc, ((code_col or (60, 50, 30)) + (int(230 * a),)), int(12 * sc))
+
+def giftcard(L, ph, u, T, sc, prev):
+    s = ph["state"]; cx, cy, w, h = 540, 1030, 620, 900
+    if s == "code":
+        _gcard(L, 540 + 8 * math.sin(T * 3), 760, 1.0)
+        box(L, 120, 1040, 960, 1160, (246, 248, 252, 255), 30)
+        typed = "XXXX XXXX X"[: int(u * 6) % 12]
+        label(L, typed + ("|" if int(T * 3) % 2 else ""), 160, 1100, 60, INK, f=F_BOLD)
+        if u > 1.4: put(L, badge_icon("x", 120, RED), 900, 1100, scale=1 + .1 * math.sin(T * 10))
+        label(L, "16 digits...", 540, 1260, 54, MUTED, "mm", F_BLACK)
+        return
+    _phone(L, cx, cy, w, h)
+    xl, xr, top = cx - w / 2 + 40, cx + w / 2 - 40, cy - h / 2 + 90
+    if s == "account":
+        label(L, "App Store", xl, top + 50, 50, WHITE, f=F_BLACK)
+        hot = u > .7
+        box(L, xr - 90, top + 5, xr, top + 95, ((YELLOW if hot else CARD2) + (255,)), 45)
+        put(L, emoji("bust-in-silhouette", 60), xr - 45, top + 50)
+        for i in range(5): box(L, xl, top + 170 + i * 130, xr, top + 270 + i * 130, CARD + (255,), 22)
+        ring(L, xr - 45, top + 50, u, .7); return
+    if s == "redeem":
+        label(L, "Account", xl, top + 50, 50, WHITE, f=F_BLACK)
+        rows = ["", "", ph.get("label", ""), ""]
+        for i, r in enumerate(rows):
+            yy = top + 200 + i * 135; hot = bool(r) and u > .8
+            box(L, xl, yy - 55, xr, yy + 55, ((YELLOW if hot else CARD) + (255,)), 22)
+            if r: label(L, r, xl + 30, yy, 46, INK if hot else WHITE, f=F_BLACK)
+            else: bar(L, xl + 30, yy, 160 + i * 40)
+        ring(L, xr - 80, top + 200 + 2 * 135, u, .8); return
+    if s in ("camera", "done"):
+        box(L, xl - 10, top - 20, xr + 10, cy + h / 2 - 40, (8, 9, 14, 255), 40)
+        ok = s == "done" or u > 1.3
+        _gcard(L, cx, cy - 80, .85, GREEN if ok else None)
+        for (x, y, dx, dy) in ((xl + 20, top + 120, 1, 1), (xr - 20, top + 120, -1, 1), (xl + 20, cy + 170, 1, -1), (xr - 20, cy + 170, -1, -1)):
+            d = ImageDraw.Draw(L); c = (GREEN if ok else YELLOW) + (255,)
+            d.line([(x, y), (x + 70 * dx, y)], fill=c, width=10); d.line([(x, y), (x, y + 70 * dy)], fill=c, width=10)
+        if not ok:
+            yy = top + 140 + (cy + 150 - top - 140) * (0.5 + 0.5 * math.sin(T * 4))
+            box(L, xl + 30, yy - 4, xr - 30, yy + 4, (255, 80, 80, 220), 4)
+        by = cy + 300
+        if s == "done":
+            hot = u > .5
+            box(L, xl + 40, by - 60, xr - 40, by + 60, ((YELLOW if hot else CYAN) + (255,)), 30)
+            label(L, "Redeem", cx, by, 52, INK, "mm", F_BLACK); ring(L, xr - 120, by, u, .5)
+            if u > 1.0: put(L, badge("check"), cx, cy - 80, scale=ease_out_back(clamp((u - 1.0) / .4)) or .01)
+        else:
+            put(L, emoji("camera", 110), cx, by, scale=1 + .06 * math.sin(T * 6))
+
+
+# ---------- mail (mute a group thread on a phone) ----------
+def mail(L, ph, u, T, sc, prev):
+    s = ph["state"]; cx, cy, w, h = 540, 1030, 640, 900
+    _phone(L, cx, cy, w, h, RED if s == "pile" else None)
+    xl, xr, top = cx - w / 2 + 34, cx + w / 2 - 34, cy - h / 2 + 90
+    label(L, "Inbox", xl + 10, top + 40, 48, WHITE, f=F_BLACK)
+    subj = sc["subject"]
+    if s == "search":
+        box(L, xl, top + 110, xr, top + 200, (246, 248, 252, 255), 45)
+        q = ph.get("query", "is:muted"); c = q[: int(clamp((u - .2) / 1.0) * len(q))]
+        label(L, c + ("|" if int(T * 3) % 2 else ""), xl + 40, top + 155, 46, INK, f=F_BOLD)
+        if u > 1.4:
+            box(L, xl, top + 240, xr, top + 380, CARD2 + (255,), 24)
+            label(L, subj, xl + 30, top + 290, 40, WHITE, f=F_BLACK); bar(L, xl + 30, top + 340, 260)
+        return
+    n = 1 + min(6, int(u * 3.2)) if s == "pile" else 7
+    gone = ease_in_out((u - .2) / .5) if s == "muted" else 0
+    for i in range(4):
+        yy = top + 130 + i * 150
+        thread = i == 0
+        dx = 0; a = int(255 * (1 - gone)) if thread else 255
+        if a < 8: continue
+        hl = thread and s in ("hold", "menu")
+        box(L, xl + dx, yy, xr + dx, yy + 130, ((CARD2 if not hl else (60, 70, 120)) + (a,)), 24, (YELLOW + (255,)) if hl else None, 5)
+        if thread:
+            label(L, subj, xl + 30 + dx, yy + 45, 40, WHITE + (a,), f=F_BLACK)
+            label(L, "Re: Re: Re:", xl + 30 + dx, yy + 95, 34, MUTED + (a,), f=F_SEMI)
+            box(L, xr - 110 + dx, yy + 25, xr - 20 + dx, yy + 85, RED + (a,), 30)
+            label(L, str(n), xr - 65 + dx, yy + 55, 38, WHITE + (a,), "mm", F_BLACK)
+        else:
+            bar(L, xl + 30, yy + 45, 240 + i * 40); bar(L, xl + 30, yy + 95, 180)
+    if s == "pile":
+        for i in range(n - 1):
+            v = clamp((u * 3.2 - i - 1) / 1.0)
+            if 0 < v < 1: put(L, emoji("envelope", 110), xr - 60, top + 40 - 200 * (1 - v), alpha=1 - v * .7)
+    if s == "hold": ring(L, xl + 200, top + 195, u, .9)
+    if s == "menu":
+        hot = u > .5
+        box(L, xr - 80, top + 5, xr, top + 75, ((YELLOW if hot else CARD2) + (255,)), 20)
+        label(L, "...", xr - 40, top + 30, 50, INK if hot else WHITE, "mm", F_BLACK)
+        ring(L, xr - 40, top + 40, u, .5)
+        if u > .75:
+            e = ease_out_back(clamp((u - .75) / .3))
+            box(L, xr - 380, top + 90, xr, top + 90 + 360 * e, (28, 32, 48, 255), 24, WHITE + (255,), 3)
+            if e > .9:
+                for j in range(3):
+                    yy = top + 150 + j * 105; it = j == 1; hot2 = it and u > 1.6
+                    if it:
+                        box(L, xr - 360, yy - 45, xr - 20, yy + 45, ((YELLOW if hot2 else CARD) + (255,)), 18)
+                        label(L, ph.get("menu", ""), xr - 330, yy, 46, INK if hot2 else WHITE, f=F_BLACK)
+                    else: bar(L, xr - 330, yy, 180)
+                ring(L, xr - 100, top + 255, u, 1.6)
+    if s == "muted":
+        ay = cy + h / 2 - 140
+        box(L, xl, ay - 60, xr, ay + 60, CARD + (255,), 24, GREEN + (255,), 4)
+        label(L, "Archive", xl + 30, ay, 44, GREEN, f=F_BLACK)
+        for i in range(3):
+            v = ((u - .9) * .8 + i / 3) % 1
+            if u > .9: put(L, emoji("envelope", 80), xr - 80 - i * 10, top + 130 + (ay - top - 130) * ease_in_out(v), alpha=min(1, 4 * (1 - v)))
+        if u > 1.0: put(L, emoji("muted-speaker", 150), cx, top + 330, scale=ease_out_back(clamp((u - 1.0) / .4)) or .01)
+
+
 KINDS = {"sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
-         "keys": keys, "chat": chat}
+         "keys": keys, "chat": chat, "giftcard": giftcard, "mail": mail}
 
 
 def demo(kind, phases, starts=None, dur=None, **sc):

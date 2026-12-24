@@ -1,0 +1,69 @@
+{
+ "slug": "2026-12-26-windows-start-menu-ads-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "desktop",
+   "phases": [
+    {
+     "headline": "Ads in your\n*Start menu?*",
+     "state": "start"
+    },
+    {
+     "headline": "Open *Settings*",
+     "state": "settings",
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "Personalization",
+      "",
+      ""
+     ],
+     "tap": 2
+    },
+    {
+     "headline": "Click *Start*",
+     "state": "settings",
+     "title": "Personalization",
+     "rows": [
+      "",
+      "",
+      "",
+      "Start",
+      ""
+     ],
+     "tap": 3
+    },
+    {
+     "headline": "Turn this *off*",
+     "state": "settings",
+     "title": "Start",
+     "rows": [
+      "",
+      "Show recommendations for tips, app promotions, and more",
+      ""
+     ],
+     "tap": 1,
+     "toggle": true
+    },
+    {
+     "headline": "No more\n*app promos*",
+     "state": "clean"
+    }
+   ],
+   "vo": [
+    "Windows 11 pushing apps in your Start menu? Turn that off.",
+    "Open Settings, then Personalization.",
+    "Click Start.",
+    "Switch off Show recommendations for tips, app promotions, and more.",
+    "That's it. No more app promos in Start."
+   ]
+  }
+ ]
+}

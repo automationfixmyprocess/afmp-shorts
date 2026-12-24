@@ -583,5 +583,32 @@
   "icon": "camera-with-flash",
   "sub": "Ask about any photo",
   "color": "pink"
+ },
+ "2026-12-26-apple-gift-card-camera-v2": {
+  "lines": [
+   "APPLE GIFT",
+   "CARD?"
+  ],
+  "icon": "wrapped-gift",
+  "sub": "Scan it, don't type it",
+  "color": "gold"
+ },
+ "2026-12-26-windows-start-menu-ads-v2": {
+  "lines": [
+   "START MENU",
+   "ADS?"
+  ],
+  "icon": "shopping-bags",
+  "sub": "Windows 11: turn them off",
+  "color": "violet"
+ },
+ "2026-12-26-gmail-mute-thread-v2": {
+  "lines": [
+   "REPLY-ALL",
+   "CHAOS?"
+  ],
+  "icon": "muted-speaker",
+  "sub": "Mute it in Gmail",
+  "color": "cyan"
  }
 }
