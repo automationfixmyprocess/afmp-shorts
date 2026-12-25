@@ -1,0 +1,76 @@
+{
+ "slug": "2026-12-27-iphone-merge-duplicate-photos-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 2,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "photos",
+   "phases": [
+    {
+     "headline": "Same photo\n*saved 3 times?*",
+     "state": "dupes"
+    }
+   ],
+   "vo": [
+    "Same photo saved three times? Your iPhone can clean that up."
+   ]
+  },
+  {
+   "type": "tap_demo",
+   "headline": "Open Photos,\ntap *Collections*",
+   "screens": [
+    {
+     "title": "Photos",
+     "rows": [
+      "",
+      "Collections"
+     ],
+     "tap": 1,
+     "caption": "Open Photos,\ntap *Collections*"
+    },
+    {
+     "title": "Collections",
+     "rows": [
+      "",
+      "",
+      "",
+      "Utilities",
+      ""
+     ],
+     "tap": 3,
+     "caption": "Scroll to\n*Utilities*"
+    },
+    {
+     "title": "Utilities",
+     "rows": [
+      "",
+      "Duplicates",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Duplicates*"
+    },
+    {
+     "title": "Duplicates",
+     "rows": [
+      "",
+      "Merge",
+      ""
+     ],
+     "tap": 1,
+     "caption": "Tap *Merge*"
+    }
+   ],
+   "vo": [
+    "Open Photos and tap Collections.",
+    "Scroll down to Utilities.",
+    "Tap Duplicates. Don't see it? Then you don't have any.",
+    "Tap Merge on a set, then confirm to keep just one."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "slug": "2026-12-27-mac-force-quit-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "midnight",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "keys",
+   "mac": true,
+   "keys": [
+    "Option",
+    "Command",
+    "Esc"
+   ],
+   "apps": [
+    "Notes",
+    "Music",
+    "Photo Editor"
+   ],
+   "stuck": 2,
+   "phases": [
+    {
+     "headline": "Mac app\n*frozen solid?*",
+     "state": "frozen"
+    },
+    {
+     "headline": "Press these\n*3 keys together*",
+     "state": "press"
+    },
+    {
+     "headline": "Pick the\n*stuck app*",
+     "state": "forcequit"
+    },
+    {
+     "headline": "Click\n*Force Quit*",
+     "state": "gone"
+    },
+    {
+     "headline": "Or use the\n*Apple menu*",
+     "state": "applemenu"
+    }
+   ],
+   "vo": [
+    "Mac app frozen with the spinning wheel? Here's the fix.",
+    "Press Option, Command, and Escape together.",
+    "In the Force Quit window, select the app that's stuck.",
+    "Click Force Quit, and the frozen app closes.",
+    "No keyboard handy? Choose Force Quit from the Apple menu."
+   ]
+  }
+ ]
+}

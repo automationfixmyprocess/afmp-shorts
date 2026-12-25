@@ -610,5 +610,32 @@
   "icon": "muted-speaker",
   "sub": "Mute it in Gmail",
   "color": "cyan"
+ },
+ "2026-12-27-iphone-merge-duplicate-photos-v2": {
+  "lines": [
+   "DUPLICATE",
+   "PHOTOS?"
+  ],
+  "icon": "framed-picture",
+  "sub": "Merge them on iPhone",
+  "color": "green"
+ },
+ "2026-12-27-excel-autosum-shortcut-v2": {
+  "lines": [
+   "EXCEL",
+   "TOTALS"
+  ],
+  "icon": "abacus",
+  "sub": "Alt + = adds it up",
+  "color": "gold"
+ },
+ "2026-12-27-mac-force-quit-v2": {
+  "lines": [
+   "MAC APP",
+   "FROZEN?"
+  ],
+  "icon": "cold-face",
+  "sub": "Force quit in 1 second",
+  "color": "pink"
  }
 }

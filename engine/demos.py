@@ -4,12 +4,15 @@ Spec: {"type": "demo", "kind": "sheet", "phases": [{"headline": "...", "state": 
 Each phase starts exactly when its voice line starts. phase[0].headline is the hook (<= 8 words).
 kinds and states
   sheet    data=[[..],..] on the scene; dupes | select | ribbon(tab, button) | dialog | clean | copy
+           AutoSum (data without duplicates, last column = numbers): byhand | below | combo(combo=["Alt","="]) | formula | total(total="$320")
   search   full | type(query, results=[[name,size],..]) | delete | trash
   devices  share: play | panel | button | near | done     transfer: flow | radios | near | prompt | plug
   desktop  click | control | tap | settings(title, rows, tap, toggle?) | start | clean   (start = Start menu with promos)
   tv       smooth | setting(brand, name, value_off)
   keys     keys=["Win","Ctrl",..] on the scene; black | press | wake | restart   (PC screen + keyboard combo)
+           Mac force quit (sc: apps=[..3-4 sample app names], stuck=index): frozen | press | forcequit | gone | applemenu
   giftcard code | account | redeem(label) | camera | done   (gift card + App Store redeem flow on a phone)
+  photos   dupes   (phone photo grid; 3 identical shots pulse red; sample emoji 'photos')
   mail     sc: subject; pile | hold | menu(menu) | muted | search(query)   (email app on a phone: mute a thread)
   chat     sc: subject (emoji name), question, answer_title; photo | attach(menu label) | ask | answer   (AI chat app on a phone)
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
@@ -60,7 +63,54 @@ def bar(L, x, y, w): box(L, x, y - 11, x + w, y + 11, (90, 96, 130, 255), 11)
 
 
 # ---------- sheet ----------
+def _sumsheet(L, ph, u, T, sc):
+    data = sc["data"]; n = len(data); rh = 98; x0, x1 = 70, 1010; y0 = 520; s = ph["state"]; cw = [330, 330, 280]
+    box(L, x0, y0, x1, y0 + rh * (n + 2), (246, 248, 252, 255), 22)
+    box(L, x0, y0, x1, y0 + rh, (30, 120, 80, 255), 22)
+    for c, h in enumerate(sc.get("header", ["Name", "Gift", "Amount"])): label(L, h, x0 + 30 + sum(cw[:c]), y0 + rh / 2, 46)
+    cx0 = x0 + sum(cw[:2]); hl = s in ("formula",)
+    for i, r in enumerate(data):
+        y = y0 + rh * (i + 1)
+        if hl: box(L, cx0 + 6, y + 4, x1 - 6, y + rh - 4, BLUE + (60,), 6)
+        for c, v in enumerate(r): label(L, v, x0 + 30 + sum(cw[:c]), y + rh / 2, 44, INK, f=F_SEMI)
+        ImageDraw.Draw(L).line([(x0 + 10, y + rh), (x1 - 10, y + rh)], fill=(205, 212, 225, 255), width=2)
+    ty = y0 + rh * (n + 1)
+    label(L, "Total", x0 + 30, ty + rh / 2, 46, INK, f=F_BLACK)
+    if hl:   # marching dashed outline around the range
+        yA, yB = y0 + rh + 4, ty - 4; d = ImageDraw.Draw(L); off = int(T * 60) % 40
+        for yy in range(int(yA) - off, int(yB), 40):
+            a, b = max(yA, yy), min(yB, yy + 22)
+            if b > a:
+                d.line([(cx0 + 4, a), (cx0 + 4, b)], fill=BLUE + (255,), width=7); d.line([(x1 - 4, a), (x1 - 4, b)], fill=BLUE + (255,), width=7)
+        d.line([(cx0 + 4, yA), (x1 - 4, yA)], fill=BLUE + (255,), width=7); d.line([(cx0 + 4, yB), (x1 - 4, yB)], fill=BLUE + (255,), width=7)
+    sel = s in ("below", "combo", "formula", "total")
+    if s == "byhand":
+        put(L, emoji("abacus", 170), 760, ty + 250 + 10 * math.sin(T * 6), scale=1 + .05 * math.sin(T * 9))
+        label(L, "?" if int(T * 2) % 2 else "", cx0 + 30, ty + rh / 2, 50, RED, f=F_BLACK)
+    if sel:
+        fill = (GREEN + (90,)) if s == "total" and u > .5 else (255, 255, 255, 0)
+        box(L, cx0 + 2, ty + 2, x1 - 2, ty + rh - 2, fill, 6, (30, 120, 80, 255), 8)
+    if s == "formula":
+        f = "=SUM(C2:C%d)" % (n + 1); vis = f[: max(0, int((u - .1) * 30))] if u < 1.2 else f
+        label(L, vis, cx0 + 16, ty + rh / 2, 34, (30, 120, 80), f=F_BOLD)
+    if s == "total":
+        if u < .5: label(L, "=SUM(C2:C%d)" % (n + 1), cx0 + 16, ty + rh / 2, 34, (30, 120, 80), f=F_BOLD)
+        else:
+            e = ease_out_back(clamp((u - .5) / .35)); im = text(ph.get("total", sc.get("total", "")), F_BLACK, 56, 300, INK, INK)
+            put(L, im, cx0 + 30 + im.width / 2, ty + rh / 2, scale=max(.05, e))
+        if u > .9: put(L, badge("check"), 940, ty - 20, scale=ease_out_back(clamp((u - .9) / .4)) or .01)
+    if s == "below": ring(L, cx0 + 140, ty + rh / 2, u, .7)
+    if s == "combo":
+        ks = ph.get("combo", ["Alt", "="]); kw = 230; gap = 120; tot = len(ks) * kw + (len(ks) - 1) * gap; kx0 = 540 - tot / 2; ky = ty + rh + 200
+        for i, k in enumerate(ks):
+            on = u > .25 + i * .45; dn = 8 if on else 0; bx = kx0 + i * (kw + gap)
+            box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, (YELLOW if on else (205, 212, 228)) + (255,), 26)
+            label(L, k, bx + kw / 2, ky + dn, 80, INK, "mm", F_BLACK)
+            if i < len(ks) - 1 and on: label(L, "+", bx + kw + gap / 2, ky, 90, YELLOW, "mm", F_BLACK)
+
+
 def sheet(L, ph, u, T, sc, prev):
+    if ph["state"] in ("byhand", "below", "combo", "formula", "total"): return _sumsheet(L, ph, u, T, sc)
     data = sc["data"]; n = len(data); rh = 98; x0, x1 = 70, 1010; y0 = 530
     s = ph["state"]; cw = [350, 330, 260]
     seen, dup = set(), []
@@ -297,9 +347,71 @@ def tv(L, ph, u, T, sc, prev):
 
 
 # ---------- keys (keyboard shortcut on a PC) ----------
+def _macscreen(L, ph, u, T, sc, x0, y0, x1, y1):
+    s = ph["state"]; apps = sc.get("apps", ["Notes", "Music", "Photo Editor"]); k = sc.get("stuck", len(apps) - 1)
+    box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (70, 110, 180, 255), 14)
+    box(L, x0 + 14, y0 + 14, x1 - 14, y0 + 62, (225, 230, 240, 255), 10)
+    box(L, x0 + 36, y0 + 24, x0 + 64, y0 + 52, (40, 44, 60, 255), 14)   # menu dot (no logo)
+    gone = s == "gone" and u > .7
+    if not gone:
+        a = 1.0 if s != "gone" else 1 - clamp((u - .45) / .25)
+        if a > 0:
+            box(L, 190, 650, 890, 1000, (246, 248, 252, int(255 * a)), 18); box(L, 190, 650, 890, 700, (200, 206, 220, int(255 * a)), 18)
+            for i, c in enumerate((RED, YELLOW, GREEN)): box(L, 212 + i * 36, 664, 236 + i * 36, 688, c + (int(255 * a),), 12)
+            label(L, apps[k] + (" (Not Responding)" if s in ("forcequit",) else ""), 330, 676, 30, (60, 64, 80, int(255 * a)))
+            for i in range(4): box(L, 230, 740 + i * 60, 230 + [520, 380, 600, 300][i], 762 + i * 60, (190, 196, 212, int(255 * a)), 11)
+            # spinning wait wheel
+            wh = Image.new("RGBA", (120, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(wh)
+            cols = [(255, 70, 70), (255, 170, 40), (250, 230, 60), (60, 210, 110), (60, 150, 255), (150, 90, 240)]
+            for i, c in enumerate(cols): d.pieslice([0, 0, 119, 119], i * 60, i * 60 + 60, fill=c + (255,))
+            wh = wh.rotate(-T * 400 % 360)
+            put(L, wh, 640, 900, alpha=a)
+    else:
+        put(L, badge("check"), 540, 820, scale=ease_out_back(clamp((u - .7) / .4)) or .01)
+    if s == "forcequit" or (s == "gone" and u < .7):
+        im = Image.new("RGBA", (600, 470), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, 599, 469], 26, fill=(36, 40, 58, 255), outline=WHITE + (255,), width=4)
+        d.text((300, 50), "Force Quit", font=font(F_BLACK, 44), fill=WHITE, anchor="mm")
+        for i, nm in enumerate(apps):
+            yy = 120 + i * 70; on = i == k and (s == "gone" or u > .6)
+            if on: d.rounded_rectangle([24, yy - 30, 575, yy + 30], 12, fill=BLUE + (255,))
+            d.text((50, yy), nm, font=font(F_BOLD, 38), fill=WHITE, anchor="lm")
+        btn = s == "gone"
+        d.rounded_rectangle([330, 385, 575, 450], 18, fill=(YELLOW if btn else (90, 96, 130)) + (255,))
+        d.text((452, 418), "Force Quit", font=font(F_BLACK, 34), fill=INK if btn else WHITE, anchor="mm")
+        e = ease_out_back(clamp(u / .3)) if s == "forcequit" else 1
+        put(L, im, 540, 800, scale=.8 + .2 * e)
+        if s == "forcequit": ring(L, 540 + (300 - 300) - 120, 800 - 235 + 120 + k * 70, u, .6)
+        if s == "gone": ring(L, 540 + 152, 800 - 235 + 418, u, .3)
+    if s == "applemenu":
+        e = ease_out_cubic(clamp(u / .3)); im = Image.new("RGBA", (420, 330), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, 419, 329], 18, fill=(246, 248, 252, 255))
+        for i in range(4):
+            yy = 45 + i * 80
+            if i == 2:
+                if u > .8: d.rounded_rectangle([10, yy - 32, 409, yy + 32], 12, fill=BLUE + (255,))
+                d.text((30, yy), "Force Quit...", font=font(F_BOLD, 38), fill=(255, 255, 255) if u > .8 else INK, anchor="lm")
+            else: d.rounded_rectangle([30, yy - 11, 30 + [240, 180, 0, 260][i], yy + 11], 11, fill=(170, 176, 195, 255))
+        put(L, im, x0 + 30 + 210, y0 + 62 + 165 * e, alpha=e); ring(L, x0 + 200, y0 + 62 + 205, u, .8)
+
+
 def keys(L, ph, u, T, sc, prev):
     s = ph["state"]; ks = sc["keys"]
     x0, y0, x1, y1 = 90, 540, 990, 1060
+    if sc.get("mac"):
+        box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
+        box(L, 470, y1, 610, y1 + 50, (160, 166, 195, 255), 6); box(L, 380, y1 + 44, 700, y1 + 66, (160, 166, 195, 255), 10)
+        _macscreen(L, ph, u, T, sc, x0, y0, x1, y1)
+        if s in ("applemenu",): return
+        s = "press" if s == "press" else "idle"
+        n = len(ks); kw = 210 if n > 3 else 260; gap = 22; tot = n * kw + (n - 1) * gap; kx0 = 540 - tot / 2; ky = 1290
+        box(L, 40, ky - 150, 1040, ky + 150, (30, 34, 52, 255), 34, (90, 96, 130, 255), 4)
+        for i, k in enumerate(ks):
+            on = s == "press" and u > .25 + i * .45; dn = 8 if on else 0; bx = kx0 + i * (kw + gap)
+            box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, ((YELLOW if on else (205, 212, 228))) + (255,), 26)
+            label(L, k, bx + kw / 2, ky + dn, 64 if len(k) < 4 else (50 if len(k) < 7 else 42), INK, "mm", F_BLACK)
+            if s == "press" and i < n - 1 and on: label(L, "+", bx + kw + gap / 2, ky - 120, 60, YELLOW, "mm", F_BLACK)
+        return
     box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
     box(L, 470, y1, 610, y1 + 50, (160, 166, 195, 255), 6); box(L, 380, y1 + 44, 700, y1 + 66, (160, 166, 195, 255), 10)
     awake = s == "wake" and u > .55
@@ -490,7 +602,25 @@ def mail(L, ph, u, T, sc, prev):
         if u > 1.0: put(L, emoji("muted-speaker", 150), cx, top + 330, scale=ease_out_back(clamp((u - 1.0) / .4)) or .01)
 
 
-KINDS = {"sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
+# ---------- photos (photo library with duplicates on a phone) ----------
+def photos(L, ph, u, T, sc, prev):
+    cx, top, w, h = 540, 520, 640, 900
+    box(L, cx - w / 2, top, cx + w / 2, top + h, (14, 15, 24, 255), 70, (150, 156, 190, 255), 8)
+    box(L, cx - 70, top + 26, cx + 70, top + 60, (0, 0, 0, 255), 17)
+    pics = sc.get("pics", ["christmas-tree", "snowman", "wrapped-gift", "dog-face", "christmas-tree", "house", "sun", "christmas-tree", "cookie"])
+    dup = [i for i, n in enumerate(pics) if n == pics[0]]
+    sz = 180; gx = cx - sz - 10; gy = top + 140
+    for i, n in enumerate(pics):
+        x = gx + (i % 3) * (sz + 10); y = gy + (i // 3) * (sz + 10)
+        box(L, x - sz / 2, y, x + sz / 2, y + sz, (40, 60, 90, 255) if n != pics[0] else (30, 90, 60, 255), 12)
+        k = 1 + (.06 * math.sin(T * 8 + i) if i in dup else 0)
+        put(L, emoji(n, 130), x, y + sz / 2, scale=k)
+        if i in dup:
+            a = int(200 + 55 * math.sin(T * 8)); box(L, x - sz / 2, y, x + sz / 2, y + sz, None, 12, RED + (a,), 8)
+            if u > .3 + .25 * dup.index(i): label(L, "x%d" % len(dup), x + sz / 2 - 18, y + 28, 36, WHITE, "rm", F_BLACK)
+
+
+KINDS = {"photos": photos, "sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
          "keys": keys, "chat": chat, "giftcard": giftcard, "mail": mail}
 
 

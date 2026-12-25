@@ -1,0 +1,80 @@
+{
+ "slug": "2026-12-27-excel-autosum-shortcut-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "sheet",
+   "header": [
+    "Name",
+    "Gift",
+    "Amount"
+   ],
+   "data": [
+    [
+     "Mom",
+     "Scarf",
+     "$35"
+    ],
+    [
+     "Dad",
+     "Watch",
+     "$120"
+    ],
+    [
+     "Sam",
+     "Earbuds",
+     "$80"
+    ],
+    [
+     "Ava",
+     "Books",
+     "$25"
+    ],
+    [
+     "Leo",
+     "Lego set",
+     "$60"
+    ]
+   ],
+   "total": "$320",
+   "phases": [
+    {
+     "headline": "Still adding totals\n*by hand?*",
+     "state": "byhand"
+    },
+    {
+     "headline": "Click *under*\nthe numbers",
+     "state": "below"
+    },
+    {
+     "headline": "Press *Alt + =*",
+     "state": "combo",
+     "combo": [
+      "Alt",
+      "="
+     ]
+    },
+    {
+     "headline": "Excel picks\n*the cells*",
+     "state": "formula"
+    },
+    {
+     "headline": "Press *Enter.*\nDone.",
+     "state": "total"
+    }
+   ],
+   "vo": [
+    "Still adding up a column by hand in Excel? Stop.",
+    "Click the empty cell right under your numbers.",
+    "Press Alt and the equals sign.",
+    "Excel writes the SUM formula and highlights the cells for you.",
+    "Press Enter, and there's your total. On a Mac, it's Command, Shift, T."
+   ]
+  }
+ ]
+}
