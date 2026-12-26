@@ -637,5 +637,32 @@
   "icon": "cold-face",
   "sub": "Force quit in 1 second",
   "color": "pink"
+ },
+ "2026-12-28-iphone-keyboard-click-sound-v2": {
+  "lines": [
+   "KEYBOARD",
+   "CLICKS?"
+  ],
+  "icon": "muted-speaker",
+  "sub": "Turn them off on iPhone",
+  "color": "cyan"
+ },
+ "2026-12-28-excel-new-line-in-cell-v2": {
+  "lines": [
+   "NEW LINE",
+   "IN A CELL"
+  ],
+  "icon": "keyboard",
+  "sub": "Alt + Enter in Excel",
+  "color": "gold"
+ },
+ "2026-12-28-windows-live-captions-v2": {
+  "lines": [
+   "LIVE",
+   "CAPTIONS"
+  ],
+  "icon": "speech-balloon",
+  "sub": "Win + Ctrl + L on Windows 11",
+  "color": "violet"
  }
 }

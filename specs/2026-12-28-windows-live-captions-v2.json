@@ -1,0 +1,45 @@
+{
+ "slug": "2026-12-28-windows-live-captions-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 0,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "keys",
+   "keys": [
+    "Win",
+    "Ctrl",
+    "L"
+   ],
+   "captions": true,
+   "caption": "Next, preheat the oven to 350.",
+   "phases": [
+    {
+     "headline": "Can't turn the\n*sound up?*",
+     "state": "noisy"
+    },
+    {
+     "headline": "Press *Win + Ctrl + L*",
+     "state": "press"
+    },
+    {
+     "headline": "First time?\n*Allow the download*",
+     "state": "download"
+    },
+    {
+     "headline": "*Live captions*\nappear on top",
+     "state": "captions"
+    }
+   ],
+   "vo": [
+    "Can't turn the sound up? Make Windows 11 caption it instead.",
+    "Press the Windows key, Control, and L.",
+    "The first time, say yes to downloading the speech files.",
+    "Now any speech on your PC gets captions, even with no internet."
+   ]
+  }
+ ]
+}

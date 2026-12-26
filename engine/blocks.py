@@ -275,6 +275,7 @@ def tap_demo(headline, screens, per=2.4, dur=None, starts=None, instant=False):
     n = len(screens)
     dur = dur or round(0.5 + per * n + 0.9, 1)
     scr = [(s["title"], tuple(s["rows"]), int(s["tap"]), bool(s.get("toggle")), s.get("caption") or headline) for s in screens]
+    offs = [s.get("toggle") == "off" for s in screens]   # "toggle": "off" = switch starts on and turns off
     PCY = 960  # phone centre y (phone spans ~510-1410, clear of the bottom 20%)
     st = list(starts) if starts else [0.5 + i * per for i in range(n)]
     def f(L, t, d, T):
@@ -285,7 +286,7 @@ def tap_demo(headline, screens, per=2.4, dur=None, starts=None, instant=False):
         if instant and not k: put(L, capim, W / 2, 330)
         else: pop(L, capim, W / 2, 330, u if k else t, 0.0)
         pressed = u > 0.85
-        on = toggle and u > 1.15
+        on = toggle and (u <= 1.15 if offs[k] else u > 1.15)
         im, y0, rh = _demo_screen(title, rows, tap, toggle, pressed, on, k > 0)
         # slide in from the right for screens after the first
         e = ease_out_cubic(u / 0.4) if k else (1.0 if instant else ease_out_cubic(t / 0.5))

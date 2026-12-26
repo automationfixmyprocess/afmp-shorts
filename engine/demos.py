@@ -14,6 +14,9 @@ kinds and states
   giftcard code | account | redeem(label) | camera | done   (gift card + App Store redeem flow on a phone)
   photos   dupes   (phone photo grid; 3 identical shots pulse red; sample emoji 'photos')
   mail     sc: subject; pile | hold | menu(menu) | muted | search(query)   (email app on a phone: mute a thread)
+  typing   sc: message; clicky | quiet   (phone keyboard; "click" pops + speaker vs muted)
+  sheet    line break (sc: linebreak=true, target=row, data rows [name, "part1|part2", phone]): cramped | edit | combo(combo) | split
+  keys     live captions (sc: captions=true, caption="..."): noisy | press | download | captions
   chat     sc: subject (emoji name), question, answer_title; photo | attach(menu label) | ask | answer   (AI chat app on a phone)
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
@@ -110,6 +113,7 @@ def _sumsheet(L, ph, u, T, sc):
 
 
 def sheet(L, ph, u, T, sc, prev):
+    if ph["state"] in ("cramped", "edit", "split") or (ph["state"] == "combo" and sc.get("linebreak")): return _linesheet(L, ph, u, T, sc)
     if ph["state"] in ("byhand", "below", "combo", "formula", "total"): return _sumsheet(L, ph, u, T, sc)
     data = sc["data"]; n = len(data); rh = 98; x0, x1 = 70, 1010; y0 = 530
     s = ph["state"]; cw = [350, 330, 260]
@@ -414,6 +418,17 @@ def keys(L, ph, u, T, sc, prev):
         return
     box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
     box(L, 470, y1, 610, y1 + 50, (160, 166, 195, 255), 6); box(L, 380, y1 + 44, 700, y1 + 66, (160, 166, 195, 255), 10)
+    if s in ("noisy", "download", "captions") or (s == "press" and sc.get("captions")):
+        _captions(L, ph, u, T, sc, x0, y0, x1, y1)
+        if s != "press": return
+        n = len(ks); kw = 260; gap = 22; tot = n * kw + (n - 1) * gap; kx0 = 540 - tot / 2; ky = 1290
+        box(L, 40, ky - 150, 1040, ky + 150, (30, 34, 52, 255), 34, (90, 96, 130, 255), 4)
+        for i, k in enumerate(ks):
+            on = u > .25 + i * .45; dn = 8 if on else 0; bx = kx0 + i * (kw + gap)
+            box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, ((YELLOW if on else (205, 212, 228))) + (255,), 26)
+            label(L, k, bx + kw / 2, ky + dn, 64 if len(k) < 4 else 54, INK, "mm", F_BLACK)
+            if i < n - 1 and on: label(L, "+", bx + kw + gap / 2, ky - 120, 60, YELLOW, "mm", F_BLACK)
+        return
     awake = s == "wake" and u > .55
     if s == "wake" and .35 < u < .55: box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, WHITE + (220,), 14)   # flicker
     if awake:
@@ -620,7 +635,108 @@ def photos(L, ph, u, T, sc, prev):
             if u > .3 + .25 * dup.index(i): label(L, "x%d" % len(dup), x + sz / 2 - 18, y + 28, 36, WHITE, "rm", F_BLACK)
 
 
-KINDS = {"photos": photos, "sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
+# ---------- typing (phone keyboard; clicky vs quiet) ----------
+def typing(L, ph, u, T, sc, prev):
+    s = ph["state"]; cx, top, w, h = 540, 520, 640, 900
+    box(L, cx - w / 2, top, cx + w / 2, top + h, (14, 15, 24, 255), 70, (150, 156, 190, 255), 8)
+    box(L, cx - 70, top + 26, cx + 70, top + 60, (0, 0, 0, 255), 17)
+    msg = sc.get("message", "Running late, see you at 7!")
+    n = int((T * 9) % (len(msg) + 8)); vis = msg[:min(n, len(msg))]
+    box(L, cx - w / 2 + 40, top + 120, cx + w / 2 - 40, top + 230, (40, 44, 64, 255), 30)
+    label(L, vis + ("|" if int(T * 3) % 2 else ""), cx - w / 2 + 70, top + 175, 36, WHITE, f=F_SEMI)
+    rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]; kw, kh = 54, 84; ky0 = top + 420
+    hot = int(T * 9) % 26
+    k = 0
+    for r, row in enumerate(rows):
+        x = cx - (len(row) * (kw + 6)) / 2
+        for c, ch in enumerate(row):
+            on = k == hot; yy = ky0 + r * (kh + 16)
+            box(L, x, yy, x + kw, yy + kh, ((YELLOW if on else (70, 74, 100))) + (255,), 10)
+            label(L, ch, x + kw / 2, yy + kh / 2, 30, INK if on else WHITE, "mm", F_BOLD)
+            if on and s == "clicky":
+                label(L, "click", x + kw / 2, yy - 34, 34, YELLOW, "mm", F_BLACK)
+            x += kw + 6; k += 1
+    box(L, cx - 180, ky0 + 3 * (kh + 16), cx + 180, ky0 + 3 * (kh + 16) + kh, (70, 74, 100, 255), 10)
+    if s == "clicky":
+        put(L, emoji("speaker-high-volume", 170), 905, 640, scale=1 + .12 * math.sin(T * 18))
+        put(L, emoji("speaker-high-volume", 120), 170, 1250, scale=1 + .12 * math.sin(T * 18 + 1))
+    else:
+        put(L, emoji("muted-speaker", 170), 905, 640, scale=ease_out_back(clamp(u / .4)) or .01)
+        if u > .6: put(L, badge("check"), 170, 1250, scale=ease_out_back(clamp((u - .6) / .4)) or .01)
+
+
+# ---------- sheet: line break inside a cell ----------
+def _linesheet(L, ph, u, T, sc):
+    data = sc["data"]; s = ph["state"]; x0, x1 = 60, 1020; y0 = 520; rh = 100; cw = [210, 430, 320]
+    tgt = sc.get("target", 0); grow = ease_in_out(clamp((u - .2) / .5)) if s == "split" else 0
+    hs = [rh + (rh * .8 * grow if i == tgt else 0) for i in range(len(data))]
+    box(L, x0, y0, x1, y0 + rh + sum(hs), (246, 248, 252, 255), 22)
+    box(L, x0, y0, x1, y0 + rh, (30, 120, 80, 255), 22)
+    for c, hd in enumerate(sc.get("header", ["Name", "Address", "Phone"])): label(L, hd, x0 + 24 + sum(cw[:c]), y0 + rh / 2, 44)
+    ax0 = x0 + cw[0]; ax1 = ax0 + cw[1]; y = y0 + rh
+    for i, r in enumerate(data):
+        hh = hs[i]; d = ImageDraw.Draw(L)
+        d.line([(ax0, y), (ax0, y + hh)], fill=(205, 212, 225, 255), width=2); d.line([(ax1, y), (ax1, y + hh)], fill=(205, 212, 225, 255), width=2)
+        label(L, r[0], x0 + 24, y + hh / 2, 42, INK, f=F_SEMI); label(L, r[2], ax1 + 24, y + hh / 2, 42, INK, f=F_SEMI)
+        a, _, b = r[1].partition("|")
+        if i == tgt and (s == "split" and u > .35):
+            label(L, a, ax0 + 20, y + hh / 2 - 42, 40, INK, f=F_SEMI); label(L, b, ax0 + 20, y + hh / 2 + 42, 40, INK, f=F_SEMI)
+        else:
+            full = (a + " " + b).strip() if b else a
+            im = Image.new("RGBA", (cw[1] - 24, int(hh)), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((0, hh / 2), full, font=font(F_SEMI, 40), fill=INK + (255,), anchor="lm")
+            L.alpha_composite(im, (int(ax0 + 18), int(y)))
+            if i == tgt and s in ("edit", "combo"):
+                cxp = ax0 + 18 + ImageDraw.Draw(im).textlength(a, font=font(F_SEMI, 40)) + 4
+                if int(T * 3) % 2: d.line([(cxp, y + 22), (cxp, y + hh - 22)], fill=BLUE + (255,), width=5)
+        if i == tgt:
+            col = RED + (int(200 + 55 * math.sin(T * 8)),) if s == "cramped" else ((30, 120, 80, 255))
+            box(L, ax0 + 2, y + 2, ax1 - 2, y + hh - 2, (255, 255, 255, 0), 6, col, 8)
+        d.line([(x0 + 10, y + hh), (x1 - 10, y + hh)], fill=(205, 212, 225, 255), width=2)
+        y += hh
+    ty = y0 + rh * (tgt + 1)
+    if s == "cramped": put(L, emoji("face-with-spiral-eyes", 150), 880, y + 170, scale=1 + .06 * math.sin(T * 7))
+    if s == "edit": ring(L, ax0 + 210, ty + rh / 2, u, .5); ring(L, ax0 + 210, ty + rh / 2, u, 1.0)
+    if s == "combo":
+        ks = ph.get("combo", ["Alt", "Enter"]); kw = 280; gap = 120; tot = len(ks) * kw + gap; kx0 = 540 - tot / 2; ky = y + 220
+        for i, k in enumerate(ks):
+            on = u > .25 + i * .45; dn = 8 if on else 0; bx = kx0 + i * (kw + gap)
+            box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, (YELLOW if on else (205, 212, 228)) + (255,), 26)
+            label(L, k, bx + kw / 2, ky + dn, 72, INK, "mm", F_BLACK)
+            if i == 0 and on: label(L, "+", bx + kw + gap / 2, ky, 90, YELLOW, "mm", F_BLACK)
+    if s == "split" and u > .9: put(L, badge("check"), 900, y + 150, scale=ease_out_back(clamp((u - .9) / .4)) or .01)
+
+
+# ---------- keys: Windows live captions ----------
+def _captions(L, ph, u, T, sc, x0, y0, x1, y1):
+    s = ph["state"]
+    box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (40, 90, 170, 255), 14)
+    vx0, vy0, vx1, vy1 = 170, 690, 910, 1010
+    box(L, vx0, vy0, vx1, vy1, (10, 12, 20, 255), 16); box(L, vx0, vy0, vx1, vy0 + 40, (200, 206, 220, 255), 16)
+    put(L, emoji("cooking", 170), 540, 840, scale=1 + .04 * math.sin(T * 5))
+    pw = (vx1 - vx0 - 60) * ((T * .05) % 1); box(L, vx0 + 30, vy1 - 34, vx1 - 30, vy1 - 22, (90, 96, 130, 255), 6); box(L, vx0 + 30, vy1 - 34, vx0 + 30 + max(12, pw), vy1 - 22, RED + (255,), 6)
+    if s in ("noisy", "press"):
+        for i in range(3):
+            q = (T * .8 + i / 3) % 1
+            label(L, "?", 760 + 40 * i, 800 - 90 * q, 70, (255, 255, 255, int(255 * (1 - q))), "mm", F_BLACK)
+        put(L, emoji("muted-speaker", 110), 310, 800)
+    if s == "download":
+        e = ease_out_back(clamp(u / .3)); im = Image.new("RGBA", (560, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, 559, 299], 24, fill=(36, 40, 58, 255), outline=WHITE + (255,), width=4)
+        d.text((280, 50), "Live captions", font=font(F_BLACK, 42), fill=WHITE, anchor="mm")
+        for i in range(2): d.rounded_rectangle([140, 105 + i * 50, 140 + [340, 260][i], 127 + i * 50], 11, fill=(120, 126, 150, 255))
+        pr = clamp((u - .4) / 1.6); d.rounded_rectangle([40, 230, 520, 256], 13, fill=(70, 74, 100, 255)); d.rounded_rectangle([40, 230, 40 + max(26, 480 * pr), 256], 13, fill=GREEN + (255,))
+        put(L, im, 540, 850, scale=.7 + .3 * e)
+        put(L, emoji("inbox-tray", 110), 330, 795, scale=.7 + .3 * e)
+    if s == "captions":
+        cap = sc.get("caption", "Now preheat the oven to three fifty.")
+        n = int(clamp((u - .2) / 1.6) * len(cap)) if u < 4 else len(cap)
+        box(L, x0 + 14, y0 + 14, x1 - 14, y0 + 140, (0, 0, 0, 240), 14)
+        label(L, cap[:n], x0 + 50, y0 + 77, 40, WHITE, f=F_BOLD)
+        put(L, emoji("speaker-high-volume", 100), 310, 800, scale=1 + .1 * math.sin(T * 12))
+
+
+KINDS = {"typing": typing, "photos": photos, "sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
          "keys": keys, "chat": chat, "giftcard": giftcard, "mail": mail}
 
 

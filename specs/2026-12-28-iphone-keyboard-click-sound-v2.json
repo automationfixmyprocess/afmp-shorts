@@ -1,0 +1,82 @@
+{
+ "slug": "2026-12-28-iphone-keyboard-click-sound-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "typing",
+   "message": "Running late, see you at 7!",
+   "phases": [
+    {
+     "headline": "Annoying *click*\nwhen you type?",
+     "state": "clicky"
+    }
+   ],
+   "vo": [
+    "Hate the clicking sound every time you type? Turn it off."
+   ]
+  },
+  {
+   "type": "tap_demo",
+   "headline": "Open *Settings*",
+   "screens": [
+    {
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "Sounds & Haptics",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Open Settings, tap\n*Sounds & Haptics*"
+    },
+    {
+     "title": "Sounds & Haptics",
+     "rows": [
+      "",
+      "",
+      "",
+      "Keyboard Feedback",
+      ""
+     ],
+     "tap": 3,
+     "caption": "Tap *Keyboard\nFeedback*"
+    },
+    {
+     "title": "Keyboard Feedback",
+     "rows": [
+      "Sound",
+      ""
+     ],
+     "tap": 0,
+     "toggle": "off",
+     "caption": "Turn *Sound* off"
+    }
+   ],
+   "vo": [
+    "Open Settings and tap Sounds and Haptics.",
+    "Tap Keyboard Feedback.",
+    "Turn Sound off. Want a soft buzz instead? Switch on Haptic."
+   ]
+  },
+  {
+   "type": "demo",
+   "kind": "typing",
+   "message": "Running late, see you at 7!",
+   "phases": [
+    {
+     "headline": "*Silent* typing",
+     "state": "quiet"
+    }
+   ],
+   "vo": [
+    "Now your keyboard types without a single click."
+   ]
+  }
+ ]
+}

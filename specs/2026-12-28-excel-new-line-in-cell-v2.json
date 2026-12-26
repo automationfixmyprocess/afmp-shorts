@@ -1,0 +1,66 @@
+{
+ "slug": "2026-12-28-excel-new-line-in-cell-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -2,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "sheet",
+   "linebreak": true,
+   "target": 0,
+   "header": [
+    "Name",
+    "Address",
+    "Phone"
+   ],
+   "data": [
+    [
+     "Mom",
+     "12 Oak St,|Austin, TX 78701",
+     "555-0142"
+    ],
+    [
+     "Dad",
+     "8 Elm Rd",
+     "555-0177"
+    ],
+    [
+     "Ava",
+     "40 Pine Ave",
+     "555-0119"
+    ]
+   ],
+   "phases": [
+    {
+     "headline": "Address crammed\ninto *one line?*",
+     "state": "cramped"
+    },
+    {
+     "headline": "*Double-click*\nthe cell",
+     "state": "edit"
+    },
+    {
+     "headline": "Press *Alt + Enter*",
+     "state": "combo",
+     "combo": [
+      "Alt",
+      "Enter"
+     ]
+    },
+    {
+     "headline": "*Two lines,*\none cell",
+     "state": "split"
+    }
+   ],
+   "vo": [
+    "Address crammed onto one line in an Excel cell? Split it.",
+    "Double-click the cell, then click where the new line should start.",
+    "Press Alt and Enter together.",
+    "Now it's two lines inside one cell. Press it again for more lines."
+   ]
+  }
+ ]
+}
