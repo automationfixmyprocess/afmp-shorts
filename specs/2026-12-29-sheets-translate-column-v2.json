@@ -1,0 +1,63 @@
+{
+ "slug": "2026-12-29-sheets-translate-column-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "sheet",
+   "translate": true,
+   "header": [
+    "Spanish",
+    "English"
+   ],
+   "formula": "=GOOGLETRANSLATE(A2,\"auto\",\"en\")",
+   "data": [
+    [
+     "Buenos días",
+     "Good morning"
+    ],
+    [
+     "Gracias",
+     "Thank you"
+    ],
+    [
+     "Hasta mañana",
+     "See you tomorrow"
+    ],
+    [
+     "¿Cuánto cuesta?",
+     "How much is it?"
+    ]
+   ],
+   "phases": [
+    {
+     "headline": "A whole column in *Spanish*?",
+     "state": "foreign"
+    },
+    {
+     "headline": "Type *GOOGLETRANSLATE*",
+     "state": "formula",
+     "size": 84
+    },
+    {
+     "headline": "Drag it *down*",
+     "state": "fill"
+    },
+    {
+     "headline": "*Translated* in seconds",
+     "state": "done"
+    }
+   ],
+   "vo": [
+    "Got a column in Spanish? Google Sheets can translate it for you.",
+    "In the next cell, type equals Google Translate, the cell, then auto, and E N for English.",
+    "Now drag the little square down the column.",
+    "Every row is translated. Auto means Sheets detects the language for you."
+   ]
+  }
+ ]
+}

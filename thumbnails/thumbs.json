@@ -664,5 +664,32 @@
   "icon": "speech-balloon",
   "sub": "Win + Ctrl + L on Windows 11",
   "color": "violet"
+ },
+ "2026-12-29-iphone-move-cursor-space-bar-v2": {
+  "lines": [
+   "HIDDEN",
+   "TRACKPAD"
+  ],
+  "icon": "keyboard",
+  "sub": "Hold the space bar on iPhone",
+  "color": "cyan"
+ },
+ "2026-12-29-mac-show-hidden-files-v2": {
+  "lines": [
+   "HIDDEN",
+   "FILES"
+  ],
+  "icon": "eyes",
+  "sub": "Command + Shift + . on Mac",
+  "color": "green"
+ },
+ "2026-12-29-sheets-translate-column-v2": {
+  "lines": [
+   "TRANSLATE",
+   "A COLUMN"
+  ],
+  "icon": "globe-with-meridians",
+  "sub": "GOOGLETRANSLATE in Sheets",
+  "color": "pink"
  }
 }

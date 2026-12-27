@@ -15,6 +15,9 @@ kinds and states
   photos   dupes   (phone photo grid; 3 identical shots pulse red; sample emoji 'photos')
   mail     sc: subject; pile | hold | menu(menu) | muted | search(query)   (email app on a phone: mute a thread)
   typing   sc: message; clicky | quiet   (phone keyboard; "click" pops + speaker vs muted)
+  sheet    translate (sc: translate=true, data=[[foreign, english],..], formula): foreign | formula | fill | done
+  keys     Mac Finder hidden files (sc: mac=true, finder=true, files, hidden): hidden | press | shown | rehide
+  typing   space-bar trackpad (sc: message, fixed, typo, at, fixed_at): typo | trackpad | fixed
   sheet    line break (sc: linebreak=true, target=row, data rows [name, "part1|part2", phone]): cramped | edit | combo(combo) | split
   keys     live captions (sc: captions=true, caption="..."): noisy | press | download | captions
   chat     sc: subject (emoji name), question, answer_title; photo | attach(menu label) | ask | answer   (AI chat app on a phone)
@@ -112,7 +115,46 @@ def _sumsheet(L, ph, u, T, sc):
             if i < len(ks) - 1 and on: label(L, "+", bx + kw + gap / 2, ky, 90, YELLOW, "mm", F_BLACK)
 
 
+def _transheet(L, ph, u, T, sc):
+    """GOOGLETRANSLATE (sc: translate=true, data=[[foreign, english],..], formula): foreign | formula | fill | done"""
+    data = sc["data"]; n = len(data); s = ph["state"]; rh = 110; x0, x1 = 50, 1030; y0 = 640; cw = 490
+    fx = sc.get("formula", '=GOOGLETRANSLATE(A2,"auto","en")')
+    # formula bar
+    box(L, x0, 520, x1, 600, (246, 248, 252, 255), 18); label(L, "fx", x0 + 24, 560, 40, (120, 126, 150), f=F_BLACK)
+    if s == "formula": shown = fx[: int(clamp((u - .15) / 1.6) * len(fx))]
+    elif s in ("fill", "done"): shown = fx
+    else: shown = ""
+    label(L, shown + ("|" if s == "formula" and int(T * 3) % 2 else ""), x0 + 90, 560, 40, (30, 120, 80), f=F_BOLD)
+    box(L, x0, y0, x1, y0 + rh * (n + 1), (246, 248, 252, 255), 22)
+    box(L, x0, y0, x1, y0 + rh, (30, 120, 80, 255), 22)
+    for c, hd in enumerate(sc.get("header", ["Spanish", "English"])): label(L, hd, x0 + 30 + c * cw, y0 + rh / 2, 46)
+    d = ImageDraw.Draw(L); d.line([(x0 + cw, y0 + rh), (x0 + cw, y0 + rh * (n + 1))], fill=(205, 212, 225, 255), width=2)
+    for i, (a, b) in enumerate(data):
+        y = y0 + rh * (i + 1)
+        label(L, a, x0 + 30, y + rh / 2, 42, INK, f=F_SEMI)
+        if s == "formula": t_i = 2.0 if i == 0 else 99
+        elif s == "fill": t_i = -1 if i == 0 else .3 + 1.5 * i / max(1, n - 1)
+        elif s == "done": t_i = -1
+        else: t_i = 99
+        if u > t_i:
+            e = ease_out_cubic(clamp((u - t_i) / .3))
+            label(L, b, x0 + cw + 30, y + rh / 2, 42, (30, 120, 80, int(255 * max(.15, e))), f=F_BOLD)
+        elif s == "foreign":
+            label(L, "?", x0 + cw + 60, y + rh / 2, 56, RED + (int(160 + 90 * math.sin(T * 6 + i)),), "mm", F_BLACK)
+        d.line([(x0 + 10, y + rh), (x1 - 10, y + rh)], fill=(205, 212, 225, 255), width=2)
+    if s in ("formula",):
+        box(L, x0 + cw + 2, y0 + rh + 2, x1 - 2, y0 + 2 * rh - 2, (255, 255, 255, 0), 6, (30, 120, 80, 255), 7)
+    if s == "fill":
+        q = ease_in_out(clamp((u - .3) / 1.5)); yb = y0 + 2 * rh + (n - 1) * rh * q
+        box(L, x0 + cw + 2, y0 + rh + 2, x1 - 2, yb - 2, BLUE + (40,), 6, BLUE + (255,), 7)
+        box(L, x1 - 22, yb - 22, x1 + 4, yb + 4, BLUE + (255,), 4)
+        if u < 2.0: ring(L, x1 - 9, yb - 9, .75, .7)
+    if s == "foreign": put(L, emoji("face-with-monocle", 150), 900, y0 + rh * (n + 1) + 130, scale=1 + .06 * math.sin(T * 6))
+    if s == "done" and u > .3: put(L, badge("check"), 900, y0 + rh * (n + 1) + 130, scale=ease_out_back(clamp((u - .3) / .4)) or .01)
+
+
 def sheet(L, ph, u, T, sc, prev):
+    if sc.get("translate"): return _transheet(L, ph, u, T, sc)
     if ph["state"] in ("cramped", "edit", "split") or (ph["state"] == "combo" and sc.get("linebreak")): return _linesheet(L, ph, u, T, sc)
     if ph["state"] in ("byhand", "below", "combo", "formula", "total"): return _sumsheet(L, ph, u, T, sc)
     data = sc["data"]; n = len(data); rh = 98; x0, x1 = 70, 1010; y0 = 530
@@ -399,12 +441,55 @@ def _macscreen(L, ph, u, T, sc, x0, y0, x1, y1):
         put(L, im, x0 + 30 + 210, y0 + 62 + 165 * e, alpha=e); ring(L, x0 + 200, y0 + 62 + 205, u, .8)
 
 
+def _finder(L, ph, u, T, sc, x0, y0, x1, y1):
+    """Mac Finder with hidden files (sc: files=[..], hidden=[..]): hidden | press | shown | rehide"""
+    s = ph["state"]
+    box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (70, 110, 180, 255), 14)
+    box(L, x0 + 14, y0 + 14, x1 - 14, y0 + 62, (225, 230, 240, 255), 10)
+    box(L, x0 + 36, y0 + 24, x0 + 64, y0 + 52, (40, 44, 60, 255), 14)
+    wx0, wy0, wx1, wy1 = 150, 640, 930, 1030
+    box(L, wx0, wy0, wx1, wy1, (246, 248, 252, 255), 18); box(L, wx0, wy0, wx1, wy0 + 50, (200, 206, 220, 255), 18)
+    for i, c in enumerate((RED, YELLOW, GREEN)): box(L, wx0 + 22 + i * 36, wy0 + 13, wx0 + 46 + i * 36, wy0 + 37, c + (255,), 12)
+    files = sc.get("files", ["Documents", "Downloads", "Music"]); hid = sc.get("hidden", [".config", ".zshrc"])
+    if s == "shown": vis = ease_out_cubic(clamp((u - .1) / .5))
+    elif s == "rehide": vis = 1 - ease_in_out(clamp((u - .6) / .5))
+    else: vis = 0
+    items = [(n, False) for n in files] + [(n, True) for n in hid]
+    order = sorted(items, key=lambda x: x[0].lstrip(".").lower())
+    k = 0
+    for n, h in order:
+        if h and vis <= .02: continue
+        gx = wx0 + 150 + (k % 3) * 240; gy = wy0 + 112 + (k // 3) * 158
+        a = vis * .55 if h else 1
+        ic = "file-folder" if not n.startswith(".") or n == ".config" else "page-facing-up"
+        put(L, emoji(ic, 110), gx, gy, alpha=a, scale=(.6 + .4 * vis) if h else 1)
+        label(L, n, gx, gy + 76, 38, (40, 44, 60, int(255 * (a if h else 1))), "mm", F_BOLD)
+        k += 1
+    if s in ("hidden", "press"):
+        for i in range(2):
+            q = (T * .7 + i / 2) % 1
+            label(L, "?", 560 + 50 * i, 1000 - 70 * q, 70, (40, 44, 60, int(255 * (1 - q))), "mm", F_BLACK)
+    if s == "shown" and u > .7: put(L, emoji("eyes", 90), 880, 595, scale=ease_out_back(clamp((u - .7) / .4)) or .01)
+
+
 def keys(L, ph, u, T, sc, prev):
     s = ph["state"]; ks = sc["keys"]
     x0, y0, x1, y1 = 90, 540, 990, 1060
     if sc.get("mac"):
         box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
         box(L, 470, y1, 610, y1 + 50, (160, 166, 195, 255), 6); box(L, 380, y1 + 44, 700, y1 + 66, (160, 166, 195, 255), 10)
+        if sc.get("finder"):
+            _finder(L, ph, u, T, sc, x0, y0, x1, y1)
+            s = "press" if s in ("press", "rehide") else ("held" if s == "shown" else "idle")
+            n = len(ks); kw = 260; gap = 60; tot = n * kw + (n - 1) * gap; kx0 = 540 - tot / 2; ky = 1290
+            box(L, 40, ky - 150, 1040, ky + 150, (30, 34, 52, 255), 34, (90, 96, 130, 255), 4)
+            for i, k in enumerate(ks):
+                on = s == "held" and u < .6 or (s == "press" and u > .25 + i * .3)
+                dn = 8 if on else 0; bx = kx0 + i * (kw + gap)
+                box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, ((YELLOW if on else (205, 212, 228))) + (255,), 26)
+                label(L, k, bx + kw / 2, ky + dn, 46 if len(k) > 4 else 64 if len(k) > 1 else 110, INK, "mm", F_BLACK)
+                if on and i < n - 1: label(L, "+", bx + kw + gap / 2, ky, 60, YELLOW, "mm", F_BLACK)
+            return
         _macscreen(L, ph, u, T, sc, x0, y0, x1, y1)
         if s in ("applemenu",): return
         s = "press" if s == "press" else "idle"
@@ -636,7 +721,55 @@ def photos(L, ph, u, T, sc, prev):
 
 
 # ---------- typing (phone keyboard; clicky vs quiet) ----------
+def _cursorpad(L, ph, u, T, sc):
+    """Space-bar trackpad: typo | trackpad | fixed. sc: message (with typo), fixed, typo (wrong word), at (char index to park cursor)."""
+    s = ph["state"]; cx, top, w, h = 540, 520, 640, 900
+    box(L, cx - w / 2, top, cx + w / 2, top + h, (14, 15, 24, 255), 70, (150, 156, 190, 255), 8)
+    box(L, cx - 70, top + 26, cx + 70, top + 60, (0, 0, 0, 255), 17)
+    msg = sc["fixed"] if s == "fixed" else sc["message"]; f = font(F_SEMI, 42)
+    bx0 = cx - w / 2 + 40; tx = bx0 + 30; ty = top + 175
+    box(L, bx0, top + 120, cx + w / 2 - 40, top + 230, (40, 44, 64, 255), 30)
+    bad = sc["typo"]; i0 = msg.find(bad) if s != "fixed" else -1
+    if i0 >= 0:   # red wavy-ish underline + pulse on the typo
+        x0 = tx + f.getlength(msg[:i0]); x1 = x0 + f.getlength(bad)
+        box(L, x0 - 6, ty - 30, x1 + 6, ty + 30, RED + (int(90 + 60 * math.sin(T * 8)),), 10)
+    label(L, msg, tx, ty, 42, WHITE, f=F_SEMI)
+    # cursor position
+    end = len(msg); at = sc.get("at", end)
+    if s == "typo": pos = end
+    elif s == "trackpad": pos = end + (at - end) * ease_in_out(clamp((u - .5) / 1.3))
+    else: pos = sc.get("fixed_at", at + 1)
+    pos_i = int(round(pos)); cxp = tx + f.getlength(msg[:pos_i]) + 2
+    if s == "trackpad" or int(T * 3) % 2: ImageDraw.Draw(L).line([(cxp, ty - 28), (cxp, ty + 28)], fill=BLUE + (255,), width=6)
+    # keyboard (labels vanish in trackpad mode)
+    pad = s == "trackpad" and u > .35
+    rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]; kw, kh = 54, 84; ky0 = top + 420
+    if pad: box(L, cx - w / 2 + 20, ky0 - 20, cx + w / 2 - 20, ky0 + 4 * (kh + 16) + 10, (60, 64, 84, 255), 20)
+    for r, row in enumerate(rows):
+        x = cx - (len(row) * (kw + 6)) / 2; yy = ky0 + r * (kh + 16)
+        for ch in row:
+            box(L, x, yy, x + kw, yy + kh, ((84, 88, 110) if pad else (70, 74, 100)) + (255,), 10)
+            if not pad: label(L, ch, x + kw / 2, yy + kh / 2, 30, WHITE, "mm", F_BOLD)
+            x += kw + 6
+    sy = ky0 + 3 * (kh + 16)
+    hot = s == "trackpad"
+    box(L, cx - 180, sy, cx + 180, sy + kh, ((YELLOW if hot and not pad else (84, 88, 110) if pad else (70, 74, 100))) + (255,), 10)
+    if not pad: label(L, "space", cx, sy + kh / 2, 30, INK if hot else WHITE, "mm", F_BOLD)
+    if s == "typo":   # fat finger misses the tiny word
+        k = int(u / 1.1) % 3; xm = (tx + f.getlength(msg[:i0]) if i0 >= 0 else cx)
+        ring(L, xm + (-60, 90, 10)[k], ty + 70, u % 1.1, .45)
+        put(L, emoji("face-with-rolling-eyes", 140), 880, 1300, scale=1 + .06 * math.sin(T * 6))
+    if s == "trackpad":
+        if u < .35: ring(L, cx, sy + kh / 2, u + .35, .7)
+        else:   # finger dot drags left across the pad
+            q = ease_in_out(clamp((u - .5) / 1.3)); fx = cx + 120 - 300 * q; fy = sy - 120 - 40 * math.sin(math.pi * q)
+            box(L, fx - 48, fy - 48, fx + 48, fy + 48, (255, 255, 255, 170), 48, WHITE + (255,), 5)
+            for j in range(1, 4): box(L, fx + j * 34 - 10, fy - 10, fx + j * 34 + 10, fy + 10, (255, 255, 255, 90 - j * 25), 10)
+    if s == "fixed" and u > .4: put(L, badge("check"), 880, 1300, scale=ease_out_back(clamp((u - .4) / .4)) or .01)
+
+
 def typing(L, ph, u, T, sc, prev):
+    if ph["state"] in ("typo", "trackpad", "fixed"): return _cursorpad(L, ph, u, T, sc)
     s = ph["state"]; cx, top, w, h = 540, 520, 640, 900
     box(L, cx - w / 2, top, cx + w / 2, top + h, (14, 15, 24, 255), 70, (150, 156, 190, 255), 8)
     box(L, cx - 70, top + 26, cx + 70, top + 60, (0, 0, 0, 255), 17)

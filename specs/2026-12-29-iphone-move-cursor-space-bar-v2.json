@@ -1,0 +1,38 @@
+{
+ "slug": "2026-12-29-iphone-move-cursor-space-bar-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 2,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "typing",
+   "message": "See you at the pary at 8!",
+   "fixed": "See you at the party at 8!",
+   "typo": "pary",
+   "at": 18,
+   "fixed_at": 20,
+   "phases": [
+    {
+     "headline": "Can't tap the *typo*?",
+     "state": "typo"
+    },
+    {
+     "headline": "Hold the *space bar*",
+     "state": "trackpad"
+    },
+    {
+     "headline": "*Fixed* in a second",
+     "state": "fixed"
+    }
+   ],
+   "vo": [
+    "Can't tap the exact spot to fix a typo? Do this instead.",
+    "Touch and hold the space bar. The letters disappear, so the keyboard works like a trackpad. Slide to move the cursor.",
+    "Lift your finger, fix the letter, done. It works anywhere you type."
+   ]
+  }
+ ]
+}

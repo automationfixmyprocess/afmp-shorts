@@ -1,0 +1,55 @@
+{
+ "slug": "2026-12-29-mac-show-hidden-files-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "forest",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "keys",
+   "mac": true,
+   "finder": true,
+   "keys": [
+    "Command",
+    "Shift",
+    "."
+   ],
+   "files": [
+    "Documents",
+    "Downloads",
+    "Music",
+    "Pictures"
+   ],
+   "hidden": [
+    ".config",
+    ".zshrc"
+   ],
+   "phases": [
+    {
+     "headline": "Your Mac *hides* files",
+     "state": "hidden"
+    },
+    {
+     "headline": "Command + Shift\n+ *period*",
+     "state": "press"
+    },
+    {
+     "headline": "Hidden files *appear*",
+     "state": "shown"
+    },
+    {
+     "headline": "Press again to *hide*",
+     "state": "rehide"
+    }
+   ],
+   "vo": [
+    "Your Mac hides some files from you. Here's how to see them.",
+    "Open a Finder window and press Command, Shift and period.",
+    "Now the hidden files show up. Don't delete anything you don't recognize.",
+    "Press the same keys again to hide them."
+   ]
+  }
+ ]
+}

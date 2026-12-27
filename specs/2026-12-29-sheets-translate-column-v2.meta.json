@@ -1,0 +1,14 @@
+{
+ "title": "How to Translate a Column in Google Sheets (GOOGLETRANSLATE) 🌎 #shorts",
+ "description": "Got a column in Spanish (or any language)?\nIn the next cell type =GOOGLETRANSLATE(A2,\"auto\",\"en\") and drag it down the column. \"auto\" detects the source language; \"en\" means English.\n\n💬 What topic should I find tips and tricks on next? Tell me in the comments!\nLike, subscribe & share — @AutomationFixMyProcess posts new tech & automation tips every day!\n#googlesheets #spreadsheet #sheetstips #productivity #shorts",
+ "tags": [
+  "google sheets translate",
+  "googletranslate function",
+  "translate column google sheets",
+  "google sheets tutorial",
+  "google sheets tips",
+  "spreadsheet tips"
+ ],
+ "category_id": "28",
+ "made_for_kids": false
+}
