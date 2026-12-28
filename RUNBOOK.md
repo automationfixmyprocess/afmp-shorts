@@ -186,6 +186,7 @@ No Windsor upload fallback any more (owner, 2026-12-23): if the workflow fails, 
 1. For each Short that passed, copy `out/<slug>.mp4` → `videos/<slug>.mp4` and write
    `specs/<slug>.meta.json`: `{"title", "description", "tags", "category_id": "28", "made_for_kids": false}`
    (same title/description/tag rules as 6.3 below).
+   **Never put `<` or `>` in a title or description** (YouTube rejects the upload: `invalidDescription`). Write menu paths with `→`.
 2. Add/keep its tracker row as `ready` with its slot in `publish_at_et`. Commit and push. The push
    to `tracker.csv` starts the workflow `.github/workflows/upload.yml`, which runs
    `engine/upload_youtube.py`: it uploads every `ready` row oldest first as private + `publishAt`,
