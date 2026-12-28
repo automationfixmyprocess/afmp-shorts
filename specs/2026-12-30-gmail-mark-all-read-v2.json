@@ -1,0 +1,45 @@
+{
+ "slug": "2026-12-30-gmail-mark-all-read-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "webmail",
+   "unread": "2,481",
+   "phases": [
+    {
+     "headline": "*Thousands* of\nunread emails?",
+     "state": "pile"
+    },
+    {
+     "headline": "Search *is:unread*",
+     "state": "search",
+     "query": "is:unread"
+    },
+    {
+     "headline": "Check the *top box*",
+     "state": "select"
+    },
+    {
+     "headline": "Click *Select all*",
+     "state": "link"
+    },
+    {
+     "headline": "*Mark as read*",
+     "state": "read"
+    }
+   ],
+   "vo": [
+    "Thousands of unread emails in Gmail? Clear them all at once.",
+    "On a computer, search is colon unread.",
+    "Check the box at the top left.",
+    "Click the blue link: Select all conversations that match this search.",
+    "Click Mark as read. Now you have zero unread."
+   ]
+  }
+ ]
+}

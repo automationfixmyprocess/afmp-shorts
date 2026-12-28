@@ -1,0 +1,63 @@
+{
+ "slug": "2026-12-30-mac-three-finger-drag-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 2,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "desktop",
+   "phases": [
+    {
+     "headline": "Drag with\n*three fingers*",
+     "state": "drag3"
+    },
+    {
+     "headline": "No more *press\nand hold*",
+     "state": "hold"
+    },
+    {
+     "headline": "Open *Pointer Control*",
+     "state": "settings",
+     "title": "Accessibility",
+     "rows": [
+      "",
+      "",
+      "Pointer Control",
+      ""
+     ],
+     "tap": 2
+    },
+    {
+     "headline": "Click *Trackpad\nOptions*",
+     "state": "settings",
+     "title": "Pointer Control",
+     "rows": [
+      "",
+      "",
+      "Trackpad Options…"
+     ],
+     "tap": 2
+    },
+    {
+     "headline": "Pick *Three\nFinger Drag*",
+     "state": "dragopts"
+    },
+    {
+     "headline": "Just *slide*",
+     "state": "drag3"
+    }
+   ],
+   "vo": [
+    "New MacBook? You can drag windows and files with three fingers.",
+    "No more pressing down hard while you drag.",
+    "Open System Settings, click Accessibility, then Pointer Control.",
+    "Click Trackpad Options.",
+    "Turn on Use trackpad for dragging, choose Three Finger Drag, and click OK.",
+    "Now just slide three fingers to move anything."
+   ]
+  }
+ ]
+}

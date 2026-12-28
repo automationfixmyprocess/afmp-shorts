@@ -1,0 +1,71 @@
+{
+ "slug": "2026-12-30-iphone-charge-limit-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -2,
+ "theme": "midnight",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "battery",
+   "limit": 80,
+   "phases": [
+    {
+     "headline": "Charging to *100%*\nevery night?",
+     "state": "full"
+    }
+   ],
+   "vo": [
+    "New iPhone? You can make it stop charging at eighty percent."
+   ]
+  },
+  {
+   "type": "tap_demo",
+   "headline": "Open *Settings*",
+   "screens": [
+    {
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "",
+      "Battery",
+      ""
+     ],
+     "tap": 3,
+     "caption": "Open Settings, tap\n*Battery*"
+    },
+    {
+     "title": "Battery",
+     "rows": [
+      "",
+      "",
+      "Charging",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Tap *Charging*"
+    }
+   ],
+   "vo": [
+    "Open Settings and tap Battery.",
+    "Tap Charging, then pick eighty percent. It goes up in steps of five."
+   ]
+  },
+  {
+   "type": "demo",
+   "kind": "battery",
+   "limit": 80,
+   "phases": [
+    {
+     "headline": "Stops at *80%*",
+     "state": "limit"
+    }
+   ],
+   "vo": [
+    "Apple says it helps your battery last longer. It works on iPhone fifteen and newer."
+   ]
+  }
+ ]
+}

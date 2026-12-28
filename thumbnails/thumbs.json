@@ -691,5 +691,32 @@
   "icon": "globe-with-meridians",
   "sub": "GOOGLETRANSLATE in Sheets",
   "color": "pink"
+ },
+ "2026-12-30-mac-three-finger-drag-v2": {
+  "lines": [
+   "3 FINGER",
+   "DRAG"
+  ],
+  "icon": "raised-hand",
+  "sub": "Mac trackpad setting",
+  "color": "cyan"
+ },
+ "2026-12-30-iphone-charge-limit-v2": {
+  "lines": [
+   "STOP AT",
+   "80%"
+  ],
+  "icon": "battery",
+  "sub": "iPhone Charge Limit",
+  "color": "gold"
+ },
+ "2026-12-30-gmail-mark-all-read-v2": {
+  "lines": [
+   "MARK ALL",
+   "AS READ"
+  ],
+  "icon": "envelope",
+  "sub": "Gmail, all at once",
+  "color": "green"
  }
 }

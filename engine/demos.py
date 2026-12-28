@@ -20,6 +20,10 @@ kinds and states
   typing   space-bar trackpad (sc: message, fixed, typo, at, fixed_at): typo | trackpad | fixed
   sheet    line break (sc: linebreak=true, target=row, data rows [name, "part1|part2", phone]): cramped | edit | combo(combo) | split
   keys     live captions (sc: captions=true, caption="..."): noisy | press | download | captions
+  desktop  Mac three-finger drag: hold (press-and-drag struggle) | drag3 (3 fingers glide a file into a folder) | dragopts (Trackpad Options: Use trackpad for dragging on, Dragging style = Three Finger Drag, OK)
+           settings(..., turn_on=true) animates the tapped toggle OFF -> ON
+  battery  sc: limit (default 80); full (charging to 100%) | limit (stops at the limit line)   (phone battery)
+  webmail  sc: unread (sample count); pile | search(query) | select | link(link) | read   (Gmail-style inbox in a browser: mark all as read)
   chat     sc: subject (emoji name), question, answer_title; photo | attach(menu label) | ask | answer   (AI chat app on a phone)
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
@@ -314,8 +318,52 @@ def transfer(L, ph, u, T, sc, prev):
 
 
 # ---------- desktop ----------
+def _drag3(L, ph, u, T, sc):
+    """Mac three-finger drag: hold (press hard + drag, struggling) | drag3 (3 fingers glide, file moves into folder) | dragopts (Trackpad Options)"""
+    s = ph["state"]
+    if s == "dragopts":
+        box(L, 90, 560, 990, 1300, (24, 27, 44, 255), 34, (150, 156, 190, 255), 5)
+        label(L, "Trackpad Options", 540, 630, 50, WHITE, "mm", F_BLACK)
+        on = u > .7
+        box(L, 130, 720, 950, 860, CARD2 + (255,), 22)
+        im = text("Use trackpad for dragging", F_BOLD, 40, 600, WHITE, WHITE, align="left"); put(L, im, 170 + im.width / 2, 790)
+        box(L, 800, 758, 920, 822, ((BLUE if on else (90, 94, 120))) + (255,), 32)
+        kx = 888 if on else 832; box(L, kx - 24, 766, kx + 24, 814, WHITE + (255,), 24)
+        ring(L, 860, 790, u, .7)
+        label(L, "Dragging style", 150, 930, 40, MUTED, f=F_SEMI)
+        hot = u > 1.6
+        box(L, 130, 970, 950, 1090, ((YELLOW if hot else CARD) + (255,)), 22, None)
+        label(L, "Three Finger Drag" if u > 1.4 else "", 170, 1030, 50, INK if hot else WHITE, f=F_BLACK)
+        if u <= 1.4: bar(L, 170, 1030, 300)
+        ring(L, 800, 1030, u, 1.4)
+        ok = u > 2.5
+        box(L, 700, 1150, 950, 1250, ((BLUE if ok else CARD2) + (255,)), 24); label(L, "OK", 825, 1200, 50, WHITE, "mm", F_BLACK)
+        ring(L, 825, 1200, u, 2.5)
+        return
+    # screen with a file and a folder, trackpad below
+    box(L, 60, 520, 1020, 1010, (34, 70, 140, 255), 34, (150, 156, 190, 255), 6)
+    put(L, emoji("open-file-folder", 200), 820, 760)
+    cyc = (u % 2.6) / 2.6 if s == "drag3" else min(1, u / 3.0) * .55
+    q = ease_in_out(clamp((cyc - .1) / .6)); fx = 260 + (820 - 260) * q; fy = 780 - 30 * math.sin(math.pi * q)
+    inside = cyc > .72 and s == "drag3"
+    if not inside: put(L, emoji("page-facing-up", 150), fx, fy, alpha=1 - clamp((cyc - .66) / .06) if s == "drag3" else 1)
+    if not inside: cursor(L, fx + 20, fy + 10)
+    if inside and cyc < .95: put(L, badge("check"), 900, 640, scale=ease_out_back(clamp((cyc - .72) / .15)) or .01)
+    press = s == "hold"
+    box(L, 250, 1060, 830, 1440, ((170, 178, 200) if press else (205, 212, 228)) + (255,), 40, (RED if press else WHITE) + (255,), 7 if press else 5)
+    dx = (q - .5) * 200
+    xs = [420, 540, 660] if s == "drag3" else [540]
+    for x in xs:
+        r = (40 if s == "drag3" else 46) + (6 * math.sin(T * 14) if press else 0)
+        box(L, x + dx - r, 1250 - r, x + dx + r, 1250 + r, ((RED if press else BLUE)) + (255,), int(r))
+    if press:
+        label(L, "press... hold... drag", 540, 1115, 40, RED, "mm", F_BLACK)
+        put(L, emoji("face-with-spiral-eyes", 120), 940, 1150, scale=1 + .06 * math.sin(T * 7))
+
+
 def desktop(L, ph, u, T, sc, prev):
     s = ph["state"]
+    if s in ("drag3", "hold", "dragopts"): return _drag3(L, ph, u, T, sc)
     if s == "settings":
         box(L, 60, 560, 1020, 1320, (24, 27, 44, 255), 34, (150, 156, 190, 255), 5)
         for i, c in enumerate((RED, YELLOW, GREEN)): box(L, 95 + i * 50, 590, 125 + i * 50, 620, c + (255,), 15)
@@ -329,7 +377,7 @@ def desktop(L, ph, u, T, sc, prev):
             elif r: label(L, r, 135, yy, 52, INK if hot else WHITE)
             else: bar(L, 135, yy, 220 + (i * 97) % 200)
             if tg:
-                on = not (i == ph["tap"] and u > .8)
+                on = (i == ph["tap"] and u > .8) if ph.get("turn_on") else not (i == ph["tap"] and u > .8)
                 box(L, 830, yy - 32, 950, yy + 32, ((BLUE if on else (90, 94, 120))) + (255,), 32)
                 kx = 918 if on else 862; box(L, kx - 24, yy - 24, kx + 24, yy + 24, WHITE + (255,), 24)
         ring(L, 890 if tg else 820, 730 + ph["tap"] * rh, u, .8); return
@@ -869,7 +917,84 @@ def _captions(L, ph, u, T, sc, x0, y0, x1, y1):
         put(L, emoji("speaker-high-volume", 100), 310, 800, scale=1 + .1 * math.sin(T * 12))
 
 
-KINDS = {"typing": typing, "photos": photos, "sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
+# ---------- battery (phone charging; limit at 80%) ----------
+def battery(L, ph, u, T, sc, prev):
+    """states: full (charges to 100%, every night) | limit (stops at sc limit, default 80) """
+    s = ph["state"]; cx, cy, w, h = 540, 1000, 560, 860
+    _phone(L, cx, cy, w, h, None)
+    lim = sc.get("limit", 80)
+    if s == "full": pct = min(100, 40 + int(u * 30))
+    else: pct = min(lim, 40 + int(u * 30))
+    bx0, by0, bx1, by1 = cx - 130, cy - 250, cx + 130, cy + 230
+    box(L, cx - 50, by0 - 40, cx + 50, by0 + 4, (205, 212, 228, 255), 10)
+    box(L, bx0, by0, bx1, by1, (30, 34, 52, 255), 30, (205, 212, 228, 255), 10)
+    fh = (by1 - by0 - 28) * pct / 100; col = GREEN if s == "limit" else YELLOW
+    box(L, bx0 + 14, by1 - 14 - fh, bx1 - 14, by1 - 14, col + (255,), 20)
+    if s == "limit":   # limit line
+        ly = by1 - 14 - (by1 - by0 - 28) * lim / 100
+        d = ImageDraw.Draw(L)
+        for xx in range(int(bx0) - 40, int(bx1) + 40, 30): d.line([(xx, ly), (xx + 16, ly)], fill=WHITE + (255,), width=6)
+    label(L, "%d%%" % pct, cx, by1 + 90, 84, WHITE, "mm", F_BLACK)
+    if s == "full" or pct < lim: put(L, emoji("high-voltage", 120), cx, (by0 + by1) / 2, scale=1 + .08 * math.sin(T * 10))
+    if s == "full": put(L, emoji("crescent-moon", 110), cx + 330, cy - 340, scale=1 + .05 * math.sin(T * 4))
+    if s == "limit" and pct >= lim: put(L, badge("check"), cx + 300, cy - 250, scale=ease_out_back(clamp((u - (lim - 40) / 30) / .4)) or .01)
+
+
+# ---------- webmail (Gmail-style inbox in a browser: mark everything read) ----------
+def webmail(L, ph, u, T, sc, prev):
+    """sc: unread (sample count str); states: pile | search(query) | select | link(link) | read"""
+    s = ph["state"]; x0, y0, x1, y1 = 40, 520, 1040, 1420
+    box(L, x0, y0, x1, y1, (246, 248, 252, 255), 30, (150, 156, 190, 255), 5)
+    box(L, x0, y0, x1, y0 + 60, (205, 212, 228, 255), 30)
+    for i, c in enumerate((RED, YELLOW, GREEN)): box(L, x0 + 30 + i * 44, y0 + 18, x0 + 56 + i * 44, y0 + 44, c + (255,), 13)
+    # search bar
+    box(L, x0 + 30, y0 + 85, x1 - 30, y0 + 175, (228, 233, 245, 255), 45)
+    q = ph.get("query", "is:unread")
+    if s == "search": shown = q[: int(clamp((u - .2) / .9) * len(q))] + ("|" if int(T * 3) % 2 else "")
+    elif s in ("select", "link", "read"): shown = q
+    else: shown = ""
+    label(L, shown, x0 + 80, y0 + 130, 44, INK, f=F_BOLD)
+    if not shown: label(L, "Search mail", x0 + 80, y0 + 130, 42, (140, 146, 170), f=F_SEMI)
+    # toolbar: checkbox + mark-read icon
+    ty = y0 + 230; checked = s in ("link", "read") or (s == "select" and u > .6)
+    box(L, x0 + 40, ty - 26, x0 + 92, ty + 26, ((BLUE if checked else (255, 255, 255)) + (255,)), 8, (90, 96, 130, 255), 4)
+    if checked: label(L, "✓", x0 + 66, ty, 40, WHITE, "mm", F_BLACK)
+    if s == "select": ring(L, x0 + 66, ty, u, .6)
+    if checked:
+        hot = s == "read" and u > .5
+        box(L, x0 + 130, ty - 34, x0 + 210, ty + 34, ((YELLOW if hot else (228, 233, 245)) + (255,)), 14)
+        put(L, emoji("envelope", 56), x0 + 170, ty)
+        if s == "read": ring(L, x0 + 170, ty, u, .5)
+    # unread counter
+    cnt = sc.get("unread", "2,481"); done = s == "read" and u > .8
+    box(L, x1 - 300, ty - 32, x1 - 40, ty + 32, ((GREEN if done else RED) + (255,)), 32)
+    label(L, ("0" if done else cnt) + " unread", x1 - 170, ty, 34, WHITE, "mm", F_BLACK)
+    ly = ty + 60
+    if s in ("link", "read"):
+        box(L, x0 + 30, ly, x1 - 30, ly + 80, (220, 232, 255, 255), 14)
+        lk = ph.get("link", "Select all conversations that match this search")
+        hot = s == "link" and u > .9
+        im = text(lk, F_BOLD, 32, 900, BLUE if not hot else (20, 60, 200), BLUE); put(L, im, 540, ly + 40)
+        if s == "link": ring(L, 760, ly + 40, u, .9)
+        ly += 100
+    n = 6
+    for i in range(n):
+        yy = ly + i * 100
+        if yy + 90 > y1 - 10: break
+        sel = checked; bold = not done
+        box(L, x0 + 20, yy, x1 - 20, yy + 88, ((210, 225, 255) if sel else ((255, 255, 255) if bold else (236, 239, 246))) + (255,), 10)
+        box(L, x0 + 46, yy + 28, x0 + 78, yy + 60, ((BLUE if sel else (255, 255, 255)) + (255,)), 6, (90, 96, 130, 255), 3)
+        c = (20, 22, 34) if bold else (150, 156, 175)
+        box(L, x0 + 110, yy + 32, x0 + 110 + 180 + (i * 53) % 90, yy + 56, c + (255,), 12)
+        box(L, x0 + 410, yy + 34, x0 + 410 + 330 + (i * 71) % 180, yy + 54, ((90, 96, 130) if bold else (190, 196, 212)) + (255,), 10)
+    if s == "pile":
+        for i in range(4):
+            v = ((u * .9) + i / 4) % 1
+            put(L, emoji("envelope", 110), 380 + i * 110, y1 + 60 - 120 * v, alpha=min(1, 3 * (1 - v)) * min(1, 4 * v))
+    if done: put(L, badge("check"), 900, y1 - 120, scale=ease_out_back(clamp((u - .8) / .4)) or .01)
+
+
+KINDS = {"battery": battery, "webmail": webmail, "typing": typing, "photos": photos, "sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
          "keys": keys, "chat": chat, "giftcard": giftcard, "mail": mail}
 
 
