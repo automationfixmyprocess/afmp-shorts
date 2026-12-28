@@ -53,6 +53,24 @@ text slides, and spent ~8 s on a comment question + end card. (Small sample: v2 
 If the voice can't be set up: leave the slots empty, tell the owner, never fall back to the old format.
 Example names, amounts and file sizes in mockups are sample data; menu rows you haven't verified stay `""`.
 
+## Subscriber growth (owner goal since 2026-12-28) - read with Format v2
+**Why:** v2 fixed watch time (79% viewed, views ~5x) but the channel has **0 subscribers after 2,100+ views**.
+Views alone won't reach YPP (500 subs). Every daily run applies these rules; the weekly review measures them.
+1. **Give a reason to come back.** On alternate publish dates (odd days of the month) set the spec's `outro` to a concrete
+   promise naming a real Short already scheduled for the next day: `"outro": {"vo": "Follow. Tomorrow: how to <topic>.",
+   "line": "Tomorrow: *<2-4 words>*"}` (line <= 26 chars). Even days keep the default outro. It must be true: only name a
+   Short that is in `tracker.csv` as scheduled. Add `outro-test` or `outro-default` to the tracker notes.
+2. **One mini-series per week (3 parts, 3 days, same slot).** One topic people want more of (e.g. "New iPhone setup",
+   "Mac basics", "Smart TV settings"), titled `<Title> (Part 1/3)` etc. Parts 1-2 end with `"Follow for part 2 tomorrow."`
+   Each part must work alone (one tip each, normal v2 rules).
+3. **Look like a channel worth following.** Most Shorts in the week from the 3 best categories in `insights.md`
+   (currently phone, TV, Mac/Windows settings), so someone who opens the channel page sees more of what they liked.
+4. **Earn it in the video:** the tip has to save the viewer time or trouble, and the last spoken line before the outro is
+   the payoff ("Done - no more ..."), not a recap.
+5. **Comment replies** (daily run) end with a light question when it fits; never ask for subs in replies.
+6. Never buy subs, use sub-for-sub, giveaways or misleading "subscribe to unlock" claims (spam policy).
+Measure (weekly review): subs gained per video and per 1,000 views, outro-test vs outro-default, series vs single Shorts.
+
 ---
 
 ## Daily run (3 Shorts/day, 9 kept scheduled ahead)
@@ -287,6 +305,9 @@ The owner approved automatic replies as the channel to grow engagement.
    with older ones at the same age: engaged-view rate (baseline 26%), average seconds viewed (v2 is shorter, so % viewed
    rises by itself), Shorts-feed views, likes and subs per 1,000 views. Aim: engaged rate 40%+. If it's still under 30%
    after ~20 v2 Shorts, the format isn't the main problem: say so and propose a narrower channel topic or fewer, bigger videos.
+   **Subscriber growth (owner goal, every week):** report subs gained this week, subs per 1,000 views, which Shorts
+   brought subs, outro-test vs outro-default and series vs single Shorts (see "Subscriber growth"). Change the tactics
+   in `insights.md` when something works or after 2 weeks of nothing.
 1. Data comes from the channel's own API, not Windsor: the daily scheduled run saves YouTube Analytics reports
    (whole channel life, no 30-day cap) to `stats/analytics/<UTC date>/` — `videos.csv` (per video: views,
    engagedViews, watch time, avg view duration/%, likes, comments, shares, subs gained), `daily.csv`, `traffic.csv`,

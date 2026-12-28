@@ -27,9 +27,9 @@ Thumbnail test closed: 26 older Shorts +53 views since Dec 15, no visible effect
   Caps per week: Excel 2, ChatGPT 2, Gmail 1. **No generic AI-prompting Shorts** (avg 9 views all-time).
 - **Title = moment + search phrase:** "New Mac? How to …", "Why your TV looks weird (turn this off)". The first
   spoken line names the viewer's situation ("Got a new …?", "If your … does X…"). Risk/chore hooks did worst.
-- **Subscriber test:** subs 0 after 2,100 views. On half the Shorts (alternate days: Dec 29, 31, Jan 2) set the spec's
-  `outro.vo` to a concrete promise naming the next day's real topic ("Follow — tomorrow: how to …"); default outro on the
-  other days. Note `outro-test` in tracker notes; compare subs per 1,000 views on Jan 4.
+- **Subscribers are now a main goal (owner, Dec 28)** — follow RUNBOOK "Subscriber growth": "tomorrow:" outro on odd
+  dates (Dec 29, 31, Jan 1, 3), default outro on even dates; one 3-part series this week — **"New iPhone setup"
+  Part 1/3–3/3 in the AM slot Dec 31–Jan 2** (best category + the new-gift moment). Compare subs per 1,000 views on Jan 4.
 - **Slots:** times stay (10–11 AM / 2–3 PM / 7 PM ET; 3 weeks of data, old format: AM 21, mid 21, PM 15 views per
   Short, but every AM Short was a phone tip). **Rotate the phone tip through all three slots** (Dec 29 AM, Dec 30 mid,
   Dec 31 PM, repeat) so slot and topic separate.
