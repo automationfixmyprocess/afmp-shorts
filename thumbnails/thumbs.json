@@ -718,5 +718,32 @@
   "icon": "envelope",
   "sub": "Gmail, all at once",
   "color": "green"
+ },
+ "2026-12-31-iphone-screen-unknown-senders-v2": {
+  "lines": [
+   "STOP SPAM",
+   "TEXTS"
+  ],
+  "icon": "mobile-phone",
+  "sub": "New iPhone Setup · Part 1/3",
+  "color": "cyan"
+ },
+ "2026-12-31-samsung-tv-amplify-dialogue-v2": {
+  "lines": [
+   "CAN'T HEAR",
+   "DIALOGUE?"
+  ],
+  "icon": "television",
+  "sub": "Samsung TV: Amplify",
+  "color": "pink"
+ },
+ "2026-12-31-excel-fill-weekdays-v2": {
+  "lines": [
+   "SKIP",
+   "WEEKENDS"
+  ],
+  "icon": "tear-off-calendar",
+  "sub": "Excel Fill Weekdays",
+  "color": "gold"
  }
 }

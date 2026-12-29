@@ -1,0 +1,39 @@
+{
+ "slug": "2026-12-31-samsung-tv-amplify-dialogue-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -1,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "tv",
+   "dialog": true,
+   "line": "Where were you?!",
+   "phases": [
+    {
+     "headline": "Can't hear\n*the dialogue?*",
+     "state": "muffled"
+    },
+    {
+     "headline": "Sound Mode:\n*Amplify*",
+     "state": "setting",
+     "brand": "Samsung TV",
+     "name": "Sound Mode",
+     "value_off": "Standard",
+     "value_on": "Amplify"
+    },
+    {
+     "headline": "Voices *pop*",
+     "state": "clear"
+    }
+   ],
+   "vo": [
+    "Explosions blasting, but you can't hear what anyone says? On a Samsung TV, try this.",
+    "Go to Settings, All Settings, Sound, then Sound Mode, and pick Amplify.",
+    "Samsung says it boosts mid and high tones, so voices are easier to hear. Done, no more rewinding."
+   ]
+  }
+ ]
+}

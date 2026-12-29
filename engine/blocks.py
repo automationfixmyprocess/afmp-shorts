@@ -253,7 +253,9 @@ def _demo_screen(title, rows, tap, toggle, pressed, on, back):
         cy = ry + rh / 2
         if lab:
             col = (YELLOW if (i == tap and pressed) else WHITE)
-            d.text((x0 + 34, cy), lab, font=font(F_BOLD, 42), fill=col, anchor="lm")
+            room = (x1 - x0) - 68 - (150 if (i == tap and toggle) else 40); fs = 42
+            while fs > 30 and d.textlength(lab, font=font(F_BOLD, fs)) > room: fs -= 2   # long exact menu names shrink to fit
+            d.text((x0 + 34, cy), lab, font=font(F_BOLD, fs), fill=col, anchor="lm")
         else:
             w = 170 + (i * 97) % 150
             d.rounded_rectangle([x0 + 34, cy - 12, x0 + 34 + w, cy + 12], 12, fill=(70, 74, 100, 255))

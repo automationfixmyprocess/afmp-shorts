@@ -1,0 +1,86 @@
+{
+ "slug": "2026-12-31-iphone-screen-unknown-senders-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "forest",
+ "outro": {
+  "vo": "Follow for part two tomorrow.",
+  "line": "Part 2 *tomorrow*"
+ },
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "texts",
+   "phases": [
+    {
+     "headline": "Spam texts\n*all day?*",
+     "state": "spam"
+    }
+   ],
+   "vo": [
+    "New iPhone? Stop texts from strangers cluttering your Messages."
+   ]
+  },
+  {
+   "type": "tap_demo",
+   "headline": "Open *Settings*",
+   "screens": [
+    {
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "",
+      "Apps",
+      ""
+     ],
+     "tap": 3,
+     "caption": "Open Settings, tap\n*Apps*"
+    },
+    {
+     "title": "Apps",
+     "rows": [
+      "",
+      "",
+      "Messages",
+      ""
+     ],
+     "tap": 2,
+     "caption": "Tap *Messages*"
+    },
+    {
+     "title": "Messages",
+     "rows": [
+      "",
+      "",
+      "",
+      "Screen Unknown Senders"
+     ],
+     "tap": 3,
+     "toggle": true,
+     "caption": "Turn on *Screen\nUnknown Senders*"
+    }
+   ],
+   "vo": [
+    "Open Settings, tap Apps, then Messages.",
+    "Scroll down to Unknown Senders.",
+    "Turn on Screen Unknown Senders. You need iOS twenty-six or later."
+   ]
+  },
+  {
+   "type": "demo",
+   "kind": "texts",
+   "phases": [
+    {
+     "headline": "Strangers go to\n*Unknown Senders*",
+     "state": "screened"
+    }
+   ],
+   "vo": [
+    "Done. Texts from numbers you don't know get their own list, and your main list stays clean."
+   ]
+  }
+ ]
+}

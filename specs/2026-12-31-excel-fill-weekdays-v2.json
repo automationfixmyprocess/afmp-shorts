@@ -1,0 +1,42 @@
+{
+ "slug": "2026-12-31-excel-fill-weekdays-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "sheet",
+   "weekdays": true,
+   "start": "2027-01-01",
+   "nrows": 8,
+   "data": [],
+   "phases": [
+    {
+     "headline": "Planning *2027*\nin Excel?",
+     "state": "one"
+    },
+    {
+     "headline": "Drag the\n*fill handle*",
+     "state": "drag"
+    },
+    {
+     "headline": "*Fill Weekdays*",
+     "state": "options"
+    },
+    {
+     "headline": "No weekends!",
+     "state": "weekdays"
+    }
+   ],
+   "vo": [
+    "Need a list of workdays for 2027? Excel can skip the weekends for you.",
+    "Type the first date, then drag the fill handle down.",
+    "Click the Auto Fill Options button and choose Fill Weekdays.",
+    "Done. Saturdays and Sundays are gone, Monday to Friday only."
+   ]
+  }
+ ]
+}

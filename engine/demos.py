@@ -25,6 +25,9 @@ kinds and states
   battery  sc: limit (default 80); full (charging to 100%) | limit (stops at the limit line)   (phone battery)
   webmail  sc: unread (sample count); pile | search(query) | select | link(link) | read   (Gmail-style inbox in a browser: mark all as read)
   chat     sc: subject (emoji name), question, answer_title; photo | attach(menu label) | ask | answer   (AI chat app on a phone)
+  texts    sc: known=[[name, preview]], spam=[[sender, preview]]; spam | screened   (phone Messages: unknown senders screened out)
+  tv       dialog (sc: dialog=true, line="..."): muffled | setting(brand, name, value_off, value_on) | clear
+  sheet    weekdays (sc: weekdays=true, start="2027-01-01", nrows=8): one | drag | options(items, pick) | weekdays
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
 import functools, io, math
@@ -994,7 +997,140 @@ def webmail(L, ph, u, T, sc, prev):
     if done: put(L, badge("check"), 900, y1 - 120, scale=ease_out_back(clamp((u - .8) / .4)) or .01)
 
 
-KINDS = {"battery": battery, "webmail": webmail, "typing": typing, "photos": photos, "sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
+# ---------- texts (phone Messages list; spam from unknown numbers gets screened out) ----------
+def texts(L, ph, u, T, sc, prev):
+    """sc: known=[[name, preview],..], spam=[[sender, preview],..] (sample data)
+    states: spam (spam texts pile on top, red) | screened (spam slides into an 'Unknown Senders' box, known stay)"""
+    s = ph["state"]; cx, cy, w, h = 540, 1010, 660, 900
+    _phone(L, cx, cy, w, h, RED if s == "spam" else None)
+    xl, xr, top = cx - w / 2 + 30, cx + w / 2 - 30, cy - h / 2 + 90
+    label(L, "Messages", xl + 10, top + 40, 50, WHITE, f=F_BLACK)
+    known = sc.get("known", [["Mom", "Dinner at 6?"], ["Alex", "See you there!"]])
+    spam = sc.get("spam", [["+1 (555) 013-2291", "Your package is on hold..."], ["+1 (555) 019-7740", "Toll payment overdue..."], ["+1 (555) 017-4432", "You won a $500 gift card!"]])
+    rh = 128; y = top + 110
+    go = ease_in_out(clamp((u - .3) / .7)) if s == "screened" else 0
+    nsp = len(spam) if s != "spam" else min(len(spam), 1 + int(u * 2.2))
+    rows = [(True, r) for r in spam[:nsp]] + [(False, r) for r in known]
+    for i, (isspam, (nm, pv)) in enumerate(rows):
+        if isspam:
+            a = int(255 * (1 - go)); dx = 420 * go
+            if a < 8: continue
+            fill = (120, 40, 56) if s == "spam" else (60, 40, 56)
+            box(L, xl + dx, y, xr + dx, y + rh - 14, fill + (a,), 22, (RED + (a,)) if s == "spam" else None, 4)
+            label(L, nm, xl + 30 + dx, y + 38, 36, WHITE + (a,), f=F_BLACK)
+            label(L, pv, xl + 30 + dx, y + 84, 30, (255, 200, 205, a), f=F_SEMI)
+            if s == "spam": put(L, emoji("warning", 64), xr - 50 + dx, y + 40, alpha=a / 255, scale=1 + .08 * math.sin(T * 9 + i))
+            y += rh * (1 - go) if s == "screened" else rh
+        else:
+            box(L, xl, y, xr, y + rh - 14, CARD2 + (255,), 22, (GREEN + (255,)) if s == "screened" and u > 1.0 else None, 4)
+            label(L, nm, xl + 30, y + 38, 38, WHITE, f=F_BLACK)
+            label(L, pv, xl + 30, y + 84, 30, MUTED, f=F_SEMI)
+            y += rh
+    if s == "screened":
+        by = cy + h / 2 - 150
+        box(L, xl, by - 62, xr, by + 62, CARD + (255,), 24, YELLOW + (255,), 4)
+        label(L, "Unknown Senders", xl + 30, by, 42, YELLOW, f=F_BLACK)
+        cnt = int(len(spam) * clamp((u - .6) / .6))
+        if cnt: box(L, xr - 110, by - 34, xr - 30, by + 34, RED + (255,), 34); label(L, str(cnt), xr - 70, by, 38, WHITE, "mm", F_BLACK)
+        if u > 1.2: put(L, badge("check"), cx + 360, top + 200, scale=ease_out_back(clamp((u - 1.2) / .4)) or .01)
+
+
+# ---------- tv: muffled dialogue vs Amplify sound mode ----------
+def _tvdialog(L, ph, u, T, sc):
+    s = ph["state"]; x0, y0, x1, y1 = 50, 540, 1030, 1120
+    clear = s == "clear" or (s == "setting" and u > 1.0)
+    box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
+    for x in (260, 820): box(L, x - 60, y1, x + 60, y1 + 34, (160, 166, 195, 255), 10)
+    box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (40, 46, 80, 255), 16)
+    put(L, emoji("bust-in-silhouette", 220), 250, y1 - 150); put(L, emoji("bust-in-silhouette", 220).transpose(Image.FLIP_LEFT_RIGHT), 830, y1 - 150)
+    # explosion / music in the background: loud when muffled, small when clear
+    k = 1.0 if not clear else .45
+    put(L, emoji("collision", int(200 * k) + 1), 540, y0 + 170, scale=1 + .1 * math.sin(T * 14), alpha=1 if not clear else .6)
+    line = sc.get("line", "Where were you?!")
+    if clear:
+        e = ease_out_back(clamp((u - (1.0 if s == "setting" else 0)) / .4)) if s in ("setting", "clear") else 1
+        im = text(line, F_BLACK, 64, 700, INK, INK)
+        bw, bh = im.width + 70, im.height + 50
+        box(L, 540 - bw / 2, y0 + 300 - bh / 2, 540 + bw / 2, y0 + 300 + bh / 2, (255, 255, 255, 255), 34)
+        put(L, im, 540, y0 + 300, scale=max(.01, e))
+    else:
+        box(L, 380, y0 + 260, 700, y0 + 340, (255, 255, 255, 120), 30)
+        label(L, "mmh... mm?", 540, y0 + 300, 36, (60, 60, 80, 150), "mm", F_SEMI)
+        put(L, emoji("ear", 110), x1 - 90, y0 + 90, scale=1 + .06 * math.sin(T * 6))
+    if s == "setting":
+        e = ease_out_cubic(u / .3); yy = 1210 + 60 * (1 - e)
+        box(L, 50, yy, 1030, yy + 230, CARD + (255,), 34, YELLOW + (255,), 5)
+        label(L, ph.get("brand", ""), 95, yy + 62, 44, YELLOW, f=F_BLACK); label(L, ph.get("name", ""), 95, yy + 150, 58, WHITE, f=F_BLACK)
+        v = ph.get("value_on", "Amplify") if u > 1.0 else ph.get("value_off", "Standard")
+        box(L, 700, yy + 105, 985, yy + 195, (GREEN if u > 1.0 else CARD2) + (255,), 45); label(L, v, 842, yy + 150, 48, INK if u > 1.0 else WHITE, "mm", F_BLACK); ring(L, 940, yy + 160, u, 1.0)
+    if s == "clear" and u > .5: put(L, badge("check"), 940, y0 - 30, scale=ease_out_back(clamp((u - .5) / .4)) or .01)
+
+
+# ---------- sheet: fill a column with weekday dates ----------
+def _weeksheet(L, ph, u, T, sc):
+    import datetime as _dt
+    s = ph["state"]; x0, x1 = 90, 990; y0 = 520; rh = 92; n = sc.get("nrows", 8); cw = [420, 300]
+    d0 = _dt.date.fromisoformat(sc.get("start", "2027-01-01"))
+    alld = [d0 + _dt.timedelta(days=i) for i in range(n)]
+    wk = []; d = d0
+    while len(wk) < n:
+        if d.weekday() < 5: wk.append(d)
+        d += _dt.timedelta(days=1)
+    if s == "one": shown = alld[:1]
+    elif s == "drag": shown = alld[:1 + int(clamp((u - .3) / 1.0) * (n - 1))]
+    elif s == "options": shown = alld
+    else: shown = wk
+    box(L, x0, y0, x1, y0 + rh * (n + 1), (246, 248, 252, 255), 22)
+    box(L, x0, y0, x1, y0 + rh, (30, 120, 80, 255), 22)
+    for c, hd in enumerate(["Date", "Day"]): label(L, hd, x0 + 30 + sum(cw[:c]), y0 + rh / 2, 46)
+    dr = ImageDraw.Draw(L)
+    for i in range(n):
+        y = y0 + rh * (i + 1)
+        if i < len(shown):
+            dd = shown[i]; wkend = dd.weekday() >= 5
+            if wkend and s in ("drag", "options"): box(L, x0 + 6, y + 4, x1 - 6, y + rh - 4, RED + (int(170 + 60 * math.sin(T * 8)),), 10)
+            elif s == "weekdays" and u > .3: box(L, x0 + 6, y + 4, x1 - 6, y + rh - 4, GREEN + (70,), 10)
+            col = WHITE if wkend and s in ("drag", "options") else INK
+            label(L, "%d/%d/%d" % (dd.month, dd.day, dd.year), x0 + 30, y + rh / 2, 44, col, f=F_SEMI)
+            label(L, dd.strftime("%a"), x0 + 30 + cw[0], y + rh / 2, 44, col, f=F_SEMI)
+        dr.line([(x0 + 10, y + rh), (x1 - 10, y + rh)], fill=(205, 212, 225, 255), width=2)
+    # selection + fill handle
+    k = max(1, len(shown)); sy1 = y0 + rh * (k + 1)
+    box(L, x0 + 2, y0 + rh + 2, x0 + cw[0] + 2, sy1 - 2, None, 6, (30, 120, 80, 255), 7)
+    box(L, x0 + cw[0] - 14, sy1 - 16, x0 + cw[0] + 14, sy1 + 12, (30, 120, 80, 255), 4)
+    if s == "one": ring(L, x0 + cw[0], y0 + rh * 2, u, .6)
+    if s == "drag": put(L, emoji("backhand-index-pointing-up", 110), x0 + cw[0] + 40, sy1 + 60)
+    if s == "options":
+        bx, by = x0 + cw[0] + 60, y0 + rh * (n + 1) + 40
+        hot = u > .4
+        box(L, bx - 50, by - 40, bx + 50, by + 40, ((YELLOW if hot else (228, 233, 245)) + (255,)), 12, (90, 96, 130, 255), 3)
+        label(L, "▾", bx, by, 44, INK, "mm", F_BLACK); ring(L, bx, by, u, .4)
+        if u > .6:
+            e = ease_out_back(clamp((u - .6) / .3)); items = ph.get("items", ["Copy Cells", "Fill Series", "", "Fill Days", "Fill Weekdays", ""])
+            mx0, mx1, my0 = 380, 1000, 700; mh = 96
+            box(L, mx0, my0, mx1, my0 + (len(items) * mh + 30) * e, (28, 32, 48, 252), 24, WHITE + (255,), 4)
+            if e > .9:
+                for j, it in enumerate(items):
+                    yy = my0 + 15 + j * mh + mh / 2; tgt = it == ph.get("pick", "Fill Weekdays"); on = tgt and u > 1.4
+                    if tgt: box(L, mx0 + 14, yy - 40, mx1 - 14, yy + 40, ((YELLOW if on else CARD) + (255,)), 16)
+                    if it: label(L, it, mx0 + 50, yy, 46, INK if on else WHITE, f=F_BLACK if tgt else F_SEMI)
+                    else: bar(L, mx0 + 50, yy, 220)
+                    if tgt: ring(L, mx1 - 120, yy, u, 1.4)
+    if s == "weekdays" and u > .8: put(L, badge("check"), 900, y0 + rh * (n + 1) + 110, scale=ease_out_back(clamp((u - .8) / .4)) or .01)
+
+
+_sheet_orig = sheet
+def sheet(L, ph, u, T, sc, prev):
+    if sc.get("weekdays"): return _weeksheet(L, ph, u, T, sc)
+    return _sheet_orig(L, ph, u, T, sc, prev)
+
+_tv_orig = tv
+def tv(L, ph, u, T, sc, prev):
+    if sc.get("dialog"): return _tvdialog(L, ph, u, T, sc)
+    return _tv_orig(L, ph, u, T, sc, prev)
+
+
+KINDS = {"texts": texts, "battery": battery, "webmail": webmail, "typing": typing, "photos": photos, "sheet": sheet, "search": search, "share": share, "transfer": transfer, "desktop": desktop, "tv": tv,
          "keys": keys, "chat": chat, "giftcard": giftcard, "mail": mail}
 
 
