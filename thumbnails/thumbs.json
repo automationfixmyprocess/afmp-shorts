@@ -745,5 +745,32 @@
   "icon": "tear-off-calendar",
   "sub": "Excel Fill Weekdays",
   "color": "gold"
+ },
+ "2027-01-01-iphone-send-last-location-v2": {
+  "lines": [
+   "SEND LAST",
+   "LOCATION"
+  ],
+  "icon": "round-pushpin",
+  "sub": "New iPhone Setup 2/3",
+  "color": "violet"
+ },
+ "2027-01-01-windows-startup-apps-v2": {
+  "lines": [
+   "STOP STARTUP",
+   "APPS"
+  ],
+  "icon": "rocket",
+  "sub": "Windows 11 Settings",
+  "color": "cyan"
+ },
+ "2027-01-01-sheets-dropdown-list-v2": {
+  "lines": [
+   "DROPDOWN",
+   "LIST"
+  ],
+  "icon": "check-mark-button",
+  "sub": "Google Sheets",
+  "color": "pink"
  }
 }

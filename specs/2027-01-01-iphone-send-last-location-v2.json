@@ -1,0 +1,25 @@
+{
+ "slug": "2027-01-01-iphone-send-last-location-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": 2,
+ "theme": "forest",
+ "outro": {"vo": "Follow for part three tomorrow.", "line": "Part 3 *tomorrow*"},
+ "scenes": [
+  {"type": "demo", "kind": "findmy",
+   "phases": [{"headline": "Phone lost\n*and dying?*", "state": "dying"}],
+   "vo": ["New iPhone? Turn this on before it ever gets lost with a dying battery."]},
+  {"type": "tap_demo", "headline": "Open *Settings*",
+   "screens": [
+    {"title": "Settings", "rows": ["Your Name", "", "", "", ""], "tap": 0, "caption": "Tap *your name*"},
+    {"title": "Your Name", "rows": ["", "", "", "Find My", ""], "tap": 3, "caption": "Tap *Find My*"},
+    {"title": "Find My", "rows": ["Find My iPhone", "", ""], "tap": 0, "caption": "Tap *Find My iPhone*"},
+    {"title": "Find My iPhone", "rows": ["Find My iPhone", "Find My network", "Send Last Location"], "tap": 2, "toggle": true, "caption": "Turn on *Send\nLast Location*"}
+   ],
+   "vo": ["Open Settings and tap your name.", "Tap Find My.", "Then Find My iPhone.", "Turn on Send Last Location."]},
+  {"type": "demo", "kind": "findmy",
+   "phases": [{"headline": "Last location\n*sent to Apple*", "state": "pin"}],
+   "vo": ["Done. When the battery runs low, your iPhone sends its location to Apple, so you're not left guessing."]}
+ ]
+}

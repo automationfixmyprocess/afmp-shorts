@@ -37,8 +37,8 @@ Thumbnail test closed: 26 older Shorts +53 views since Dec 15, no visible effect
 - **Length and music:** no signal (tracks topic). Keep 15–22 s; keep rotating music styles.
 - **Retitles:** none until the own-API sign-in is redone (edits scope missing); earlier retitles never moved views.
 
-**Series "New iPhone Setup" (AM slot):** Part 1/3 Dec 31 = Stop spam texts (Screen Unknown Senders). Parts 2-3 (Jan 1-2)
-still to make — ideas not yet covered: Find My → Send Last Location, Always On display off, Medical ID/Emergency contacts.
+**Series "New iPhone Setup" (AM slot):** Part 1/3 Dec 31 = Stop spam texts (Screen Unknown Senders). Part 2/3 Jan 1 = Send Last Location
+(Find My). Part 3 (Jan 2, AM) still to make — ideas: Always On display off, Medical ID/Emergency contacts.
 Part 2 ends "Follow for part 3 tomorrow."; Part 3 default outro.
 
 ## Earlier weeks (short)

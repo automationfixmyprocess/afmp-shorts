@@ -1,0 +1,82 @@
+{
+ "slug": "2027-01-01-windows-startup-apps-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": -2,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "desktop",
+   "apps": [
+    "speech-balloon",
+    "musical-note",
+    "cloud",
+    "video-game",
+    "shopping-bags",
+    "camera",
+    "spiral-calendar"
+   ],
+   "keep": [
+    "envelope",
+    "globe-with-meridians"
+   ],
+   "phases": [
+    {
+     "headline": "Apps piling up\n*at sign-in?*",
+     "state": "boot"
+    },
+    {
+     "headline": "Open *Settings*",
+     "state": "settings",
+     "title": "Settings",
+     "rows": [
+      "",
+      "",
+      "Apps",
+      "",
+      ""
+     ],
+     "tap": 2
+    },
+    {
+     "headline": "Click *Startup*",
+     "state": "settings",
+     "title": "Apps",
+     "rows": [
+      "",
+      "",
+      "",
+      "Startup",
+      ""
+     ],
+     "tap": 3
+    },
+    {
+     "headline": "Switch them *off*",
+     "state": "settings",
+     "title": "Startup",
+     "rows": [
+      "",
+      "Game Launcher",
+      ""
+     ],
+     "tap": 1,
+     "toggle": true
+    },
+    {
+     "headline": "Fewer apps\n*at sign-in*",
+     "state": "ready"
+    }
+   ],
+   "vo": [
+    "Got a new PC? Stop a pile of apps from opening every single time you sign in.",
+    "Open Settings, then Apps.",
+    "Click Startup.",
+    "Switch off any app you don't need right away.",
+    "Done. No more apps piling up every time you sign in."
+   ]
+  }
+ ]
+}

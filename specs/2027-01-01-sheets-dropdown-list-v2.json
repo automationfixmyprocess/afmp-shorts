@@ -1,0 +1,72 @@
+{
+ "slug": "2027-01-01-sheets-dropdown-list-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 0,
+ "theme": "grape",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "sheet",
+   "dropdown": true,
+   "header": [
+    "2027 goal",
+    "Status"
+   ],
+   "data": [
+    [
+     "Walk every day",
+     "done!!"
+    ],
+    [
+     "Read 12 books",
+     "kinda"
+    ],
+    [
+     "Learn Spanish",
+     "not yet"
+    ],
+    [
+     "Cook at home",
+     "in prog"
+    ]
+   ],
+   "items": [
+    "Not started",
+    "In progress",
+    "Done"
+   ],
+   "picks": [
+    2,
+    1,
+    0,
+    1
+   ],
+   "phases": [
+    {
+     "headline": "Messy *goal list?*",
+     "state": "messy"
+    },
+    {
+     "headline": "Click *Insert*",
+     "state": "insert"
+    },
+    {
+     "headline": "Type your\n*options*",
+     "state": "panel"
+    },
+    {
+     "headline": "One click\n*per cell*",
+     "state": "chips"
+    }
+   ],
+   "vo": [
+    "Typing done, kinda, not yet? Give your goal list a dropdown instead.",
+    "Select the cells, click Insert, then Dropdown.",
+    "Type your options, use Add another item for more, then click Done.",
+    "Done. Now every status is one click, and your list stays neat."
+   ]
+  }
+ ]
+}

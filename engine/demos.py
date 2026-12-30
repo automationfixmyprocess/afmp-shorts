@@ -28,6 +28,9 @@ kinds and states
   texts    sc: known=[[name, preview]], spam=[[sender, preview]]; spam | screened   (phone Messages: unknown senders screened out)
   tv       dialog (sc: dialog=true, line="..."): muffled | setting(brand, name, value_off, value_on) | clear
   sheet    weekdays (sc: weekdays=true, start="2027-01-01", nrows=8): one | drag | options(items, pick) | weekdays
+  findmy   dying (battery drains to 1%, screen dims) | pin (map: phone + pin, location ping)
+  desktop  Windows startup apps (sc: apps=[emoji..], keep=[emoji..]): boot (app windows pile up at sign-in) | ready (few apps, check)
+  sheet    dropdown (sc: dropdown=true, data=[[task, typed],..], items, picks): messy | insert | panel | chips
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
 import functools, io, math
@@ -1143,3 +1146,149 @@ def demo(kind, phases, starts=None, dur=None, **sc):
         h = text(phases[k]["headline"], F_BLACK, phases[k].get("size", 104), 1000, WHITE, YELLOW)
         put(L, h, W / 2, 330, scale=1 + .08 * math.exp(-u * 9))
     return (dur, f)
+
+
+# ---------- findmy (phone battery dying -> last location pin) ----------
+def findmy(L, ph, u, T, sc, prev):
+    """states: dying (battery drains to 1%, screen dims) | pin (map with phone pin + location ping)"""
+    s = ph["state"]; cx, cy, w, h = 540, 1000, 560, 860
+    if s == "dying":
+        pct = max(1, 9 - int(u * 4))
+        _phone(L, cx, cy, w, h, RED)
+        dim = int(150 * clamp((u - 1.4) / 1.2))
+        bx0, by0, bx1, by1 = cx - 150, cy - 70, cx + 120, cy + 70
+        box(L, bx0, by0, bx1, by1, (30, 34, 52, 255), 22, (205, 212, 228, 255), 8)
+        box(L, bx1 + 4, cy - 28, bx1 + 30, cy + 28, (205, 212, 228, 255), 8)
+        fw = (bx1 - bx0 - 24) * pct / 100 + 10
+        box(L, bx0 + 12, by0 + 12, bx0 + 12 + fw, by1 - 12, RED + (int(190 + 60 * math.sin(T * 10)),), 10)
+        label(L, "%d%%" % pct, cx, cy + 170, 84, RED, "mm", F_BLACK)
+        put(L, emoji("red-question-mark", 120), cx + 300, cy - 330, scale=1 + .08 * math.sin(T * 6))
+        if dim: box(L, cx - w / 2 + 10, cy - h / 2 + 10, cx + w / 2 - 10, cy + h / 2 - 10, (0, 0, 0, dim), 50)
+        return
+    # map
+    x0, y0, x1, y1 = 90, 560, 990, 1420
+    box(L, x0, y0, x1, y1, (214, 230, 214, 255), 40, (150, 156, 190, 255), 6)
+    d = ImageDraw.Draw(L)
+    for yy in (700, 900, 1150, 1330): d.line([(x0 + 20, yy), (x1 - 20, yy - 40)], fill=(255, 255, 255, 255), width=22)
+    for xx in (280, 560, 830): d.line([(xx, y0 + 20), (xx + 50, y1 - 20)], fill=(255, 255, 255, 255), width=22)
+    box(L, 620, 960, 780, 1080, (150, 200, 240, 255), 30)
+    px, py = 470, 1010
+    for k in range(3):
+        q = ((T * .8) + k / 3) % 1; r = 40 + 170 * q
+        box(L, px - r, py - r, px + r, py + r, None, int(r), BLUE + (int(220 * (1 - q)),), 8)
+    e = ease_out_back(clamp(u / .4)) if prev and prev.get("state") != "pin" else 1
+    put(L, emoji("mobile-phone", 110), px, py - 20, scale=max(.05, e))
+    put(L, emoji("round-pushpin", 120), px + 40, py - 130, scale=max(.05, e))
+    if u > .8: put(L, badge("check"), 900, 640, scale=ease_out_back(clamp((u - .8) / .4)) or .01)
+
+
+# ---------- desktop: Windows sign-in with too many startup apps ----------
+def _boot(L, ph, u, T, sc):
+    """states: boot (apps keep popping open at sign-in, spinner) | ready (only a couple, check)"""
+    s = ph["state"]
+    box(L, 60, 540, 1020, 1300, (34, 70, 140, 255), 34, (150, 156, 190, 255), 6)
+    box(L, 60, 1230, 1020, 1300, (24, 27, 44, 255), 0)
+    for i in range(6): box(L, 330 + i * 75, 1243, 382 + i * 75, 1287, (90, 96, 130, 255), 10)
+    apps = sc.get("apps", ["speech-balloon", "musical-note", "cloud", "video-game", "envelope", "shopping-bags", "camera", "spiral-calendar"])
+    if s == "boot":
+        pos = [(110, 600), (420, 620), (600, 700), (180, 800), (470, 860), (250, 680), (560, 600)]
+        n = min(len(apps), len(pos), 3 + int(u * 2.5))
+        for i in range(n):
+            wx, wy = pos[i]
+            e = 1 if i < 3 else ease_out_back(clamp((u - (i - 2) / 2.5) / .25))
+            im = Image.new("RGBA", (380, 280), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+            dd.rounded_rectangle([0, 0, 379, 279], 22, fill=(246, 248, 252, 255), outline=(60, 66, 90, 255), width=4)
+            dd.rounded_rectangle([0, 0, 379, 50], 22, fill=(205, 212, 228, 255))
+            put(L, im, wx + 190, wy + 140, scale=max(.05, e))
+            if e > .6: put(L, emoji(apps[i], 100), wx + 190, wy + 165, scale=e)
+        # spinner
+        for k in range(8):
+            a = (T * 6 + k * math.pi / 4); r = 14
+            xx = 900 + 50 * math.cos(a); yy = 1150 + 50 * math.sin(a)
+            box(L, xx - r, yy - r, xx + r, yy + r, WHITE + (int(60 + 24 * k),), r)
+        put(L, emoji("hourglass-not-done", 110), 160, 1150, scale=1 + .06 * math.sin(T * 7))
+        return
+    for i, a in enumerate(sc.get("keep", ["envelope"])):
+        put(L, emoji(a, 110), 220 + i * 160, 700)
+    put(L, emoji("rocket", 170), 700, 930, scale=1 + .05 * math.sin(T * 6))
+    if u > .5: put(L, badge("check"), 880, 660, scale=ease_out_back(clamp((u - .5) / .4)) or .01)
+
+_desktop_orig = desktop
+def desktop(L, ph, u, T, sc, prev):
+    if ph["state"] in ("boot", "ready"): return _boot(L, ph, u, T, sc)
+    return _desktop_orig(L, ph, u, T, sc, prev)
+
+
+# ---------- sheet: in-cell dropdown (Google Sheets) ----------
+def _dropsheet(L, ph, u, T, sc):
+    """sc: dropdown=true, data=[[task, typed status],..], items=[..], colors; states: messy | insert | panel | chips"""
+    s = ph["state"]; data = sc["data"]; n = len(data); items = sc.get("items", ["Not started", "In progress", "Done"])
+    cols = [(225, 228, 235), (255, 224, 150), (180, 236, 196)]
+    x0, x1 = 60, 1020; y0 = 560; rh = 104; cw = 560
+    box(L, x0, y0, x1, y0 + rh * (n + 1), (246, 248, 252, 255), 22)
+    box(L, x0, y0, x1, y0 + rh, (30, 120, 80, 255), 22)
+    for c, hd in enumerate(sc.get("header", ["2027 goal", "Status"])): label(L, hd, x0 + 30 + c * cw, y0 + rh / 2, 46)
+    dr = ImageDraw.Draw(L)
+    pick = sc.get("picks", [2, 1, 0, 1])
+    for i, (task, typed) in enumerate(data):
+        y = y0 + rh * (i + 1)
+        label(L, task, x0 + 30, y + rh / 2, 42, INK, f=F_SEMI)
+        if s in ("messy", "insert", "panel"):
+            if s == "messy": box(L, x0 + cw + 6, y + 6, x1 - 6, y + rh - 6, RED + (int(110 + 60 * math.sin(T * 8 + i)),), 10)
+            if s != "messy": box(L, x0 + cw + 4, y + 4, x1 - 4, y + rh - 4, BLUE + (60,), 6)
+            label(L, typed, x0 + cw + 30, y + rh / 2, 42, INK, f=F_SEMI)
+        else:
+            p = pick[i % len(pick)]; e = ease_out_back(clamp((u - .2 - i * .15) / .3))
+            if e > 0:
+                im = Image.new("RGBA", (330, 70), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+                dd.rounded_rectangle([0, 0, 329, 69], 35, fill=cols[p % 3] + (255,))
+                dd.text((24, 35), items[p], font=font(F_BOLD, 36), fill=INK, anchor="lm")
+                dd.polygon([(282, 28), (306, 28), (294, 44)], fill=INK)
+                put(L, im, x0 + cw + 24 + 165, y + rh / 2, scale=max(.05, e))
+        dr.line([(x0 + 10, y + rh), (x1 - 10, y + rh)], fill=(205, 212, 225, 255), width=2)
+    dr.line([(x0 + cw, y0 + rh), (x0 + cw, y0 + rh * (n + 1))], fill=(205, 212, 225, 255), width=2)
+    by = y0 + rh * (n + 1)
+    if s == "messy": put(L, emoji("face-with-rolling-eyes", 140), 880, by + 130, scale=1 + .06 * math.sin(T * 6))
+    if s == "insert":
+        box(L, x0, 440, x1, 520, (246, 248, 252, 255), 18)
+        for j, m in enumerate(["", "", "", "Insert", ""]):
+            mx = x0 + 40 + j * 185
+            if m: box(L, mx - 14, 450, mx + 160, 510, ((YELLOW if u > .5 else (228, 233, 245)) + (255,)), 12); label(L, m, mx, 480, 40, INK, f=F_BOLD)
+            else: box(L, mx, 470, mx + 110, 490, (180, 186, 205, 255), 10)
+        ring(L, x0 + 40 + 3 * 185 + 70, 480, u, .5)
+        if u > .7:
+            e = ease_out_cubic(clamp((u - .7) / .3)); mx0, mx1, my0 = 560, 1000, 525; mh = 92
+            rows = ["", "", "Dropdown", ""]
+            box(L, mx0, my0, mx1, my0 + (len(rows) * mh + 24) * e, (28, 32, 48, 252), 22, WHITE + (255,), 4)
+            if e > .9:
+                for j, r in enumerate(rows):
+                    yy = my0 + 12 + j * mh + mh / 2; hot = r and u > 1.4
+                    if r: box(L, mx0 + 12, yy - 38, mx1 - 12, yy + 38, ((YELLOW if hot else CARD) + (255,)), 14); label(L, r, mx0 + 40, yy, 44, INK if hot else WHITE, f=F_BLACK)
+                    else: bar(L, mx0 + 40, yy, 200)
+                ring(L, mx1 - 90, my0 + 12 + 2 * mh + mh / 2, u, 1.4)
+    if s == "panel":
+        e = ease_out_cubic(clamp(u / .35)); px0 = 120 + 900 * (1 - e)
+        box(L, px0, 520, px0 + 900, 1420, (28, 32, 48, 252), 30, WHITE + (255,), 4)
+        label(L, "Data validation rules", px0 + 40, 590, 46, WHITE, f=F_BLACK)
+        label(L, "Dropdown", px0 + 40, 680, 40, (170, 176, 200), f=F_BOLD)
+        k = min(len(items), int(clamp((u - .4) / 1.6) * (len(items) + .99)))
+        for j in range(len(items)):
+            yy = 780 + j * 115
+            box(L, px0 + 40, yy - 44, px0 + 860, yy + 44, (246, 248, 252, 255), 16)
+            box(L, px0 + 66, yy - 20, px0 + 106, yy + 20, cols[j % 3] + (255,), 20)
+            if j < k: label(L, items[j], px0 + 130, yy, 42, INK, f=F_SEMI)
+        ay = 780 + len(items) * 115
+        label(L, "Add another item", px0 + 40, ay, 40, BLUE, f=F_BOLD)
+        dn = u > 2.2
+        box(L, px0 + 640, 1300, px0 + 860, 1380, ((YELLOW if dn else BLUE) + (255,)), 22); label(L, "Done", px0 + 750, 1340, 44, INK if dn else WHITE, "mm", F_BLACK)
+        ring(L, px0 + 750, 1340, u, 2.2)
+    if s == "chips":
+        if u > .9: ring(L, x0 + cw + 318, y0 + rh * 1.5, u, 1.1)
+        if u > 1.3: put(L, badge("check"), 900, by + 130, scale=ease_out_back(clamp((u - 1.3) / .4)) or .01)
+
+_sheet_orig2 = sheet
+def sheet(L, ph, u, T, sc, prev):
+    if sc.get("dropdown"): return _dropsheet(L, ph, u, T, sc)
+    return _sheet_orig2(L, ph, u, T, sc, prev)
+
+KINDS.update({"findmy": findmy, "desktop": desktop, "sheet": sheet})
