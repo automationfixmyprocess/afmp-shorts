@@ -1,0 +1,41 @@
+{
+ "slug": "2027-01-02-mac-lock-screen-shortcut-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 3,
+ "theme": "sunset",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "keys",
+   "mac": true,
+   "lock": true,
+   "keys": [
+    "Control",
+    "Command",
+    "Q"
+   ],
+   "doc": "envelope",
+   "phases": [
+    {
+     "headline": "Leaving your\n*Mac open?*",
+     "state": "away"
+    },
+    {
+     "headline": "Press these\n*3 keys*",
+     "state": "press"
+    },
+    {
+     "headline": "Locked in\n*one second*",
+     "state": "locked"
+    }
+   ],
+   "vo": [
+    "Walking away from your Mac with your email still open? Lock it in one second, no menus.",
+    "Press Control, Command, and Q at the same time.",
+    "Done. The screen locks right away, and it takes your password to get back in. No more peeking."
+   ]
+  }
+ ]
+}

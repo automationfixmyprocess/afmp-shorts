@@ -1,0 +1,15 @@
+{
+ "title": "How to Count Days Until a Date in Google Sheets (=DAYS) 📅 #shorts",
+ "description": "Make a countdown to any date in Google Sheets.\nNext to the date, type =DAYS(B2, TODAY()) — end date first, then today — press Enter and drag the fill handle down. Sample dates.\n\n💬 What topic should I find tips and tricks on next? Tell me in the comments!\nLike, subscribe & share — @AutomationFixMyProcess posts new tech & automation tips every day!\n#googlesheets #sheetstips #newyear #productivity #shorts",
+ "tags": [
+  "google sheets days until date",
+  "google sheets days function",
+  "google sheets countdown",
+  "days between dates google sheets",
+  "google sheets tutorial for beginners",
+  "google sheets tips",
+  "google sheets today function"
+ ],
+ "category_id": "28",
+ "made_for_kids": false
+}

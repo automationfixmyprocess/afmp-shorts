@@ -1,0 +1,57 @@
+{
+ "slug": "2027-01-02-sheets-days-until-countdown-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": -2,
+ "theme": "ocean",
+ "scenes": [
+  {
+   "type": "demo",
+   "kind": "sheet",
+   "countdown": true,
+   "header": [
+    "Event",
+    "Date",
+    "Days left"
+   ],
+   "data": [
+    [
+     "Spring break",
+     "3/15/2027",
+     "72"
+    ],
+    [
+     "Mom's birthday",
+     "5/9/2027",
+     "127"
+    ],
+    [
+     "Beach trip",
+     "7/4/2027",
+     "183"
+    ]
+   ],
+   "formula": "=DAYS(B2, TODAY())",
+   "phases": [
+    {
+     "headline": "Days until\n*your trip?*",
+     "state": "dates"
+    },
+    {
+     "headline": "Type *=DAYS*",
+     "state": "formula"
+    },
+    {
+     "headline": "Drag it *down*",
+     "state": "fill"
+    }
+   ],
+   "vo": [
+    "Want a countdown to your next trip in Google Sheets? It's one formula.",
+    "Next to the first date, type equals DAYS, then the date cell, a comma, and TODAY.",
+    "Press Enter, then drag the little blue square down. Done, no more counting days on a calendar."
+   ]
+  }
+ ]
+}

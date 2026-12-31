@@ -31,6 +31,9 @@ kinds and states
   findmy   dying (battery drains to 1%, screen dims) | pin (map: phone + pin, location ping)
   desktop  Windows startup apps (sc: apps=[emoji..], keep=[emoji..]): boot (app windows pile up at sign-in) | ready (few apps, check)
   sheet    dropdown (sc: dropdown=true, data=[[task, typed],..], items, picks): messy | insert | panel | chips
+aod      sc: time, day; on (locked phone on a nightstand, screen still glowing) | off (screen goes fully dark)
+  sheet    countdown (sc: countdown=true, data=[[event, date, days]], formula): dates | formula | fill
+  keys     Mac lock (sc: mac=true, lock=true, keys=[..], doc=emoji): away | press | locked
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
 import functools, io, math
@@ -1292,3 +1295,118 @@ def sheet(L, ph, u, T, sc, prev):
     return _sheet_orig2(L, ph, u, T, sc, prev)
 
 KINDS.update({"findmy": findmy, "desktop": desktop, "sheet": sheet})
+
+
+# ---------- aod (iPhone Always On display: locked screen stays lit) ----------
+def aod(L, ph, u, T, sc, prev):
+    """sc: time="11:42"; states: on (locked phone on a nightstand, dim screen still glowing) | off (screen goes fully dark)"""
+    s = ph["state"]; cx, cy, w, h = 540, 1010, 520, 820
+    box(L, 60, cy + h / 2 - 40, 1020, cy + h / 2 + 60, (92, 64, 44, 255), 20)          # nightstand
+    put(L, emoji("crescent-moon", 120), 900, 600, scale=1 + .05 * math.sin(T * 3))
+    lit = 1.0 if s == "on" else 1 - ease_in_out(clamp((u - .5) / .6))
+    _phone(L, cx, cy, w, h, (YELLOW if s == "on" else None))
+    sx0, sy0, sx1, sy1 = cx - w / 2 + 14, cy - h / 2 + 14, cx + w / 2 - 14, cy + h / 2 - 14
+    if lit > .01:
+        a = int(255 * lit)
+        box(L, sx0, sy0, sx1, sy1, (70, 46, 120, int(200 * lit)), 46)                 # dimmed wallpaper
+        box(L, sx0, sy0 + (sy1 - sy0) * .55, sx1, sy1, (40, 70, 130, int(170 * lit)), 46)
+        label(L, sc.get("day", "Saturday, January 2"), cx, cy - 230, 34, (230, 230, 240, a), "mm", F_BOLD)
+        label(L, sc.get("time", "11:42"), cx, cy - 130, 150, (245, 245, 250, a), "mm", F_BLACK)
+        for i in range(2):
+            box(L, sx0 + 40, cy + 120 + i * 120, sx1 - 40, cy + 220 + i * 120, (255, 255, 255, int(60 * lit)), 24)
+            bar(L, sx0 + 80, cy + 170 + i * 120, 220)
+        if s == "on":
+            for k in range(3):   # glow pulses lighting up the dark room
+                q = ((T * .6) + k / 3) % 1; r = 300 + 160 * q
+                box(L, cx - r, cy - r * 1.25, cx + r, cy + r * 1.25, None, int(r), YELLOW + (int(70 * (1 - q)),), 6)
+            put(L, emoji("face-with-rolling-eyes", 120), 180, 600, scale=1 + .06 * math.sin(T * 6))
+    if s == "off" and u > 1.1:
+        put(L, emoji("sleeping-face", 130), 180, 600, scale=ease_out_back(clamp((u - 1.1) / .4)) or .01)
+        put(L, badge("check"), cx, cy, scale=ease_out_back(clamp((u - 1.3) / .4)) or .01)
+
+
+# ---------- sheet: days-until countdown with DAYS(end, start) ----------
+def _countsheet(L, ph, u, T, sc):
+    """sc: countdown=true, data=[[event, date, days]], formula; states: dates | formula | fill"""
+    s = ph["state"]; data = sc["data"]; n = len(data); rh = 110; x0, x1 = 40, 1040; y0 = 640; cw = [400, 330, 270]
+    box(L, x0, y0, x1, y0 + rh * (n + 1), (246, 248, 252, 255), 22)
+    box(L, x0, y0, x1, y0 + rh, (30, 120, 80, 255), 22)
+    xs = [x0, x0 + cw[0], x0 + cw[0] + cw[1]]
+    for c, hd in enumerate(sc.get("header", ["Event", "Date", "Days left"])): label(L, hd, xs[c] + 26, y0 + rh / 2, 44)
+    dr = ImageDraw.Draw(L)
+    for i, (ev, dt, days) in enumerate(data):
+        y = y0 + rh * (i + 1)
+        label(L, ev, xs[0] + 26, y + rh / 2, 40, INK, f=F_SEMI); label(L, dt, xs[1] + 26, y + rh / 2, 40, INK, f=F_SEMI)
+        if s == "dates":
+            label(L, "?", xs[2] + cw[2] / 2, y + rh / 2, 60, RED + (int(170 + 80 * math.sin(T * 6 + i)),), "mm", F_BLACK)
+        elif s == "formula":
+            if i == 0:
+                box(L, xs[2] + 4, y + 4, x1 - 4, y + rh - 4, BLUE + (70,), 6)
+                if u > 1.6: label(L, days, xs[2] + cw[2] - 30, y + rh / 2, 46, INK, "rm", F_BLACK)
+        else:
+            e = clamp((u - .3 - i * .35) / .3)
+            if i == 0 or e > 0: label(L, days, xs[2] + cw[2] - 30, y + rh / 2, 46, (INK[0], INK[1], INK[2], int(255 * (1 if i == 0 else e))), "rm", F_BLACK)
+            if i > 0 and 0 < e < 1: box(L, xs[2] + 4, y + 4, x1 - 4, y + rh - 4, GREEN + (80,), 6)
+        dr.line([(x0 + 10, y + rh), (x1 - 10, y + rh)], fill=(205, 212, 225, 255), width=2)
+    for xx in xs[1:]: dr.line([(xx, y0 + rh), (xx, y0 + rh * (n + 1))], fill=(205, 212, 225, 255), width=2)
+    by = y0 + rh * (n + 1)
+    if s == "formula":
+        f = sc.get("formula", "=DAYS(B2, TODAY())"); k = int(len(f) * clamp(u / 1.3))
+        box(L, x0, 500, x1, 590, (28, 32, 48, 252), 18, WHITE + (255,), 3)
+        label(L, "fx", x0 + 30, 545, 40, (170, 176, 200), f=F_BOLD)
+        label(L, f[:k] + ("|" if int(T * 3) % 2 and k < len(f) else ""), x0 + 110, 545, 48, YELLOW, f=F_BLACK)
+    if s == "fill":
+        hx = x1 - 20; hy = y0 + rh * 2 + rh * (n - 1) * clamp((u - .2) / 1.2)
+        box(L, hx - 16, hy - 16, hx + 16, hy + 16, BLUE + (255,), 4)
+        if u < 1.6: cursor(L, hx + 6, hy + 6)
+        if u > 1.8: put(L, badge("check"), 900, by + 130, scale=ease_out_back(clamp((u - 1.8) / .4)) or .01)
+    if s == "dates": put(L, emoji("spiral-calendar", 140), 880, by + 130, scale=1 + .06 * math.sin(T * 6))
+
+_sheet_orig3 = sheet
+def sheet(L, ph, u, T, sc, prev):
+    if sc.get("countdown"): return _countsheet(L, ph, u, T, sc)
+    return _sheet_orig3(L, ph, u, T, sc, prev)
+
+
+# ---------- keys: lock a Mac instantly (Control-Command-Q) ----------
+def _maclock(L, ph, u, T, sc, x0, y0, x1, y1):
+    """sc: mac=true, lock=true; states: away (open windows, you walk off, someone peeks) | press | locked"""
+    s = ph["state"]
+    locked = s == "locked"
+    box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (70, 110, 180, 255), 14)
+    if not locked:
+        box(L, x0 + 14, y0 + 14, x1 - 14, y0 + 62, (225, 230, 240, 255), 10)
+        box(L, x0 + 36, y0 + 24, x0 + 64, y0 + 52, (40, 44, 60, 255), 14)
+        for i, (wx, wy) in enumerate(((150, 640), (430, 720))):
+            box(L, wx, wy, wx + 480, wy + 290, (246, 248, 252, 255), 16); box(L, wx, wy, wx + 480, wy + 44, (200, 206, 220, 255), 16)
+            for j in range(3): box(L, wx + 30, wy + 80 + j * 60, wx + 30 + [380, 260, 330][j], wy + 102 + j * 60, (190, 196, 212, 255), 11)
+        put(L, emoji(sc.get("doc", "envelope"), 100), 840, 770)
+        if s == "away":
+            put(L, emoji("person-walking", 150), 940 - 220 * clamp(u / 1.6), 1250)
+            if u > .9: put(L, emoji("eyes", 120), 160, 1000, scale=ease_out_back(clamp((u - .9) / .4)) or .01)
+    else:
+        e = ease_out_cubic(clamp(u / .4))
+        box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (30, 44, 80, int(255 * e)), 14)
+        put(L, emoji("bust-in-silhouette", 150), 540, 740, alpha=e)
+        box(L, 360, 860, 720, 930, (255, 255, 255, int(90 * e)), 35); label(L, "Enter Password", 540, 895, 34, (230, 232, 240, int(255 * e)), "mm", F_BOLD)
+        if u > .6: put(L, emoji("locked", 110), 860, 640, scale=ease_out_back(clamp((u - .6) / .4)) or .01)
+        if u > 1.0: put(L, badge("check"), 220, 640, scale=ease_out_back(clamp((u - 1.0) / .4)) or .01)
+
+_keys_orig = keys
+def keys(L, ph, u, T, sc, prev):
+    if not sc.get("lock"): return _keys_orig(L, ph, u, T, sc, prev)
+    s = ph["state"]; ks = sc["keys"]; x0, y0, x1, y1 = 90, 540, 990, 1060
+    box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
+    box(L, 470, y1, 610, y1 + 50, (160, 166, 195, 255), 6); box(L, 380, y1 + 44, 700, y1 + 66, (160, 166, 195, 255), 10)
+    _maclock(L, ph, u, T, sc, x0, y0, x1, y1)
+    if s == "away": return
+    n = len(ks); kw = 260; gap = 22; tot = n * kw + (n - 1) * gap; kx0 = 540 - tot / 2; ky = 1290
+    box(L, 40, ky - 150, 1040, ky + 150, (30, 34, 52, 255), 34, (90, 96, 130, 255), 4)
+    for i, k in enumerate(ks):
+        on = (s == "press" and u > .25 + i * .45) or (s == "locked" and u < .5)
+        dn = 8 if on else 0; bx = kx0 + i * (kw + gap)
+        box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, ((YELLOW if on else (205, 212, 228))) + (255,), 26)
+        label(L, k, bx + kw / 2, ky + dn, 64 if len(k) < 4 else (46 if len(k) < 7 else 40), INK, "mm", F_BLACK)
+        if s == "press" and i < n - 1 and on: label(L, "+", bx + kw + gap / 2, ky - 120, 60, YELLOW, "mm", F_BLACK)
+
+KINDS.update({"aod": aod, "sheet": sheet, "keys": keys})

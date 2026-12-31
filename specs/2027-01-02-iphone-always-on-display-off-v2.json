@@ -1,0 +1,23 @@
+{
+ "slug": "2027-01-02-iphone-always-on-display-off-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 1,
+ "theme": "midnight",
+ "scenes": [
+  {"type": "demo", "kind": "aod", "time": "11:42", "day": "Saturday, January 2",
+   "phases": [{"headline": "Screen won't\n*go dark?*", "state": "on"}],
+   "vo": ["New iPhone screen still glowing on your nightstand? That's Always On Display."]},
+  {"type": "tap_demo", "headline": "Open *Settings*",
+   "screens": [
+    {"title": "Settings", "rows": ["", "", "Display & Brightness", "", ""], "tap": 2, "caption": "Tap *Display &\nBrightness*"},
+    {"title": "Display & Brightness", "rows": ["", "", "", "Always On Display"], "tap": 3, "caption": "Tap *Always On*"},
+    {"title": "Always On Display", "rows": ["Always On Display", "", ""], "tap": 0, "toggle": "off", "caption": "Turn it *off*"}
+   ],
+   "vo": ["Open Settings, then Display and Brightness.", "Scroll down to Always On Display.", "Turn Always On Display off."]},
+  {"type": "demo", "kind": "aod", "time": "11:42", "day": "Saturday, January 2",
+   "phases": [{"headline": "Locked =\n*fully dark*", "state": "off"}],
+   "vo": ["Done. Now the screen goes fully dark when you lock it."]}
+ ]
+}

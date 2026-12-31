@@ -772,5 +772,32 @@
   "icon": "check-mark-button",
   "sub": "Google Sheets",
   "color": "pink"
+ },
+ "2027-01-02-iphone-always-on-display-off-v2": {
+  "lines": [
+   "ALWAYS ON",
+   "OFF"
+  ],
+  "icon": "crescent-moon",
+  "sub": "New iPhone Setup 3/3",
+  "color": "green"
+ },
+ "2027-01-02-sheets-days-until-countdown-v2": {
+  "lines": [
+   "DAYS UNTIL",
+   "COUNTDOWN"
+  ],
+  "icon": "spiral-calendar",
+  "sub": "Google Sheets",
+  "color": "gold"
+ },
+ "2027-01-02-mac-lock-screen-shortcut-v2": {
+  "lines": [
+   "LOCK YOUR",
+   "MAC FAST"
+  ],
+  "icon": "locked",
+  "sub": "Control + Command + Q",
+  "color": "violet"
  }
 }
