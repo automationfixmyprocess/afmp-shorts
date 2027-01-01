@@ -1,0 +1,22 @@
+{
+ "slug": "2027-01-03-google-calendar-5-minute-buffer-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": 3,
+ "theme": "grape",
+ "scenes": [
+  {"type": "demo", "kind": "calendar",
+   "events": ["Team sync", "1:1 with Sam", "Budget review", "Client call"],
+   "phases": [
+    {"headline": "Back-to-back\n*meetings?*", "state": "packed"},
+    {"headline": "Open *Settings*", "state": "path", "title": "Settings", "rows": ["Settings for my calendars", "Your calendar", "Event duration & buffer"]},
+    {"headline": "End *5 min early*", "state": "buffer", "pick": 2},
+    {"headline": "*Breathing room*", "state": "gaps"}
+   ],
+   "vo": ["Back-to-back meetings all day? Google Calendar can add a five-minute break for you.",
+          "On a computer, open Settings, pick your calendar under Settings for my calendars, then Event duration and buffer.",
+          "Choose End five minutes earlier.",
+          "Done. New meetings end five minutes early, so you get a break between them."]}
+ ]
+}

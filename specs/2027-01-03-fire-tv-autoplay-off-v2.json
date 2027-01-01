@@ -1,0 +1,23 @@
+{
+ "slug": "2027-01-03-fire-tv-autoplay-off-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": 2,
+ "theme": "forest",
+ "scenes": [
+  {"type": "demo", "kind": "streamer",
+   "phases": [{"headline": "Loud trailers\n*autoplaying?*", "state": "autoplay"}],
+   "vo": ["New Fire TV blasting trailers on the home screen? You can turn that off."]},
+  {"type": "demo", "kind": "streamer",
+   "phases": [
+    {"headline": "Open *Settings*", "state": "menu", "title": "Settings", "rows": ["", "", "Preferences", ""], "tap": 2},
+    {"headline": "*Featured Content*", "state": "menu", "title": "Preferences", "rows": ["", "Featured Content", "", ""], "tap": 1},
+    {"headline": "Both *Off*", "state": "toggles", "title": "Featured Content", "rows": ["Allow Video Autoplay", "Allow Audio Autoplay"]}
+   ],
+   "vo": ["Go to Settings, then Preferences.", "Open Featured Content.", "Turn off Allow Video Autoplay, and Allow Audio Autoplay."]},
+  {"type": "demo", "kind": "streamer",
+   "phases": [{"headline": "Home screen\n*stays quiet*", "state": "still"}],
+   "vo": ["Done. No more trailers playing by themselves."]}
+ ]
+}

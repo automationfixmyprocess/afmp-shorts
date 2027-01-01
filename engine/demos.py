@@ -34,6 +34,9 @@ kinds and states
 aod      sc: time, day; on (locked phone on a nightstand, screen still glowing) | off (screen goes fully dark)
   sheet    countdown (sc: countdown=true, data=[[event, date, days]], formula): dates | formula | fill
   keys     Mac lock (sc: mac=true, lock=true, keys=[..], doc=emoji): away | press | locked
+  streamer TV home screen (Fire TV style): autoplay | menu(title, rows, tap) | toggles(title, rows) | still
+  calendar sc: events=[..]; packed | path(title, rows) | buffer(options, pick) | gaps   (web calendar day view, 5-min buffer)
+  storage  sc: title; full | freed   (phone storage almost full -> unused apps offloaded, data kept)
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
 import functools, io, math
@@ -1410,3 +1413,139 @@ def keys(L, ph, u, T, sc, prev):
         if s == "press" and i < n - 1 and on: label(L, "+", bx + kw + gap / 2, ky - 120, 60, YELLOW, "mm", F_BLACK)
 
 KINDS.update({"aod": aod, "sheet": sheet, "keys": keys})
+
+
+# ---------- streamer (TV home screen: trailer autoplays -> settings -> still banner) ----------
+def streamer(L, ph, u, T, sc, prev):
+    """sc: none needed. states: autoplay (banner trailer playing loud) | menu(title, rows, tap) (TV settings list,
+    focus moves to the tapped row) | toggles(rows) (rows switch On -> Off one by one) | still (banner is a still image, quiet)"""
+    s = ph["state"]; x0, y0, x1, y1 = 40, 560, 1040, 1160
+    box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
+    for x in (260, 820): box(L, x - 60, y1, x + 60, y1 + 34, (160, 166, 195, 255), 10)
+    ix0, iy0, ix1, iy1 = x0 + 14, y0 + 14, x1 - 14, y1 - 14
+    box(L, ix0, iy0, ix1, iy1, (18, 22, 40, 255), 16)
+    if s in ("autoplay", "still"):
+        play = s == "autoplay"
+        bx0, by0, bx1, by1 = ix0 + 24, iy0 + 24, ix1 - 24, iy0 + 330
+        hue = (T * .8) % 1 if play else .15
+        col = (int(120 + 100 * math.sin(6.28 * hue)), int(60 + 50 * math.sin(6.28 * hue + 2)), int(150 + 80 * math.sin(6.28 * hue + 4)))
+        box(L, bx0, by0, bx1, by1, col + (255,), 18)
+        if play:
+            put(L, emoji("collision", 170), 330 + 60 * math.sin(T * 5), by0 + 160, scale=1 + .12 * math.sin(T * 13))
+            put(L, emoji("automobile", 170).transpose(Image.FLIP_LEFT_RIGHT), 180 + ((T * 420) % 700), by0 + 210)
+            w = (bx1 - bx0 - 60) * ((T * .15) % 1); box(L, bx0 + 30, by1 - 34, bx1 - 30, by1 - 20, (255, 255, 255, 90), 7); box(L, bx0 + 30, by1 - 34, bx0 + 30 + max(14, w), by1 - 20, RED + (255,), 7)
+        else:
+            put(L, emoji("framed-picture", 190), 540, by0 + 150)
+        for i in range(4):
+            tx = ix0 + 24 + i * 238; box(L, tx, by1 + 30, tx + 214, iy1 - 24, CARD2 + (255,), 16)
+        if play:
+            put(L, emoji("speaker-high-volume", 140), x1 - 60, y0 - 70, scale=1 + .1 * math.sin(T * 12))
+            put(L, emoji("face-with-rolling-eyes", 130), 120, y1 + 170, scale=1 + .06 * math.sin(T * 6))
+        else:
+            put(L, emoji("muted-speaker", 130), x1 - 60, y0 - 70)
+            if u > .6: put(L, badge("check"), 540, y1 + 190, scale=ease_out_back(clamp((u - .6) / .4)) or .01)
+        return
+    label(L, ph.get("title", "Settings"), ix0 + 40, iy0 + 60, 50, WHITE, f=F_BLACK)
+    rows = ph.get("rows", []); rh = 112
+    if s == "menu":
+        tap = ph["tap"]; f = clamp(u / .9) * tap; fi = int(round(f)) if u < .9 else tap
+        for i, r in enumerate(rows):
+            yy = iy0 + 160 + i * rh; hot = i == fi
+            box(L, ix0 + 30, yy - rh / 2 + 8, ix1 - 30, yy + rh / 2 - 8, ((YELLOW if hot and u > .9 else (CARD2 if hot else CARD)) + (255,)), 18,
+                (WHITE + (255,)) if hot else None, 5)
+            if r: label(L, r, ix0 + 70, yy, 50, INK if hot and u > .9 else WHITE, f=F_BLACK)
+            else: bar(L, ix0 + 70, yy, 200 + (i * 97) % 220)
+        ring(L, ix1 - 120, iy0 + 160 + tap * rh, u, .9)
+        return
+    if s == "toggles":
+        for i, r in enumerate(rows):
+            yy = iy0 + 180 + i * 150; off = u > .6 + i * .9
+            box(L, ix0 + 30, yy - 60, ix1 - 30, yy + 60, (CARD2 if i == int(clamp((u - .2) / .9) * len(rows)) else CARD) + (255,), 18)
+            label(L, r, ix0 + 70, yy, 48, WHITE, f=F_BLACK)
+            box(L, ix1 - 230, yy - 38, ix1 - 60, yy + 38, ((GREEN if not off else (90, 94, 120)) + (255,)), 38)
+            label(L, "On" if not off else "Off", ix1 - 145, yy, 40, INK if not off else WHITE, "mm", F_BLACK)
+            ring(L, ix1 - 145, yy, u, .6 + i * .9)
+
+
+# ---------- calendar (web calendar day view: back-to-back meetings -> 5-minute buffer) ----------
+def calendar(L, ph, u, T, sc, prev):
+    """sc: events=[name,..] (sample, 30-min each from 9:00), cal="Alex Rivera" (sample calendar name)
+    states: packed | path(rows) (settings sidebar, highlights each row in turn) | buffer(options, pick) | gaps"""
+    s = ph["state"]; x0, y0, x1, y1 = 40, 540, 1040, 1420
+    box(L, x0, y0, x1, y1, (246, 248, 252, 255), 30, (150, 156, 190, 255), 5)
+    box(L, x0, y0, x1, y0 + 60, (205, 212, 228, 255), 30)
+    for i, c in enumerate((RED, YELLOW, GREEN)): box(L, x0 + 30 + i * 44, y0 + 18, x0 + 56 + i * 44, y0 + 44, c + (255,), 13)
+    if s in ("packed", "gaps"):
+        ev = sc.get("events", ["Team sync", "1:1 with Sam", "Budget review", "Client call"])
+        top = y0 + 120; sh = 160; gx = x0 + 200
+        dr = ImageDraw.Draw(L)
+        for i in range(len(ev) + 1):
+            yy = top + i * sh; hh = 9 + i // 2; mm = "00" if i % 2 == 0 else "30"
+            label(L, "%d:%s" % (hh if hh <= 12 else hh - 12, mm), x0 + 40, yy, 36, (120, 126, 150), f=F_SEMI)
+            dr.line([(gx, yy), (x1 - 30, yy)], fill=(215, 220, 232, 255), width=2)
+        g = ease_in_out(clamp((u - .2) / .6)) if s == "gaps" else 0
+        for i, n in enumerate(ev):
+            ya = top + i * sh + 4; yb = top + (i + 1) * sh - 4 - (sh * 5 / 30) * g
+            box(L, gx + 10, ya, x1 - 40, yb, (70, 140, 255, 255) if s == "gaps" else (255, 110, 120, 255), 14, None if s == "gaps" else (200, 40, 60, 255), 4)
+            label(L, n, gx + 40, ya + 44, 42, WHITE, f=F_BLACK)
+            end = ["9:30", "10:00", "10:30", "11:00", "11:30"][i] if s == "packed" else ["9:25", "9:55", "10:25", "10:55", "11:25"][i]
+            st = ["9:00", "9:30", "10:00", "10:30", "11:00"][i]
+            label(L, st + " – " + end, gx + 40, ya + 96, 32, (235, 240, 255), f=F_SEMI)
+            if s == "gaps" and g > .8:
+                gy = (yb + top + (i + 1) * sh) / 2
+                box(L, x1 - 250, gy - 18, x1 - 50, gy + 18, GREEN + (255,), 18); label(L, "5 min", x1 - 150, gy, 28, INK, "mm", F_BLACK)
+        if s == "packed":
+            k = int(T * 2.5) % len(ev)
+            put(L, emoji("person-running", 130), x1 - 120, top + k * sh + sh / 2 + 10 * math.sin(T * 12))
+        if s == "gaps" and u > 1.0: put(L, badge("check"), 540, y1 + 110, scale=ease_out_back(clamp((u - 1.0) / .4)) or .01)
+        return
+    label(L, ph.get("title", "Settings"), x0 + 50, y0 + 120, 50, INK, f=F_BLACK)
+    if s == "path":
+        rows = ph["rows"]; step = 1.6 / max(1, len(rows))
+        for i, r in enumerate(rows):
+            yy = y0 + 250 + i * 140; hot = u > .3 + i * step
+            box(L, x0 + 40 + i * 40, yy - 55, x1 - 40, yy + 55, ((220, 232, 255) if hot else (236, 239, 246)) + (255,), 20, (BLUE + (255,)) if hot else None, 4)
+            im = text(r, F_BOLD, 42, 820 - i * 40, INK, INK, align="left"); put(L, im, x0 + 80 + i * 40 + im.width / 2, yy)
+            ring(L, x1 - 120, yy, u, .3 + i * step)
+        return
+    if s == "buffer":
+        label(L, ph.get("heading", "Event duration & buffer"), x0 + 50, y0 + 200, 40, (90, 96, 130), f=F_BOLD)
+        opts = ph.get("options", ["None", "Start 5 minutes later", "End 5 minutes earlier"]); pick = ph.get("pick", 2)
+        for i, o in enumerate(opts):
+            yy = y0 + 320 + i * 140; on = (i == pick and u > .8) or (i == 0 and u <= .8)
+            box(L, x0 + 40, yy - 56, x1 - 40, yy + 56, ((220, 232, 255) if i == pick and u > .8 else (236, 239, 246)) + (255,), 20)
+            box(L, x0 + 80, yy - 24, x0 + 128, yy + 24, (255, 255, 255, 255), 24, (BLUE if on else (120, 126, 150)) + (255,), 5)
+            if on: box(L, x0 + 92, yy - 12, x0 + 116, yy + 12, BLUE + (255,), 12)
+            label(L, o, x0 + 160, yy, 44, INK, f=F_BLACK if i == pick else F_SEMI)
+        ring(L, x0 + 104, y0 + 320 + pick * 140, u, .8)
+
+
+# ---------- storage (phone storage almost full -> unused apps offloaded, data kept) ----------
+def storage(L, ph, u, T, sc, prev):
+    """states: full (storage bar nearly full, warning) | freed (unused apps fade out, bar shrinks, 'data kept' chip)"""
+    s = ph["state"]; cx, cy, w, h = 540, 1000, 640, 880
+    _phone(L, cx, cy, w, h, RED if s == "full" else None)
+    xl, xr, top = cx - w / 2 + 40, cx + w / 2 - 40, cy - h / 2 + 100
+    label(L, sc.get("title", "Storage"), xl, top + 30, 48, WHITE, f=F_BLACK)
+    g = ease_in_out(clamp((u - .3) / .8)) if s == "freed" else 0
+    box(L, xl, top + 100, xr, top + 160, (60, 64, 90, 255), 30)
+    segs = [(RED, .5 * (1 - .6 * g)), (YELLOW, .28), (BLUE, .18)]; acc = xl
+    for c, f in segs:
+        ww = (xr - xl) * f; box(L, acc, top + 100, acc + ww, top + 160, c + (255,), 20); acc += ww
+    if s == "full":
+        label(L, "Almost Full", xl, top + 220, 42, RED + (int(190 + 60 * math.sin(T * 8)),), f=F_BLACK)
+        put(L, emoji("warning", 100), xr - 50, top + 30, scale=1 + .1 * math.sin(T * 9))
+    ics = ["video-game", "camera", "musical-note", "shopping-bags", "airplane", "books"]
+    unused = {0, 3, 4}
+    for i, n in enumerate(ics):
+        ix = xl + 90 + (i % 3) * ((xr - xl - 180) / 2); iy = top + 360 + (i // 3) * 190
+        a = 1 - .7 * g if i in unused else 1
+        put(L, emoji(n, 120), ix, iy, alpha=a)
+        if i in unused and s == "full": put(L, emoji("zzz", 60), ix + 55, iy - 55, alpha=.5 + .5 * math.sin(T * 4 + i))
+    if s == "freed" and u > 1.0:
+        e = ease_out_back(clamp((u - 1.0) / .4))
+        im = text("Your data stays", F_BLACK, 44, 560, INK, INK); bw = im.width + 60
+        box(L, cx - bw / 2, top + 720 - 45, cx + bw / 2, top + 720 + 45, GREEN + (255,), 45); put(L, im, cx, top + 720, scale=max(.01, e))
+        put(L, badge("check"), xr + 80, top + 120, scale=ease_out_back(clamp((u - 1.2) / .4)) or .01)
+
+KINDS.update({"streamer": streamer, "calendar": calendar, "storage": storage})

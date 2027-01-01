@@ -799,5 +799,32 @@
   "icon": "locked",
   "sub": "Control + Command + Q",
   "color": "violet"
+ },
+ "2027-01-03-fire-tv-autoplay-off-v2": {
+  "lines": [
+   "STOP",
+   "AUTOPLAY"
+  ],
+  "icon": "television",
+  "sub": "Fire TV home screen",
+  "color": "cyan"
+ },
+ "2027-01-03-google-calendar-5-minute-buffer-v2": {
+  "lines": [
+   "5-MIN",
+   "BREAKS"
+  ],
+  "icon": "timer-clock",
+  "sub": "Google Calendar",
+  "color": "pink"
+ },
+ "2027-01-03-iphone-offload-unused-apps-v2": {
+  "lines": [
+   "FREE UP",
+   "STORAGE"
+  ],
+  "icon": "mobile-phone",
+  "sub": "Offload Unused Apps",
+  "color": "green"
  }
 }

@@ -1,0 +1,23 @@
+{
+ "slug": "2027-01-03-iphone-offload-unused-apps-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": -2,
+ "theme": "midnight",
+ "scenes": [
+  {"type": "demo", "kind": "storage", "title": "iPhone Storage",
+   "phases": [{"headline": "iPhone storage\n*almost full?*", "state": "full"}],
+   "vo": ["iPhone storage almost full? Let it clear out apps you never use."]},
+  {"type": "tap_demo", "headline": "Open *Settings*",
+   "screens": [
+    {"title": "Settings", "rows": ["", "", "General", "", ""], "tap": 2, "caption": "Tap *General*"},
+    {"title": "General", "rows": ["", "", "iPhone Storage", ""], "tap": 2, "caption": "Tap *iPhone Storage*"},
+    {"title": "iPhone Storage", "rows": ["", "Offload Unused Apps", "", ""], "tap": 1, "caption": "Tap *Enable*"}
+   ],
+   "vo": ["Open Settings, then General.", "Tap iPhone Storage.", "Next to Offload Unused Apps, tap Enable."]},
+  {"type": "demo", "kind": "storage", "title": "iPhone Storage",
+   "phases": [{"headline": "Space *freed up*", "state": "freed"}],
+   "vo": ["Done. Apps you don't use get removed when space runs low, but their documents and data stay."]}
+ ]
+}
