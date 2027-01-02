@@ -1,0 +1,24 @@
+{
+ "slug": "2027-01-04-gmail-snooze-email-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "upbeat",
+ "music_key": 2,
+ "theme": "forest",
+ "scenes": [
+  {"type": "demo", "kind": "snooze",
+   "subject": "Q1 budget review", "when": "Mon, 9:00 AM",
+   "phases": [
+    {"headline": "Can't deal with\n*it yet?*", "state": "pile"},
+    {"headline": "Click *Snooze*", "state": "hover"},
+    {"headline": "Pick a *day and time*", "state": "pick"},
+    {"headline": "Waits in *Snoozed*", "state": "gone"},
+    {"headline": "*Back on top*", "state": "back"}
+   ],
+   "vo": ["Got an email you can't deal with yet? Make Gmail bring it back later.",
+          "On a computer, point to the email and click Snooze.",
+          "Choose a later day and time.",
+          "It leaves your inbox and waits in Snoozed.",
+          "Then it comes back to the top of your inbox, right when you want it. Done, no more forgotten emails."]}
+ ]
+}

@@ -37,6 +37,9 @@ aod      sc: time, day; on (locked phone on a nightstand, screen still glowing) 
   streamer TV home screen (Fire TV style): autoplay | menu(title, rows, tap) | toggles(title, rows) | still
   calendar sc: events=[..]; packed | path(title, rows) | buffer(options, pick) | gaps   (web calendar day view, 5-min buffer)
   storage  sc: title; full | freed   (phone storage almost full -> unused apps offloaded, data kept)
+  carride  queasy | cues   (phone in a moving car; Vehicle Motion Cues dots at the screen edges)
+  emojipanel sc: message, query, pick, grid; typing | press | panel | inserted   (Windows: Win + period emoji panel)
+  snooze   sc: subject, when (sample); pile | hover | pick | gone | back   (Gmail-style web inbox: snooze an email)
 Unverified menu rows must be "" (drawn as blank bars). Numbers/names in the mockups are sample data.
 """
 import functools, io, math
@@ -1549,3 +1552,166 @@ def storage(L, ph, u, T, sc, prev):
         put(L, badge("check"), xr + 80, top + 120, scale=ease_out_back(clamp((u - 1.2) / .4)) or .01)
 
 KINDS.update({"streamer": streamer, "calendar": calendar, "storage": storage})
+
+
+# ---------- carride (phone in a moving car: queasy -> Vehicle Motion Cues dots) ----------
+def carride(L, ph, u, T, sc, prev):
+    """states: queasy (car bumps, phone text sways, nauseated face) | cues (dots at screen edges drift with the car, calm)"""
+    s = ph["state"]; cx, cy, w, h = 540, 1000, 600, 860
+    sway = math.sin(T * 3.1) * (26 if s == "queasy" else 10); bump = abs(math.sin(T * 5.3)) * (14 if s == "queasy" else 4)
+    # road + car window frame behind the phone
+    box(L, 60, 560, 1020, 1440, (40, 60, 95, 255), 40)
+    for i in range(6):
+        v = (T * .9 + i / 6) % 1; x = 1020 - 960 * v
+        box(L, x - 40, 1350, x + 40, 1370, (230, 210, 120, int(200 * math.sin(math.pi * v))), 8)
+    put(L, emoji("oncoming-automobile", 120), 160, 650 + bump * .5)
+    ccx = cx + sway; ccy = cy + bump
+    _phone(L, ccx, ccy, w, h, None)
+    xl = ccx - w / 2 + 60
+    for i in range(8):   # lines of an article
+        ww = [420, 380, 440, 300, 410, 360, 430, 250][i]
+        wob = math.sin(T * 4 + i * .7) * (14 if s == "queasy" else 0)
+        box(L, xl + wob, ccy - 300 + i * 70, xl + wob + ww, ccy - 276 + i * 70, (200, 206, 225, 255), 12)
+    if s == "queasy":
+        put(L, emoji("nauseated-face", 170), 880, 1240, scale=1 + .06 * math.sin(T * 7))
+    else:
+        # cue dots along both edges, drifting opposite the sway
+        e = clamp(u / .4)
+        for side in (-1, 1):
+            for j in range(5):
+                dy = (j - 2) * 150 - sway * 3; ex = ccx + side * (w / 2 - 34)
+                r = 17
+                box(L, ex - r, ccy + dy - r, ex + r, ccy + dy + r, (235, 240, 255, int(230 * e)), r, (20, 22, 34, int(255 * e)), 4)
+        if u > .8: put(L, emoji("smiling-face-with-sunglasses", 160), 880, 1240, scale=ease_out_back(clamp((u - .8) / .4)) or .01)
+
+KINDS.update({"carride": carride})
+
+
+# ---------- emojipanel (Windows PC: Win + period opens the emoji panel) ----------
+def emojipanel(L, ph, u, T, sc, prev):
+    """sc: message (typed text), query (search word), pick (emoji name), grid=[emoji names]; states: typing | press | panel | inserted"""
+    s = ph["state"]; x0, y0, x1, y1 = 60, 540, 1020, 1120
+    box(L, x0, y0, x1, y1, (4, 5, 10, 255), 26, (160, 166, 195, 255), 10)
+    box(L, 470, y1, 610, y1 + 44, (160, 166, 195, 255), 6); box(L, 380, y1 + 40, 700, y1 + 60, (160, 166, 195, 255), 10)
+    box(L, x0 + 14, y0 + 14, x1 - 14, y1 - 14, (40, 90, 170, 255), 14)
+    # message window
+    wx0, wy0, wx1, wy1 = x0 + 50, y0 + 50, x1 - 50, y0 + 300
+    box(L, wx0, wy0, wx1, wy1, (246, 248, 252, 255), 16); box(L, wx0, wy0, wx1, wy0 + 44, (200, 206, 220, 255), 16)
+    for i in range(2): box(L, wx0 + 30, wy0 + 70 + i * 40, wx0 + 30 + [420, 300][i], wy0 + 88 + i * 40, (190, 196, 212, 255), 9)
+    msg = sc.get("message", "Happy New Year, team!")
+    shown = msg[: int(clamp(u / 1.2) * len(msg))] if s == "typing" else msg
+    im = text(shown, F_BOLD, 40, 700, INK, INK, align="left"); tx = wx0 + 30
+    put(L, im, tx + im.width / 2, wy0 + 200)
+    caret_x = tx + im.width + 8
+    pick = sc.get("pick", "party-popper")
+    if s == "inserted" and u > .35:
+        put(L, emoji(pick, 60), caret_x + 34, wy0 + 200, scale=ease_out_back(clamp((u - .35) / .35)) or .01); caret_x += 74
+    if int(T * 3) % 2: box(L, caret_x, wy0 + 176, caret_x + 5, wy0 + 224, (20, 22, 34, 255), 2)
+    if s == "typing":
+        put(L, emoji("thinking-face", 120), 880, 1000, scale=1 + .06 * math.sin(T * 6))
+    # emoji panel
+    if s in ("panel", "inserted"):
+        a = 1.0 if s == "panel" else 1 - clamp((u - .2) / .25)
+        if a > 0:
+            e = ease_out_back(clamp(u / .35)) if s == "panel" else 1
+            pw, phh = 620, 280; px, py = 560, 975
+            pn = Image.new("RGBA", (pw, phh), (0, 0, 0, 0)); d = ImageDraw.Draw(pn)
+            d.rounded_rectangle([0, 0, pw - 1, phh - 1], 24, fill=(36, 40, 58, 255), outline=(150, 156, 190, 255), width=4)
+            q = sc.get("query", "party")
+            qs = q[: int(clamp((u - .5) / .8) * len(q))] if s == "panel" else q
+            d.rounded_rectangle([30, 14, pw - 30, 70], 28, fill=(60, 64, 90, 255))
+            d.text((70, 42), qs if qs else "", font=font(F_BOLD, 32), fill=WHITE, anchor="lm")
+            put(L, pn, px, py, alpha=a, scale=max(.05, e))
+            grid = sc.get("grid", ["party-popper", "confetti-ball", "balloon", "wrapped-gift", "partying-face", "clinking-glasses", "sparkles", "birthday-cake"])
+            if e > .9:
+                filt = s == "inserted" or u > 1.3
+                items = grid[:4] if filt else grid
+                for i, n in enumerate(items):
+                    gx = px - pw / 2 + 95 + (i % 4) * 143; gy = py - phh / 2 + 130 + (i // 4) * 88
+                    if n == pick and (filt and s == "panel" and u > 1.8):
+                        box(L, gx - 48, gy - 48, gx + 48, gy + 48, YELLOW + (int(255 * a),), 20)
+                    put(L, emoji(n, 76), gx, gy, alpha=a)
+                    if n == pick and s == "panel" and filt: ring(L, gx, gy, u, 2.1)
+    # keyboard: Win + .
+    ks = sc.get("keys", ["Win", "."]); n = len(ks); kw = 260; gap = 120; tot = n * kw + (n - 1) * gap; kx0 = 540 - tot / 2; ky = 1300
+    box(L, 40, ky - 140, 1040, ky + 140, (30, 34, 52, 255), 34, (90, 96, 130, 255), 4)
+    for i, k in enumerate(ks):
+        on = (s == "press" and u > .25 + i * .45) or (s == "panel" and u < .4)
+        dn = 8 if on else 0; bx = kx0 + i * (kw + gap)
+        box(L, bx, ky - 90 + dn, bx + kw, ky + 90 + dn, ((YELLOW if on else (205, 212, 228))) + (255,), 26)
+        label(L, k, bx + kw / 2, ky + dn - (20 if k == "." else 0), 110 if k == "." else 64, INK, "mm", F_BLACK)
+        if i < n - 1 and on: label(L, "+", bx + kw + gap / 2, ky, 80, YELLOW, "mm", F_BLACK)
+    if s == "inserted" and u > .7: put(L, badge("check"), 930, 600, scale=ease_out_back(clamp((u - .7) / .4)) or .01)
+
+KINDS.update({"emojipanel": emojipanel})
+
+
+# ---------- snooze (Gmail-style web inbox: snooze an email, it comes back later) ----------
+def snooze(L, ph, u, T, sc, prev):
+    """sc: subject (sample), when (sample time label); states: pile | hover | pick | gone | back"""
+    s = ph["state"]; x0, y0, x1, y1 = 40, 540, 1040, 1400
+    box(L, x0, y0, x1, y1, (246, 248, 252, 255), 30, (150, 156, 190, 255), 5)
+    box(L, x0, y0, x1, y0 + 60, (205, 212, 228, 255), 30)
+    for i, c in enumerate((RED, YELLOW, GREEN)): box(L, x0 + 30 + i * 44, y0 + 18, x0 + 56 + i * 44, y0 + 44, c + (255,), 13)
+    # left label column
+    lx = x0 + 30
+    for i, (nm, hot) in enumerate((("Inbox", s in ("pile", "hover", "pick", "back")), ("Snoozed", s == "gone"))):
+        yy = y0 + 110 + i * 80
+        if hot: box(L, lx, yy - 32, lx + 260, yy + 32, (210, 225, 255, 255), 32)
+        label(L, nm, lx + 30, yy, 38, INK, f=F_BLACK if hot else F_SEMI)
+    subj = sc.get("subject", "Q1 budget review")
+    rx0, rx1 = x0 + 310, x1 - 20; ry0 = y0 + 90; rh = 100
+    # which rows: target row index 1 in pile/hover/pick, removed in gone, back on top in back
+    rows = list(range(7))
+    gone_p = clamp((u - .1) / .5) if s == "gone" else (1 if s == "back" else 0)
+    back_p = ease_out_back(clamp((u - 1.2) / .5)) if s == "back" else 0
+    for i in rows:
+        if i == 1: continue
+        k = i if i < 1 else i - gone_p
+        if s == "back": k = i + back_p * (1 if i < 1 else 0)
+        yy = ry0 + k * rh
+        if s == "back" and i > 1: yy = ry0 + (i - 1 + back_p) * rh
+        if yy + rh > y1 - 10: continue
+        box(L, rx0, yy, rx1, yy + rh - 10, (255, 255, 255, 255), 10)
+        box(L, rx0 + 24, yy + 30, rx0 + 24 + 120 + (i * 37) % 60, yy + 56, (20, 22, 34, 255), 12)
+        box(L, rx0 + 230, yy + 32, rx0 + 230 + 200 + (i * 53) % 160, yy + 54, (120, 126, 150, 255), 10)
+    # the target email
+    if s in ("pile", "hover", "pick"):
+        yy = ry0 + rh; hot = s in ("hover", "pick")
+        box(L, rx0, yy, rx1, yy + rh - 10, ((255, 246, 200) if hot else (255, 255, 255)) + (255,), 10, (230, 180, 40, 255) if hot else None, 4)
+        label(L, subj, rx0 + 24, yy + 45, 36, INK, f=F_BLACK)
+        if hot:
+            for j in range(2): box(L, rx1 - 250 + j * 80, yy + 20, rx1 - 190 + j * 80, yy + 70, (205, 212, 228, 255), 12)
+            cx = rx1 - 70
+            box(L, cx - 36, yy + 9, cx + 36, yy + 81, ((YELLOW if s == "pick" or u > .9 else (228, 233, 245)) + (255,)), 14)
+            put(L, emoji("alarm-clock", 52), cx, yy + 45)
+            if s == "hover": cursor(L, rx0 + 300 + clamp(u / .8) * (cx - rx0 - 300) - 10, yy + 50); ring(L, cx, yy + 45, u, 1.0)
+        if s == "pile":
+            put(L, emoji("tired-face", 130), 900, y1 - 120, scale=1 + .05 * math.sin(T * 6))
+    if s == "pick":
+        e = ease_out_back(clamp(u / .35)); pw, phh = 520, 470
+        pn = Image.new("RGBA", (pw, phh), (0, 0, 0, 0)); d = ImageDraw.Draw(pn)
+        d.rounded_rectangle([0, 0, pw - 1, phh - 1], 22, fill=(255, 255, 255, 255), outline=(150, 156, 190, 255), width=4)
+        for j in range(3): d.rounded_rectangle([40, 50 + j * 80, 40 + [300, 260, 330][j], 74 + j * 80], 12, fill=(190, 196, 212, 255))
+        d.rounded_rectangle([20, 300, pw - 20, 400], 18, fill=(255, 235, 150, 255))
+        d.text((pw / 2, 350), sc.get("when", "Mon, 9:00 AM"), font=font(F_BLACK, 44), fill=INK, anchor="mm")
+        put(L, pn, 640, 1050, scale=max(.05, e))
+        ring(L, 640, 1100, u, .9)
+    if s == "gone":
+        yy = ry0 + rh - gone_p * 40
+        if gone_p < 1:
+            box(L, rx0 + gone_p * 600, yy, rx1 + gone_p * 600, yy + rh - 10, (255, 246, 200, int(255 * (1 - gone_p))), 10)
+        if u > .7:
+            e = ease_out_back(clamp((u - .7) / .4))
+            im = text(subj, F_BLACK, 24, 190, INK, INK); bw = 260
+            box(L, lx, y0 + 250, lx + bw, y0 + 340, (255, 246, 200, 255), 16); put(L, im, lx + 150, y0 + 295, scale=max(.01, e))
+            put(L, emoji("zzz", 44), lx + 30, y0 + 295, scale=max(.01, e))
+    if s == "back":
+        put(L, emoji("alarm-clock", 120), 900, y1 - 120, scale=1 + .12 * math.sin(T * 14) if u < 1.2 else 1)
+        if u > 1.2:
+            yy = ry0
+            box(L, rx0, yy, rx1, yy + rh - 10, (255, 246, 200, int(255 * clamp((u - 1.2) / .3))), 10, (230, 180, 40, 255), 4)
+            label(L, subj, rx0 + 24, yy + 45, 36, INK, f=F_BLACK)
+        if u > 1.8: put(L, badge("check"), 900, y0 + 140, scale=ease_out_back(clamp((u - 1.8) / .4)) or .01)
+
+KINDS.update({"snooze": snooze})

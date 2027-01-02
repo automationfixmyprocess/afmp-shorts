@@ -826,5 +826,32 @@
   "icon": "mobile-phone",
   "sub": "Offload Unused Apps",
   "color": "green"
+ },
+ "2027-01-04-iphone-vehicle-motion-cues-v2": {
+  "lines": [
+   "CARSICK?",
+   "TRY THIS"
+  ],
+  "icon": "automobile",
+  "sub": "iPhone Vehicle Motion Cues",
+  "color": "gold"
+ },
+ "2027-01-04-windows-emoji-panel-shortcut-v2": {
+  "lines": [
+   "EMOJI",
+   "SHORTCUT"
+  ],
+  "icon": "party-popper",
+  "sub": "Windows key + period",
+  "color": "cyan"
+ },
+ "2027-01-04-gmail-snooze-email-v2": {
+  "lines": [
+   "SNOOZE",
+   "AN EMAIL"
+  ],
+  "icon": "alarm-clock",
+  "sub": "Gmail",
+  "color": "violet"
  }
 }

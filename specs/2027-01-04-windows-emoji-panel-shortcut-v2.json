@@ -1,0 +1,22 @@
+{
+ "slug": "2027-01-04-windows-emoji-panel-shortcut-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "bright",
+ "music_key": -1,
+ "theme": "sunset",
+ "scenes": [
+  {"type": "demo", "kind": "emojipanel",
+   "message": "Happy New Year, team!", "query": "party", "pick": "party-popper",
+   "phases": [
+    {"headline": "Emoji on a\n*Windows PC?*", "state": "typing"},
+    {"headline": "Press *Win + period*", "state": "press"},
+    {"headline": "Type to *search*", "state": "panel"},
+    {"headline": "*Dropped right in*", "state": "inserted"}
+   ],
+   "vo": ["Need an emoji on your Windows PC? There's a shortcut for that.",
+          "While you're typing, press the Windows key and the period key.",
+          "The emoji panel pops up. Just keep typing to search.",
+          "Click one and it drops right in. Done, no more copying emojis from the web."]}
+ ]
+}

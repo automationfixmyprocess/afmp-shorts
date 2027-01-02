@@ -1,0 +1,24 @@
+{
+ "slug": "2027-01-04-iphone-vehicle-motion-cues-v2",
+ "format": "v2",
+ "voice": "af_heart",
+ "music_style": "lofi",
+ "music_key": 1,
+ "theme": "ocean",
+ "scenes": [
+  {"type": "demo", "kind": "carride",
+   "phases": [{"headline": "Carsick reading\n*your phone?*", "state": "queasy"}],
+   "vo": ["Reading your phone in the car makes you queasy? Turn this on."]},
+  {"type": "tap_demo", "headline": "Open *Settings*",
+   "screens": [
+    {"title": "Settings", "rows": ["", "", "Accessibility", "", ""], "tap": 2, "caption": "Tap *Accessibility*"},
+    {"title": "Accessibility", "rows": ["", "Motion", "", ""], "tap": 1, "caption": "Tap *Motion*"},
+    {"title": "Motion", "rows": ["", "Vehicle Motion Cues", ""], "tap": 1, "caption": "Tap *Vehicle Motion Cues*"},
+    {"title": "Vehicle Motion Cues", "rows": ["Off", "Automatic", "On"], "tap": 1, "caption": "Pick *Automatic*"}
+   ],
+   "vo": ["Open Settings, then Accessibility.", "Tap Motion.", "Tap Vehicle Motion Cues.", "Pick Automatic, so it turns on when you're riding in a car."]},
+  {"type": "demo", "kind": "carride",
+   "phases": [{"headline": "Dots *follow the car*", "state": "cues"}],
+   "vo": ["Done. Dots at the edges move with the car, which can help reduce motion sickness."]}
+ ]
+}
